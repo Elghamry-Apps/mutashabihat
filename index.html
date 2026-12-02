@@ -276,6 +276,18 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 [data-theme=dark] .krm summary{color:var(--gold)}
 .kq{font:400 18px/1.95 "Amiri",serif;margin:10px 0;padding-bottom:8px;border-bottom:1px dashed var(--line)}
 .kn{display:inline-block;font:500 12px "Plex";background:var(--srcbg);border-radius:8px;padding:0 8px;margin-left:6px;color:var(--em2)}
+
+/* juz scope */
+.scope summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scope summary::-webkit-details-marker{display:none}
+.scope summary b{font:700 16px "Plex"}
+.scope summary .sv{font-size:13.5px;color:var(--muted)}
+.jgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
+.jgrid button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:42px;font:700 15px "Plex";padding:0}
+.jgrid button.on{background:linear-gradient(160deg,var(--em3),var(--em2));color:#fff;border-color:var(--em2)}
+.jq{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.jq button{border:1px solid var(--gold);background:transparent;color:var(--gold3);border-radius:16px;padding:4px 12px;font-size:13.5px}
+[data-theme=dark] .jq button{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -302,7 +314,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="2.2.0";
+const VERSION="2.3.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -592,23 +604,48 @@ async function shareImage(g){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();toast("تم حفظ الصورة")}
 
 /* ---------- الفهرس ---------- */
-const GPLAIN=G.map(g=>{const a=[...g.s,...g.m.flat()];return plain(a.map(i=>TEXT[i]).join(" "))+" | "+plain(a.map(i=>Q.plain[i]).join(" "))});
+let BYN={};const GPLAIN=G.map(g=>{const a=[...g.s,...g.m.flat()];return plain(a.map(i=>TEXT[i]).join(" "))+" | "+plain(a.map(i=>Q.plain[i]).join(" "))});
 function viewIndex(){setHead("فهرس المتشابهات",false);loadJS("karmani.js","KRM");
-  main.innerHTML=`<div class="card"><input class="search" id="q" placeholder="ابحث برقم الموضع أو بكلمة من الآية…" inputmode="search">
+  main.innerHTML=scopeHTML(!jsActive())+`<div class="card"><input class="search" id="q" placeholder="ابحث برقم الموضع أو بكلمة من الآية…" inputmode="search">
   <div class="row" style="margin-top:8px"><select id="fs" style="flex:2"><option value="">كل السور</option>${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="${s}">${n} (${AR(SURA_GCOUNT[s])})</option>`:"").join("")}</select>
   <select id="ft" style="flex:1"><option value="">الكل</option><option value="f">بنفس اللفظ</option><option value="p">متشابهة</option><option value="k">لها توجيه</option></select></div>
   <div class="muted" id="cnt" style="margin-top:6px"></div></div><div class="card" id="gl"></div>`;
   const run=()=>{const q=$("#q").value.trim(),s=$("#fs").value,t=$("#ft").value;
-    let r=G;const num=q.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
-    if(/^\d+$/.test(num))r=G.filter(g=>g.n===+num);
-    else if(q){const p=plain(q);r=G.filter((g,k)=>GPLAIN[k].includes(p))}
+    const SG=scopeGroups();let r=SG;const num=q.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    if(/^\d+$/.test(num))r=SG.filter(g=>g.n===+num);
+    else if(q){const p=plain(q);r=SG.filter(g=>GPLAIN[g.n-1].includes(p))}
+    BYN={};r.forEach(g=>BYN[g.n]=g);
     if(s!=="")r=r.filter(g=>SURA_OF[g.s[0]]==+s);
     if(t)r=r.filter(g=>t=="k"?(window.KRM&&KRM.g[g.n-1]):t=="f"?g.f:!g.f);
-    $("#cnt").textContent=`${AR(r.length)} موضع`;
+    $("#cnt").textContent=`${AR(r.length)} موضع`+(jsActive()?` في ${jsSummary()}`:"");
     const show=r.slice(0,150);
     $("#gl").innerHTML=show.length?show.map(g=>`<div class="gitem" data-n="${g.n}"><span class="gnum">${AR(g.n)}</span><div><div class="t">${TEXT[g.s[0]].split(" ").slice(0,9).join(" ")}…</div><div class="m"><span class="mk ${g.f?"f":"p"}" style="width:16px;height:16px;font-size:9px">${g.f?"●":"◐"}</span> ${refs(g.s)} · تشبهها: ${g.m.map(refs).join("، ")}</div></div></div>`).join("")+(r.length>150?`<div class="muted" style="text-align:center;padding:8px">يظهر أول ١٥٠ — اكتب كلمة أو اختر سورة لتضييق النتائج</div>`:""):`<div class="muted">لا توجد نتائج</div>`;
-    $("#gl").querySelectorAll(".gitem").forEach(e=>e.onclick=()=>showGroups([G[+e.dataset.n-1]]))};
-  $("#q").oninput=run;$("#fs").onchange=run;$("#ft").onchange=run;run()}
+    $("#gl").querySelectorAll(".gitem").forEach(e=>e.onclick=()=>showGroups([BYN[+e.dataset.n]]))};
+  bindScope(run);$("#q").oninput=run;$("#fs").onchange=run;$("#ft").onchange=run;run()}
+
+
+/* ---------- نطاق الأجزاء ---------- */
+const JS_=new Set(ls.get("jsel",[]));let JONLY=ls.get("jonly",true);
+function jsSave(){ls.set("jsel",[...JS_]);ls.set("jonly",JONLY)}
+function jsActive(){return JS_.size>0&&JS_.size<30}
+function scopeGroups(){if(!jsActive())return G;const out=[];
+  for(const g of G){if(!JS_.has(juzOf(g.s[0])))continue;
+    if(JONLY){const m=g.m.filter(x=>JS_.has(juzOf(x[0])));if(!m.length)continue;out.push(m.length===g.m.length?g:{...g,m})}else out.push(g)}
+  return out}
+function jsSummary(){if(!jsActive())return "كل المصحف";const a=[...JS_].sort((x,y)=>x-y);
+  const parts=[];let s=a[0],p=a[0];for(const x of a.slice(1).concat([99])){if(x===p+1){p=x;continue}parts.push(s===p?AR(s+1):`${AR(s+1)}–${AR(p+1)}`);s=p=x}
+  return `الأجزاء ${parts.join("، ")}`+(JONLY?" · بينها فقط":" · مع باقي المصحف")}
+function scopeHTML(open){return `<details class="card scope" ${open?"open":""}><summary><b>نطاق الأجزاء</b><span class="sv" id="jsv">${jsSummary()}</span></summary>
+  <div class="muted" style="margin-top:8px">اختر الأجزاء التي تحفظها أو تراجعها (جزء أو أكثر):</div>
+  <div class="jgrid" id="jg">${Array.from({length:30},(_,i)=>`<button data-j="${i}" class="${JS_.has(i)?"on":""}">${AR(i+1)}</button>`).join("")}</div>
+  <div class="jq"><button data-p="26">آخر ٤ أجزاء</button><button data-p="25">آخر ٥ أجزاء</button><button data-p="29">جزء عمّ</button><button data-p="0-4">أول ٥ أجزاء</button><button data-p="clr">كل المصحف</button></div>
+  <div class="set"><span>اعرض المتشابهات <b>بين الأجزاء المختارة فقط</b><br><small class="muted">لو أطفأتها تظهر أيضاً شبيهاتها في باقي المصحف</small></span><button class="sw ${JONLY?"on":""}" id="jo"></button></div></details>`}
+function bindScope(onChange){
+  const upd=()=>{jsSave();$("#jsv").textContent=jsSummary();document.querySelectorAll("#jg button").forEach(b=>b.classList.toggle("on",JS_.has(+b.dataset.j)));$("#jo").classList.toggle("on",JONLY);onChange()};
+  document.querySelectorAll("#jg button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;JS_.has(j)?JS_.delete(j):JS_.add(j);upd()});
+  document.querySelectorAll(".jq button").forEach(b=>b.onclick=()=>{const p=b.dataset.p;JS_.clear();
+    if(p==="clr"){}else if(p==="0-4"){for(let i=0;i<5;i++)JS_.add(i)}else{for(let i=+p;i<30;i++)JS_.add(i)}upd()});
+  $("#jo").onclick=()=>{JONLY=!JONLY;upd()}}
 
 /* ---------- الاختبار ---------- */
 const QS=Object.assign({mist:[],days:[],best:0,total:0,right:0},ls.get("quiz",{}));
@@ -649,8 +686,9 @@ let QZ=null;
 function viewQuiz(){setHead("اختبار المتشابهات",false);
   const acc=QS.total?Math.round(QS.right*100/QS.total):0;
   main.innerHTML=`<div class="card"><div class="stats"><div><b>${AR(streak())}</b><span>أيام متتالية</span></div><div><b>${AR(QS.total)}</b><span>سؤالاً أجبت</span></div><div><b>${AR(acc)}٪</b><span>نسبة الصواب</span></div></div></div>
+  ${scopeHTML(false)}
   <div class="card"><div class="ctitle">اختر مجال الاختبار</div>
-  <div class="row" style="margin-top:8px"><select id="sc" style="flex:1"><option value="all">كل المصحف</option><optgroup label="الأجزاء">${JUZ.map((x,i)=>`<option value="j${i}">الجزء ${AR(i+1)}</option>`).join("")}</optgroup><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>
+  <div class="row" style="margin-top:8px"><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء أعلاه</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>
   <div class="row" style="margin-top:8px"><span>نوع الأسئلة:</span><div class="chips" id="ty"><button data-v="mix" class="on">منوّع</button><button data-v="word">أكمل الكلمة</button><button data-v="sura">في أي سورة؟</button></div></div>
   <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq"><button data-v="10" class="on">١٠</button><button data-v="20">٢٠</button><button data-v="30">٣٠</button></div></div>
   <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ الاختبار</button></div>
@@ -658,8 +696,9 @@ function viewQuiz(){setHead("اختبار المتشابهات",false);
   <div class="muted">المواضع التي أخطأت فيها تُحفظ هنا حتى تجيبها صحيحة.</div>
   <button class="btn" id="rv" style="margin-top:8px" ${QS.mist.length?"":"disabled"}>راجع أخطائي</button></div>`;
   ["ty","nq"].forEach(id=>$("#"+id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#"+id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}));
+  bindScope(()=>{});
   $("#go").onclick=()=>{const sc=$("#sc").value,ty=$("#ty .on").dataset.v,n=+$("#nq .on").dataset.v;
-    let pool=G;if(sc[0]=="j"){const j=+sc.slice(1);pool=G.filter(g=>juzOf(g.s[0])==j)}else if(sc[0]=="s"){const s=+sc.slice(1);pool=G.filter(g=>SURA_OF[g.s[0]]==s)}
+    let pool=scopeGroups();if(sc[0]=="s"){const s=+sc.slice(1);pool=pool.filter(g=>SURA_OF[g.s[0]]==s)}
     startQuiz(pool,ty,n)};
   $("#rv").onclick=()=>startQuiz(G.filter(g=>QS.mist.includes(g.n)),"mix",Math.min(30,QS.mist.length),true)}
 function startQuiz(pool,ty,n,review){

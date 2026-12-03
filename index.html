@@ -204,6 +204,32 @@ footer.appfoot img{width:28px;height:28px;border-radius:8px}
 .qopt.bad{border-color:var(--bad);background:rgba(179,52,31,.1)}
 .blank{display:inline-block;min-width:70px;border-bottom:3px dashed var(--gold);color:transparent}
 .blank.fill{color:var(--ok);border-bottom-color:var(--ok)}
+.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px;margin:0 0 12px;box-shadow:var(--sh1)}
+.seg button{flex:1;border:0;background:none;border-radius:14px;padding:9px 4px;font:700 15px "Plex";color:var(--muted)}
+.seg button.on{background:var(--em);color:#fff}
+.lvb{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:9px 10px;margin:7px 0;font-family:"Plex"}
+.lvb.on{border-color:var(--gold);background:rgba(214,169,72,.12)}
+.lvb .ln{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--em);color:#fff;font-weight:700}
+.lvb .lt{flex:1;display:flex;flex-direction:column}.lvb .lt b{font-size:15.5px}.lvb .lt small{color:var(--muted);font-size:12.5px}
+.lvb .la{flex:none;font-weight:700;color:var(--gold3);font-size:14px}
+.qprompt{font-weight:700;margin:4px 0 8px;font-size:16.5px;line-height:1.6}
+.qopt.tx{font:500 16px/1.6 "Plex";min-height:46px}
+.qopt.qs{font-size:19px;line-height:1.9}
+.qopt.vs{font:400 18px/1.8 "Amiri",serif}
+.bayq{font:400 20px/1.9 "Amiri",serif;text-align:center;padding:10px;border-radius:14px;background:rgba(214,169,72,.10)}
+.bayq span{color:var(--gold3);margin-right:8px}
+u.tq{text-decoration:none;border-bottom:3px solid var(--gold);background:rgba(214,169,72,.22);border-radius:4px}
+.tapq .tw{cursor:pointer;border-radius:8px;padding:0 2px;transition:background .15s}
+.tapq .tw.sel{background:rgba(19,120,107,.22);box-shadow:inset 0 -3px 0 var(--em)}
+.tapq .tw.tok{background:rgba(31,138,76,.22)}.tapq .tw.tmiss{background:rgba(230,150,30,.35)}.tapq .tw.tbad{background:rgba(179,52,31,.22);text-decoration:line-through}
+.tsep{font:700 14px "Plex";color:var(--gold3);margin:10px 0 2px;border-top:1px dashed var(--line);padding-top:6px}
+.tsep:first-child{border:0;margin-top:0;padding-top:0}
+.tin{width:100%;margin-top:10px;font:400 22px "Amiri",serif;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.tfsbox{font:400 15.5px/1.9 "Plex";background:rgba(19,120,107,.07);border-right:3px solid var(--em);border-radius:12px;padding:10px 12px;margin:8px 0}
+.note.okn{border-color:var(--ok)}.note.badn{border-color:var(--bad)}
+.blank.bl2{min-width:44px;color:var(--gold3);text-align:center;font:700 15px "Plex"}
+.qf{font-family:"AmiriQuran","Amiri",serif;font-size:20px}
+details.qd{margin-top:10px}details.qd>summary{cursor:pointer;font-weight:700;color:var(--em)}
 .prog{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0 12px}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--em3))}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
@@ -361,7 +387,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.1.1";
+const VERSION="3.2.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -609,6 +635,7 @@ function searchMushaf(q){const box=$("#sr");if(!NPLAIN)NPLAIN=Q.plain.map(t=>pla
 function openAt(i){if(ls.get("pgmode",false))openPage(pageOf(i),i);else openSura(SURA_OF[i],i)}
 function bindReader(){
   main.querySelectorAll(".ay.has").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;ls.set("last",i);showGroups(GROUP_OF[i])});
+  main.querySelectorAll(".ay:not(.has)").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;ls.set("last",i);showTafsir(i)});
   main.querySelectorAll(".ano.pl").forEach(e=>e.onclick=ev=>{ev.stopPropagation();playFrom(+e.dataset.p)});
   main.querySelectorAll(".hid").forEach(e=>e.onclick=ev=>{ev.stopPropagation();e.classList.add("show")})}
 function openPage(p,focus){p=Math.max(0,Math.min(603,p));stack=[viewSuras];setHead("صفحة "+AR(p+1),true);window.scrollTo(0,0);
@@ -666,11 +693,11 @@ function groupHTML(g){
   const srcCommonAll=new Array(srcW.length).fill(true);
   const items=g.m.map(m=>{const t=tok(m),w=t.filter(isWord).map(norm);const [ca,cb]=lcs(srcW,w);ca.forEach((c,k)=>{if(!c)srcCommonAll[k]=false});return {m,t,cb,same:ca.every(Boolean)&&cb.every(Boolean)}});
   let h=`<h3>${g.n?`<span class="gnum">رقم ${AR(g.n)}</span>`:""} ${g.f?`<span class="tag f">مكررة بنفس اللفظ</span>`:`<span class="tag">متشابهة</span>`}</h3>
-  <div class="cmp src"><div class="ref"><b>${refs(g.s)} <small class="muted">· ص ${AR(pageOf(g.s[0])+1)}</small></b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${g.s[0]}">▶ استمع</button><button class="linkbtn" data-go="${g.s[0]}">افتحها في المصحف</button></span></div><div class="q">${wordsHTML(src,srcCommonAll,"s")}${nextCtx(g.s)}</div></div>
+  <div class="cmp src"><div class="ref"><b>${refs(g.s)} <small class="muted">· ص ${AR(pageOf(g.s[0])+1)}</small></b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${g.s[0]}">▶ استمع</button><button class="linkbtn" data-tf="${g.s[0]}">المعنى</button><button class="linkbtn" data-go="${g.s[0]}">افتحها في المصحف</button></span></div><div class="q">${wordsHTML(src,srcCommonAll,"s")}${nextCtx(g.s)}</div></div>
   <div class="muted">تشبهها ${AR(g.m.length)} ${g.m.length>2&&g.m.length<11?"مواضع":"موضع"} — الكلمات المختلفة باللون الأحمر:</div>`;
   const kr=window.KRM&&KRM.g[g.n-1];
   if(kr&&kr.length)h+=`<details class="krm"><summary>لماذا اختلف اللفظ؟ — توجيه الإمام الكرماني</summary>${kr.map(n=>`<div class="kq"><span class="kn">المسألة ${AR(n)}</span>${KRM.e[n]}</div>`).join("")}<div class="muted" style="font-size:12.5px">من كتاب «البرهان في توجيه متشابه القرآن» للكرماني (ت نحو ٥٠٥هـ)، بنصّه.</div></details>`;
-  items.forEach(x=>{h+=`<div class="cmp"><div class="ref"><b>${refs(x.m)} <small class="muted">· ص ${AR(pageOf(x.m[0])+1)}</small></b>${x.same?`<span class="tag f">نفس اللفظ</span>`:""}<span class="row" style="gap:12px"><button class="linkbtn" data-pl="${x.m[0]}">▶ استمع</button><button class="linkbtn" data-go="${x.m[0]}">افتحها</button></span></div><div class="q">${wordsHTML(x.t,x.cb,"d")}${nextCtx(x.m)}</div></div>`});
+  items.forEach(x=>{h+=`<div class="cmp"><div class="ref"><b>${refs(x.m)} <small class="muted">· ص ${AR(pageOf(x.m[0])+1)}</small></b>${x.same?`<span class="tag f">نفس اللفظ</span>`:""}<span class="row" style="gap:12px"><button class="linkbtn" data-pl="${x.m[0]}">▶ استمع</button><button class="linkbtn" data-tf="${x.m[0]}">المعنى</button><button class="linkbtn" data-go="${x.m[0]}">افتحها</button></span></div><div class="q">${wordsHTML(x.t,x.cb,"d")}${nextCtx(x.m)}</div></div>`});
   if(g.n)h+=`<div class="mrow"><button class="mbt ok ${MST[g.n]===1?"on":""}" data-mn="${g.n}" data-mv="1">✓ أتقنته</button><button class="mbt rv ${MST[g.n]===2?"on":""}" data-mn="${g.n}" data-mv="2">⟳ يحتاج مراجعة</button><button data-cp="${g.n}">▶ استمع للمقارنة</button></div>
   <textarea class="note-in" data-note="${g.n}" placeholder="ملاحظاتي: اكتب طريقتك في ضبط هذا الموضع…">${(NOTES[g.n]||"").replace(/</g,"&lt;")}</textarea>`;
   return h}
@@ -682,6 +709,7 @@ async function showGroups(gs,noShare){
   openSheet(h);
   $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openAt(+b.dataset.go)});
   $("#sheet").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
+  $("#sheet").querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>toggleTf(b));
   $("#sheet").querySelectorAll(".mbt").forEach(b=>b.onclick=()=>{const n=+b.dataset.mn,v=+b.dataset.mv;setMst(n,v);$("#sheet").querySelectorAll(`.mbt[data-mn="${n}"]`).forEach(x=>x.classList.toggle("on",MST[n]===+x.dataset.mv));toast(MST[n]===1?"أحسنت — لن يظهر في الاختبار":MST[n]===2?"أُضيف لقائمة المراجعة":"أُزيلت العلامة")});
   $("#sheet").querySelectorAll("[data-note]").forEach(t=>t.oninput=()=>{const n=t.dataset.note;if(t.value.trim())NOTES[n]=t.value;else delete NOTES[n];ls.set("notes",NOTES)});
   $("#sheet").querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{const g=gs.find(x=>x.n==b.dataset.cp);playList([g.s[0],...g.m.map(m=>m[0])])});
@@ -819,56 +847,239 @@ function makeQ(g,type){
     return {g:g.n,type,html,ans,opts,ref:refs(g.s),hint:refs(o.m)}}
   return null}
 let QZ=null;
-function viewQuiz(){setHead("اختبار المتشابهات",false);
-  const acc=QS.total?Math.round(QS.right*100/QS.total):0;
+QS.lv=QS.lv||{};
+const QCFG=Object.assign({sec:"m",lv:{m:1,t:1,n:1},n:10},ls.get("qcfg",{}));
+const SECN={m:"المتشابهات",t:"التجويد",n:"المعاني"};
+const LVN={m:[["في أي سورة؟ وما الكلمة المختلفة؟","تمييز الموضع وكلمة الفرق"],["أكمل الآية من موضع الاختلاف","تظهر لك بداية الآية وتختار تكملتها الصحيحة"],["النص الصحيح والآية التالية","تختار نص الآية كما في سورتها، أو الآية التي تليها"],["الفراغات المتعددة والآية السابقة","كل كلمات الفرق محذوفة مرة واحدة، أو تختار الآية التي قبلها"],["اكتب من حفظك","تكتب بنفسك الجزء المختلف دون خيارات"]],
+ t:[["التعريفات والحروف","أساسيات أحكام النون والميم والمدّ واللام"],["ما حكم الحرف المعلَّم؟","آية من نطاقك وتحت حرف منها خط، وتختار حكمه"],["استخرج من الآيات","تلمس كل كلمة فيها الحكم المطلوب"],["أكمل الفراغ وأبيات التحفة","أنواع المدود ومراتب الغنّة والتفخيم والترقيق"],["مستوى الجزرية","المخارج والصفات واللحن ومراتب القراءة والوقف والابتداء"]],
+ n:[["معنى وآيات من سور مختلفة","تقرأ المعنى من التفسير الميسّر وتختار آيته"],["الخيارات من السورة نفسها","الآيات أقرب في الموضوع"],["آيات متجاورة","الخيارات آيات متتالية، فتحتاج دقة في الفهم"]]};
+const lvAcc=k=>{const v=QS.lv[k];return v&&v[1]?Math.round(v[0]*100/v[1]):null};
+function viewQuiz(){setHead("الاختبار",false);
+  const acc=QS.total?Math.round(QS.right*100/QS.total):0,sec=QCFG.sec,cur=QCFG.lv[sec];
   main.innerHTML=`<div class="card"><div class="stats"><div><b>${AR(streak())}</b><span>أيام متتالية</span></div><div><b>${AR(QS.total)}</b><span>سؤالاً أجبت</span></div><div><b>${AR(acc)}٪</b><span>نسبة الصواب</span></div></div></div>
-  ${scopeHTML(false)}
-  <div class="card"><div class="ctitle">اختر مجال الاختبار</div>
-  <div class="row" style="margin-top:8px"><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء أعلاه</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>
-  <div class="row" style="margin-top:8px"><span>نوع الأسئلة:</span><div class="chips" id="ty"><button data-v="mix" class="on">منوّع</button><button data-v="word">أكمل الكلمة</button><button data-v="sura">في أي سورة؟</button></div></div>
-  <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq"><button data-v="10" class="on">١٠</button><button data-v="20">٢٠</button><button data-v="30">٣٠</button></div></div>
-  <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ الاختبار</button></div>
+  <div class="seg" id="sec">${Object.keys(SECN).map(k=>`<button data-v="${k}" class="${k==sec?"on":""}">${SECN[k]}</button>`).join("")}</div>
+  <div class="card"><div class="ctitle">اختر المستوى</div><div class="muted" style="margin-bottom:6px">كل مستوى أعمق من الذي قبله. ابدأ من حيث يناسبك، والنسبة بجانب كل مستوى هي صوابك فيه.</div>
+  ${LVN[sec].map(([t,d],k)=>{const a=lvAcc(sec+(k+1));return `<button class="lvb ${cur==k+1?"on":""}" data-l="${k+1}"><span class="ln">${AR(k+1)}</span><span class="lt"><b>${t}</b><small>${d}</small></span><span class="la">${a==null?"—":AR(a)+"٪"}</span></button>`}).join("")}</div>
+  ${sec=="t"&&(cur==1||cur>=4)?"":scopeHTML(false)}
+  <div class="card">${sec=="m"?`<div class="row"><span>المجال:</span><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>`:""}
+  <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq">${[10,20,30].map(v=>`<button data-v="${v}" class="${QCFG.n==v?"on":""}">${AR(v)}</button>`).join("")}</div></div>
+  <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ المستوى ${AR(cur)}</button></div>
+  ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: استخرج الفروق بنفسك</div><div class="muted">تظهر لك آيتان متشابهتان، فتلمس كل كلمة مختلفة بينهما، ثم ترى التصحيح.</div><button class="btn" id="spot" style="margin-top:8px">ابدأ التمرين</button></div>
   <div class="card"><div class="row" style="justify-content:space-between"><div class="ctitle" style="margin:0">مراجعة أخطائي</div><span class="muted">${AR(QS.mist.length)} موضع</span></div>
-  <div class="muted">المواضع التي أخطأت فيها تُحفظ هنا حتى تجيبها صحيحة. والمواضع التي علّمتها «أتقنته» لا تظهر في الاختبار، و«يحتاج مراجعة» تأتي أولاً.</div>
-  <button class="btn" id="rv" style="margin-top:8px" ${QS.mist.length?"":"disabled"}>راجع أخطائي</button></div>`;
-  ["ty","nq"].forEach(id=>$("#"+id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#"+id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}));
-  bindScope(()=>{});
-  $("#go").onclick=()=>{const sc=$("#sc").value,ty=$("#ty .on").dataset.v,n=+$("#nq .on").dataset.v;
-    let pool=scopeGroups();if(sc[0]=="s"){const s=+sc.slice(1);pool=pool.filter(g=>SURA_OF[g.s[0]]==s)}
-    startQuiz(pool,ty,n)};
-  $("#rv").onclick=()=>startQuiz(G.filter(g=>QS.mist.includes(g.n)),"mix",Math.min(30,QS.mist.length),true)}
-function startQuiz(pool,ty,n,review){
-  const qs=[];const used=new Set();
-  if(!review)pool=pool.filter(g=>MST[g.n]!==1);
-  const isPri=g=>MST[g.n]===2||QS.mist.includes(g.n);
-  for(const g of shuffle(pool.filter(isPri)).concat(shuffle(pool.filter(g=>!isPri(g))))){if(qs.length>=n)break;if(used.has(g.n))continue;
-    const types=ty=="mix"?shuffle(["word","sura"]):[ty];let q=null;for(const t of types){q=makeQ(g,t);if(q)break}
-    if(q){qs.push(q);used.add(g.n)}}
-  if(!qs.length){toast("لا توجد أسئلة مناسبة في هذا المجال");return}
-  QZ={qs,i:0,right:0,review};stack=[viewQuiz];showQ()}
-function showQ(){const z=QZ,q=z.qs[z.i];setHead(z.review?"مراجعة الأخطاء":"الاختبار",true);
-  main.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="muted">السؤال ${AR(z.i+1)} من ${AR(z.qs.length)}</span><span class="muted">صواب: ${AR(z.right)}</span></div><div class="prog"><i style="width:${z.i*100/z.qs.length}%"></i></div>
-  <div style="font-weight:700;margin-bottom:6px">${q.type=="sura"?"في أي سورة جاءت هذه الآية؟":"اختر الكلمة الصحيحة في الفراغ:"}</div>
-  <div class="q" style="font-size:calc(var(--qsize)*.95)">${q.type=="sura"?q.text:q.html}</div>
-  ${q.type=="word"?`<div class="muted">الآية من ${q.ref}</div>`:""}
-  <div id="ops">${q.opts.map(o=>`<button class="qopt" data-o="${o}">${o}</button>`).join("")}</div>
-  <div id="after" class="hidden"></div></div>`;
-  main.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>answer(b))}
-function answer(b){const z=QZ,q=z.qs[z.i],ok=b.dataset.o===q.ans;
-  main.querySelectorAll(".qopt").forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add("ok")});if(!ok)b.classList.add("bad");
-  if($("#bl"))$("#bl").classList.add("fill");
-  QS.total++;if(ok){QS.right++;z.right++;QS.mist=QS.mist.filter(n=>n!==q.g)}else if(!QS.mist.includes(q.g))QS.mist.push(q.g);
+  <div class="muted">المواضع التي أخطأت فيها تبقى هنا حتى تجيبها صحيحة. والمواضع التي علّمتها «أتقنته» لا تظهر في الاختبار، و«يحتاج مراجعة» تأتي أولاً.</div>
+  <button class="btn" id="rv" style="margin-top:8px" ${QS.mist.length?"":"disabled"}>راجع أخطائي</button></div>`:""}
+  ${sec=="n"?`<div class="note">المعاني من «التفسير الميسّر» (مجمع الملك فهد). يُحمَّل أول مرة من الإنترنت ثم يعمل بدونه.</div>`:""}
+  ${sec=="t"&&cur>=4?`<div class="note">أسئلة هذا المستوى من متن «تحفة الأطفال» و«المقدمة الجزرية» وما تقرّر في كتب التجويد لرواية حفص من طريق الشاطبية، وبعد كل سؤال شرح قصير.</div>`:""}`;
+  const save=()=>ls.set("qcfg",QCFG);
+  $("#sec").querySelectorAll("button").forEach(b=>b.onclick=()=>{QCFG.sec=b.dataset.v;save();viewQuiz()});
+  main.querySelectorAll(".lvb").forEach(b=>b.onclick=()=>{QCFG.lv[sec]=+b.dataset.l;save();viewQuiz()});
+  $("#nq").querySelectorAll("button").forEach(b=>b.onclick=()=>{QCFG.n=+b.dataset.v;save();$("#nq").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+  if($("#jg"))bindScope(()=>{});
+  $("#go").onclick=()=>{if(sec=="m"){const sc=$("#sc").value;let pool=scopeGroups();if(sc[0]=="s"){const s=+sc.slice(1);pool=pool.filter(g=>SURA_OF[g.s[0]]==s)}startM(pool,cur,QCFG.n)}
+    else if(sec=="t")startT(cur,QCFG.n);else startN(cur,QCFG.n)};
+  if($("#spot"))$("#spot").onclick=()=>startM(scopeGroups(),"spot",QCFG.n);
+  if($("#rv"))$("#rv").onclick=()=>startM(G.filter(g=>QS.mist.includes(g.n)),QCFG.lv.m,Math.min(30,QS.mist.length),true)}
+// compatibility (home tile)
+function startQuiz(pool,ty,n,review){startM(pool,1,n,review)}
+function runQZ(qs,title,review){if(!qs.length){toast("لا توجد أسئلة مناسبة في هذا المجال، وسّع نطاق الأجزاء");return}
+  QZ={qs,i:0,right:0,review,title};tab="quiz";stack=[viewQuiz];showQ()}
+
+/* ----- أدوات ----- */
+const W=a=>tok(a).filter(isWord);
+const wtxt=ws=>ws.join(" ");
+const nkey=ws=>ws.map(norm).join(" ");
+function uniqOpts(arr){const m=new Map();arr.forEach(o=>{const k=o.k||o.v;if(!m.has(k))m.set(k,o)});return [...m.values()]}
+function mkOpts(ans,others,max=4){const a={v:"0",label:ans.label,k:ans.k};let o=uniqOpts([a,...others.map((x,i)=>({v:String(i+1),label:x.label,k:x.k}))]).filter((x,i)=>i==0||x.k!==a.k);
+  return shuffle([o[0],...shuffle(o.slice(1)).slice(0,max-1)])}
+function miniCmp(g){const src=tok(g.s),sw=src.filter(isWord).map(norm),all=new Array(sw.length).fill(true);
+  const ms=g.m.map(m=>{const t=tok(m),[ca,cb]=lcs(sw,t.filter(isWord).map(norm));ca.forEach((c,k)=>{if(!c)all[k]=false});return {m,t,cb}});
+  let h=`<div class="cmp src"><div class="ref"><b>${refs(g.s)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${g.s[0]}">▶ استمع</button><button class="linkbtn" data-tf="${g.s[0]}">المعنى</button></span></div><div class="q">${wordsHTML(src,all,"s")}</div></div>`;
+  ms.forEach(x=>{h+=`<div class="cmp"><div class="ref"><b>${refs(x.m)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${x.m[0]}">▶ استمع</button><button class="linkbtn" data-tf="${x.m[0]}">المعنى</button></span></div><div class="q">${wordsHTML(x.t,x.cb,"d")}</div></div>`});
+  const kr=window.KRM&&KRM.g[g.n-1];
+  if(kr&&kr.length)h+=`<details class="krm"><summary>لماذا اختلف اللفظ؟ — توجيه الكرماني</summary>${kr.map(n=>`<div class="kq"><span class="kn">المسألة ${AR(n)}</span>${KRM.e[n]}</div>`).join("")}</details>`;
+  return h}
+function pairDiff(g,o){const sw=W(g.s),ow=W(o),[ca,cb]=lcs(sw.map(norm),ow.map(norm));
+  return {sw,ow,ca,cb,di:ca.map((c,k)=>c?-1:k).filter(k=>k>=0),dj:cb.map((c,k)=>c?-1:k).filter(k=>k>=0)}}
+const ayText=(i,max)=>{const w=W([i]);return max&&w.length>max?wtxt(w.slice(0,max))+" …":wtxt(w)};
+
+/* ----- مستويات المتشابهات ----- */
+function qM1(g){const t=pick(["word","sura"]);let q=makeQ(g,t)||makeQ(g,t=="word"?"sura":"word");if(!q)return null;
+  return {kind:"mcq",g:g.n,grp:g,quran:true,prompt:q.type=="sura"?"في أي سورة جاءت هذه الآية؟":"اختر الكلمة الصحيحة في الفراغ:",
+    body:`<div class="q">${q.type=="sura"?q.text:q.html}</div>${q.type=="word"?`<div class="muted">الآية من ${q.ref}</div>`:""}`,
+    opts:q.opts.map(o=>({v:o,label:o})),ans:q.ans,ansLabel:q.ans}}
+function qM2(g){if(g.f)return null;
+  for(const o of shuffle(g.m.slice())){const d=pairDiff(g,o);if(!d.di.length)continue;const k=d.di[0];
+    if(k<2||d.dj[0]!==k)continue;if(nkey(d.sw.slice(0,k))!==nkey(d.ow.slice(0,k)))continue;
+    const c=d.sw.slice(k,k+4),w=d.ow.slice(k,k+4);if(!c.length||!w.length)continue;
+    const others=[{label:wtxt(w),k:nkey(w)},{label:wtxt([w[0],...c.slice(1)]),k:nkey([w[0],...c.slice(1)])},{label:wtxt([c[0],...w.slice(1)]),k:nkey([c[0],...w.slice(1)])}];
+    g.m.forEach(m=>{if(m===o)return;const d2=pairDiff(g,m);if(d2.di[0]===k&&d2.dj[0]===k){const w2=d2.ow.slice(k,k+4);others.push({label:wtxt(w2),k:nkey(w2)})}});
+    const opts=mkOpts({label:wtxt(c)+(d.sw.length>k+4?" …":""),k:nkey(c)},others);if(opts.length<3)continue;
+    const pre=d.sw.slice(Math.max(0,k-10),k);
+    return {kind:"mcq",g:g.n,grp:g,quran:true,prompt:`أكمل الآية من ${refs(g.s)}:`,body:`<div class="q">${k>10?"… ":""}${wtxt(pre)} <span class="blank" id="bl">${wtxt(c)}</span></div>`,opts,ans:"0"}}
+  return null}
+function winTxt(ws,idx){const lo=Math.max(0,Math.min(...idx)-3),hi=Math.min(ws.length,Math.max(...idx)+4);const w=ws.slice(lo,hi);return {label:(lo>0?"… ":"")+wtxt(w)+(hi<ws.length?" …":""),k:nkey(w)}}
+function qM3a(g){if(g.f)return null;
+  for(const o of shuffle(g.m.slice())){const d=pairDiff(g,o);if(!d.di.length||!d.dj.length||Math.max(...d.di)-Math.min(...d.di)>12)continue;
+    const ans=winTxt(d.sw,d.di),others=[winTxt(d.ow,d.dj)];
+    if(d.di.length===d.dj.length)d.di.forEach((k,x)=>{const t=d.sw.slice();t[k]=d.ow[d.dj[x]];others.push(winTxt(t,d.di));const u=d.ow.slice();u[d.dj[x]]=d.sw[k];others.push(winTxt(u,d.dj))});
+    else{const t=d.sw.slice();t[d.di[0]]=d.ow[d.dj[0]];others.push(winTxt(t,d.di))}
+    g.m.forEach(m=>{if(m===o)return;const d2=pairDiff(g,m);if(d2.dj.length)others.push(winTxt(d2.ow,d2.dj))});
+    const opts=mkOpts(ans,others);if(opts.length<3)continue;
+    return {kind:"mcq",g:g.n,grp:g,quran:true,small:true,prompt:`اختر النص الصحيح كما جاء في ${refs(g.s)}:`,body:"",opts,ans:"0"}}
+  return null}
+function qNext(g,dir){const base=dir>0?g.s[g.s.length-1]:g.s[0],tgt=base+dir;if(tgt<0||tgt>6235||SURA_OF[tgt]!==SURA_OF[base])return null;
+  const ck=nkey(W([tgt]).slice(0,9));const others=[];
+  g.m.forEach(m=>{const b=dir>0?m[m.length-1]:m[0],t=b+dir;if(t<0||t>6235||SURA_OF[t]!==SURA_OF[b])return;const w=W([t]).slice(0,9);others.push({label:ayText(t,9),k:nkey(w)})});
+  if(!others.length||others.some(o=>o.k===ck))return null;
+  const near=[base-dir*2,base+dir*2,base-dir].filter(t=>t>=0&&t<6236&&SURA_OF[t]===SURA_OF[base]&&!g.s.includes(t));
+  near.forEach(t=>others.push({label:ayText(t,9),k:nkey(W([t]).slice(0,9))}));
+  const opts=mkOpts({label:ayText(tgt,9),k:ck},others);if(opts.length<3)return null;
+  return {kind:"mcq",g:g.n,grp:g,quran:true,small:true,prompt:dir>0?`ما الآية التي تلي هذه الآية في ${NAMES[SURA_OF[base]]}؟`:`ما الآية التي قبل هذه الآية في ${NAMES[SURA_OF[base]]}؟`,
+    body:`<div class="q">${wtxt(W(g.s))}</div><div class="muted">${refs(g.s)}</div>`,opts,ans:"0",after:`<div class="cmp"><div class="ref"><b>${ref(tgt)}</b></div><div class="q">${TEXT[tgt]}</div></div>`}}
+function qM4a(g){if(g.f)return null;
+  for(const o of shuffle(g.m.slice())){const d=pairDiff(g,o);if(d.di.length<2||d.di.length>5||!d.dj.length)continue;
+    const cw=d.di.map(k=>d.sw[k]),ow=d.dj.map(k=>d.ow[k]);const others=[{label:ow.join(" … "),k:nkey(ow)}];
+    if(cw.length===ow.length)for(let x=0;x<cw.length;x++){const t=cw.slice();t[x]=ow[x];others.push({label:t.join(" … "),k:nkey(t)});const u=ow.slice();u[x]=cw[x];others.push({label:u.join(" … "),k:nkey(u)})}
+    const rv=cw.slice().reverse();others.push({label:rv.join(" … "),k:nkey(rv)});
+    g.m.forEach(m=>{if(m===o)return;const d2=pairDiff(g,m);const w2=d2.dj.map(k=>d2.ow[k]);if(w2.length)others.push({label:w2.join(" … "),k:nkey(w2)})});
+    const opts=mkOpts({label:cw.join(" … "),k:nkey(cw)},others);if(opts.length<3)continue;
+    let n=0;const html=d.sw.map((w,k)=>d.ca[k]?w:`<span class="blank bl2">${AR(++n)}</span>`).join(" ");
+    return {kind:"mcq",g:g.n,grp:g,quran:true,prompt:`املأ الفراغات بالترتيب (${refs(g.s)}):`,body:`<div class="q">${html}</div>`,opts,ans:"0"}}
+  return null}
+function qM5(g){if(g.f||g.s.length>1)return null;const i=g.s[0];const pw=Q.plain[i].split(" ").filter(Boolean),sw=W(g.s);if(pw.length!==sw.length)return null;
+  for(const o of shuffle(g.m.slice())){const d=pairDiff(g,o);if(!d.di.length)continue;let a=d.di[0],b=d.di[d.di.length-1];if(b-a>5)continue;
+    if(a===b&&b<sw.length-1)b++; // كلمة على الأقل بعد الفرق لتكون الكتابة أوضح
+    const expect=pw.slice(a,b+1).join(" ");
+    const html=sw.map((w,k)=>k===a?`<span class="blank" id="bl">${sw.slice(a,b+1).join(" ")}</span>`:(k>a&&k<=b?"":w)).filter(Boolean).join(" ");
+    return {kind:"type",g:g.n,grp:g,prompt:`اكتب من حفظك الكلمات الناقصة (${refs(g.s)}) — ${AR(b-a+1)} ${b-a+1>2?"كلمات":"كلمة"}:`,body:`<div class="q">${html}</div>`,expect,expectU:sw.slice(a,b+1).join(" ")}}
+  return null}
+function qSpot(g){if(g.f)return null;
+  for(const o of shuffle(g.m.slice())){const d=pairDiff(g,o);if(!d.di.length||d.sw.length>32||d.ow.length>32||d.di.length+d.dj.length>10)continue;
+    const words=[],occ=[];let id=0;const seg=(ws,ca,lab)=>{words.push({sep:lab});ws.forEach((w,k)=>{words.push({t:w,id});if(!ca[k])occ.push([id]);id++})};
+    seg(d.sw,d.ca,refs(g.s));seg(d.ow,d.cb,refs(o));
+    return {kind:"tap",g:g.n,grp:g,prompt:"المس كل كلمة مختلفة بين الآيتين (في الآيتين كلتيهما):",words,occ,exact:true}}
+  return null}
+const MGEN={1:[qM1],2:[qM2,qM1],3:[qM3a,g=>qNext(g,1),qM2],4:[qM4a,g=>qNext(g,-1),qM3a],5:[qM5,qM4a],spot:[qSpot]};
+async function startM(pool,lv,n,review){if(!window.KRM)await loadJS("karmani.js","KRM");
+  const qs=[],used=new Set();if(!review)pool=pool.filter(g=>MST[g.n]!==1);
+  const isPri=g=>MST[g.n]===2||QS.mist.includes(g.n);const gens=MGEN[lv];
+  const order0=shuffle(pool.filter(isPri)).concat(shuffle(pool.filter(g=>!isPri(g))));
+  const add=(fs,quota)=>{let c=0;for(const g of order0){if(qs.length>=n||c>=quota)break;if(used.has(g.n))continue;let q=null;for(const f of fs){q=f(g);if(q)break}
+    if(q){q.sec="m";q.lv=lv;qs.push(q);used.add(g.n);c++}}};
+  if(lv==3||lv==4){add([gens[0]],Math.ceil(n/2));add([gens[1]],n)}else add(lv=="spot"||lv==1?gens:[gens[0]],n);
+  add(gens,n);
+  shuffle(qs);
+  runQZ(qs,lv=="spot"?"استخرج الفروق":"المتشابهات · المستوى "+AR(lv),review)}
+
+/* ----- مستويات التجويد ----- */
+const TJL={ikhafa:"إخفاء حقيقي",iqlab:"إقلاب",idgham_ghunnah:"إدغام بغنّة",idgham_wo_ghunnah:"إدغام بغير غنّة",ikhafa_shafawi:"إخفاء شفوي",idgham_shafawi:"إدغام شفوي",ghunnah:"غنّة حرف مشدّد",qalaqah:"قلقلة",laam_shamsiyah:"لام شمسية",madda_permissible:"مدّ عارض للسكون",madda_necessary:"مدّ لازم",idgham_mutajanisayn:"إدغام متجانسين",idgham_mutaqaribayn:"إدغام متقاربين"};
+const TJD={"إخفاء حقيقي":["إقلاب","إدغام بغنّة","إدغام بغير غنّة","إظهار حلقي"],"إقلاب":["إخفاء حقيقي","إدغام بغنّة","إظهار حلقي","إخفاء شفوي"],"إدغام بغنّة":["إدغام بغير غنّة","إخفاء حقيقي","إظهار حلقي","إقلاب"],"إدغام بغير غنّة":["إدغام بغنّة","إخفاء حقيقي","إظهار حلقي","إقلاب"],
+ "إخفاء شفوي":["إدغام شفوي","إظهار شفوي","إقلاب"],"إدغام شفوي":["إخفاء شفوي","إظهار شفوي","إخفاء حقيقي"],"غنّة حرف مشدّد":["قلقلة","إقلاب","مدّ لازم"],"قلقلة":["غنّة حرف مشدّد","إظهار حلقي","لام شمسية"],"لام شمسية":["لام قمرية","قلقلة","إدغام بغير غنّة"],
+ "مدّ متصل":["مدّ منفصل","مدّ عارض للسكون","مدّ لازم","مدّ طبيعي"],"مدّ منفصل":["مدّ متصل","مدّ عارض للسكون","مدّ لازم","مدّ طبيعي"],"مدّ عارض للسكون":["مدّ متصل","مدّ منفصل","مدّ لازم","مدّ طبيعي"],"مدّ لازم":["مدّ متصل","مدّ منفصل","مدّ عارض للسكون","مدّ طبيعي"],
+ "إدغام متجانسين":["إدغام متقاربين","إدغام مثلين","إخفاء حقيقي"],"إدغام متقاربين":["إدغام متجانسين","إدغام مثلين","إظهار حلقي"]};
+function tjSpans(i){const t=TEXT[i],f=TAJ.v[i]||[];const out=[];let pos=0;
+  for(let k=0;k<f.length;k+=3){let a=pos+f[k];const b=a+f[k+1];while(a>pos&&MARK.test(t[a]))a--;pos=b;const c=TAJ.c[f[k+2]];let lab=TJL[c];
+    if(c=="madda_obligatory"){const ws=t.lastIndexOf(" ",a)+1;if(/^(يَـٰٓ|هَـٰٓ)/.test(t.slice(ws)))continue;let we=t.indexOf(" ",b);if(we<0)we=t.length;
+      const span=t.slice(a,b),rest=b>=we?"":t.slice(b,we).replace(/ـ/g,"");
+      if(span.includes(" ")||rest===""||/^ا۟?$/.test(rest))lab="مدّ منفصل";else if(/^[ً-ْٰ]*[ءأإؤئٔ]/.test(rest))lab="مدّ متصل";else continue}
+    if(lab)out.push({a,b,lab})}
+  return out}
+function inScope(i){return !jsActive()||JS_.has(juzOf(i))}
+function randAyah(){for(let x=0;x<400;x++){const i=Math.floor(Math.random()*6236);if(inScope(i))return i}return Math.floor(Math.random()*6236)}
+function qT2(){for(let x=0;x<60;x++){const i=randAyah();const sp=tjSpans(i);if(!sp.length)continue;const labs=[...new Set(sp.map(s=>s.lab))];const lab=pick(labs);const s=pick(sp.filter(z=>z.lab===lab));
+    const t=TEXT[i];const body=`<div class="q">${t.slice(0,s.a)}<u class="tq">${t.slice(s.a,s.b)}</u>${t.slice(s.b)}</div><div class="muted">${ref(i)}</div>`;
+    const opts=mkOpts({label:lab,k:lab},TJD[lab].map(l=>({label:l,k:l})));
+    return {kind:"mcq",prompt:"ما حكم ما تحته خط؟",body,opts,ans:"0",ai:i,after:`<div class="q tj" style="margin-top:6px">${tajRange(i,0,t.length)}</div><div class="row" style="gap:14px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" id="legq">دليل الألوان</button></div>`}}
+  return null}
+function qT3(){for(let x=0;x<80;x++){let i=randAyah();const s=SURA_OF[i];const ays=[];let nw=0;
+    while(i<6236&&SURA_OF[i]===s&&ays.length<4&&nw<16){ays.push(i);nw+=W([i]).length;i++}
+    if(nw<10||nw>48)continue;
+    const all=[];const words=[];let id=0;
+    ays.forEach(ai=>{const t=TEXT[ai],toks=t.split(" ");const starts=[];let p=0;toks.forEach(tk=>{starts.push(p);p+=tk.length+1});
+      const idOf=[];toks.forEach((tk,k)=>{if(isWord(tk)){idOf[k]=id;words.push({t:tk,id});id++}else{idOf[k]=-1;words.push({mark:tk})}});
+      words.push({mark:`﴿${AR(AYA_OF[ai])}﴾`});
+      const wordAt=pos=>{let k=0;while(k+1<starts.length&&starts[k+1]<=pos)k++;return k};
+      tjSpans(ai).forEach(sp=>{const ks=new Set([wordAt(sp.a),wordAt(Math.max(sp.a,sp.b-1))]);const ids=[...ks].map(k=>idOf[k]).filter(v=>v>=0);if(ids.length)all.push({lab:sp.lab,ids})})});
+    const cnt={};all.forEach(o=>cnt[o.lab]=(cnt[o.lab]||0)+1);const labs=Object.keys(cnt).filter(l=>cnt[l]>=1&&cnt[l]<=6&&l!=="مدّ عارض للسكون");if(!labs.length)continue;
+    const lab=pick(labs);const occ=all.filter(o=>o.lab===lab).map(o=>o.ids);
+    return {kind:"tap",prompt:`اقرأ الآيات، ثم المس كل كلمة فيها «${lab}»:`,hint:"إذا كان الحكم بين كلمتين فالمس أيّاً منهما. وقد يكون في الآيات أكثر من موضع.",words,occ,ays,after:ays.map(ai=>`<div class="q tj">${tajRange(ai,0,TEXT[ai].length)} <span class="ano">﴿${AR(AYA_OF[ai])}﴾</span></div>`).join("")+`<div class="muted">${refs(ays)}</div>`}}
+  return null}
+function bankQ(it){const [q,o,a,ex]=it;const opts=shuffle(o.map((t,y)=>({v:String(y),label:t})));return {kind:"mcq",prompt:q,body:"",opts,ans:String(a),ex:ex||""}}
+function qTuhfa(){const V=LES.tuhfa.verses,k=Math.floor(Math.random()*V.length),v=V[k];
+  const others=shuffle(V.filter((_,x)=>x!==k)).slice(0,3).map(w=>({label:w.b,k:w.b}));
+  return {kind:"mcq",prompt:"أكمل البيت من «تحفة الأطفال»:",body:`<div class="bayq">${v.a}<span>…</span></div>`,opts:mkOpts({label:v.b,k:v.b},others),ans:"0",verse:true,ex:`البيت ${AR(k+1)} من التحفة.`}}
+async function startT(lv,n){await Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj().catch(()=>{})]);
+  let qs=[];
+  if(lv==1){const bank=LES.taj.flatMap(L=>L.quiz.map(x=>[x[0],x[1],x[2],"من درس «"+L.t+"»."])).concat(LVL.t1);qs=shuffle(bank).slice(0,n).map(bankQ)}
+  else if(lv==4){const b=shuffle(LVL.t4.slice());let bi=0;for(let x=0;x<n;x++)qs.push(x%3==2?qTuhfa():bankQ(b[bi++%b.length]))}
+  else if(lv==5)qs=shuffle(LVL.t5.slice()).slice(0,n).map(bankQ);
+  else{if(!window.TAJ){toast("تعذّر تحميل بيانات التجويد");return}for(let x=0;x<n*2&&qs.length<n;x++){const q=lv==2?qT2():qT3();if(q)qs.push(q)}}
+  qs.forEach(q=>{q.sec="t";q.lv=lv});runQZ(qs,"التجويد · المستوى "+AR(lv))}
+
+/* ----- المعاني ----- */
+function meanOf(i){const t=window.TFS&&TFS[i];if(!t)return "";return t.replace(/\([^)]*\)/g,"").replace(/\s+/g," ").replace(/\s([،.؛])/g,"$1").trim()}
+function okMean(i){if(AYA_OF[i]===1)return false;const m=meanOf(i);return m.length>=35&&m.length<=420&&!/المقطعة/.test(m)}
+async function startN(lv,n){await loadJS("tafsir.js","TFS");if(!window.TFS){toast("تعذّر تحميل التفسير، تأكد من الاتصال بالإنترنت أول مرة");return}
+  const qs=[];let guard=0;const used=new Set();
+  while(qs.length<n&&guard++<n*40){const i=randAyah();if(used.has(i)||!okMean(i))continue;const s=SURA_OF[i];let cand=[];
+    if(lv==1){for(let x=0;x<40&&cand.length<6;x++){const j=randAyah();if(SURA_OF[j]!==s)cand.push(j)}}
+    else if(lv==2){for(let j=STARTS[s];j<STARTS[s]+COUNTS[s];j++)if(Math.abs(j-i)>3)cand.push(j);cand=shuffle(cand).slice(0,6)}
+    else{for(const d of [-3,-2,-1,1,2,3]){const j=i+d;if(j>=0&&j<6236&&SURA_OF[j]===s)cand.push(j)}}
+    const others=cand.map(j=>({label:ayText(j,12),k:nkey(W([j]).slice(0,12))}));const opts=mkOpts({label:ayText(i,12),k:nkey(W([i]).slice(0,12))},others);if(opts.length<3)continue;
+    used.add(i);qs.push({kind:"mcq",sec:"n",lv,quran:true,small:true,prompt:"أيّ آية يدلّ عليها هذا المعنى؟",body:`<div class="tfsbox">${meanOf(i)}</div>`,opts,ans:"0",
+      after:`<div class="cmp"><div class="ref"><b>${ref(i)}</b><button class="linkbtn" data-pl="${i}">▶ استمع</button></div><div class="q">${TEXT[i]}</div><div class="tfsbox">${TFS[i]}</div></div>`})}
+  runQZ(qs,"المعاني · المستوى "+AR(lv))}
+
+/* ----- عرض السؤال ----- */
+function showQ(){const z=QZ,q=z.qs[z.i];setHead(z.review?"مراجعة الأخطاء":z.title,true);window.scrollTo(0,0);
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><span class="muted">السؤال ${AR(z.i+1)} من ${AR(z.qs.length)}</span><span class="muted">صواب: ${AR(z.right)}</span></div><div class="prog"><i style="width:${z.i*100/z.qs.length}%"></i></div>
+  <div class="qprompt">${q.prompt}</div>${q.body||""}`;
+  if(q.kind=="mcq")h+=`<div id="ops">${q.opts.map(o=>`<button class="qopt ${q.quran?(q.small?"qs":""):"tx"} ${q.verse?"vs":""}" data-o="${o.v}">${o.label}</button>`).join("")}</div>`;
+  if(q.kind=="tap"){h+=`<div class="q tapq">${q.words.map(w=>w.sep?`<div class="tsep">${w.sep}</div>`:w.mark!=null?`<span class="ano">${w.mark}</span>`:`<span class="tw" data-k="${w.id}">${w.t}</span>`).join(" ")}</div>${q.hint?`<div class="muted">${q.hint}</div>`:""}<button class="btn gold" id="chk" style="width:100%;margin-top:8px">تحقّق</button>`}
+  if(q.kind=="type")h+=`<input id="tin" class="tin" dir="rtl" autocomplete="off" placeholder="اكتب هنا (التشكيل غير مطلوب)"><div class="row" style="margin-top:8px"><button class="btn gold" id="chk" style="flex:1">تحقّق</button><button class="btn light" id="idk">لا أتذكّر</button></div>`;
+  h+=`<div id="after" class="hidden"></div></div>`;main.innerHTML=h;
+  if(q.kind=="mcq")main.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{main.querySelectorAll(".qopt").forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add("ok")});const ok=b.dataset.o===q.ans;if(!ok)b.classList.add("bad");finishQ(ok)});
+  if(q.kind=="tap"){main.querySelectorAll(".tw").forEach(e=>e.onclick=()=>{if(!e.closest(".done"))e.classList.toggle("sel")});
+    $("#chk").onclick=()=>{const box=main.querySelector(".tapq");box.classList.add("done");const U=new Set([...main.querySelectorAll(".tw.sel")].map(e=>+e.dataset.k));
+      const need=new Set(q.occ.flat());let ok=q.occ.every(o=>o.some(k=>U.has(k)))&&[...U].every(k=>need.has(k));if(q.exact)ok=ok&&U.size===need.size;
+      main.querySelectorAll(".tw").forEach(e=>{const k=+e.dataset.k;if(need.has(k))e.classList.add(U.has(k)?"tok":"tmiss");else if(U.has(k))e.classList.add("tbad")});
+      $("#chk").remove();finishQ(ok,`<div class="muted" style="margin-top:6px">الأخضر: أصبت · البرتقالي: فاتك · الأحمر: ليس منها</div>`)}}
+  if(q.kind=="type"){const go=give=>{const v=$("#tin").value;const ok=!give&&canon(v)!==""&&(canon(v)===canon(q.expect)||canon(v)===canon(q.expectU));
+      $("#tin").disabled=true;$("#chk").disabled=true;$("#idk").disabled=true;if($("#bl"))$("#bl").classList.add("fill");finishQ(ok,ok?"":`<div class="note" style="margin-top:6px">الصواب: <span class="qf">${q.expectU}</span></div>`)};
+    $("#chk").onclick=()=>go(false);$("#idk").onclick=()=>go(true);$("#tin").onkeydown=e=>{if(e.key==="Enter")go(false)}}}
+const canon=s=>plain(s||"").replace(/[^ء-ي]/g,"").replace(/[ءأإآؤئ]/g,"ا");
+function finishQ(ok,extra){const z=QZ,q=z.qs[z.i];if($("#bl"))$("#bl").classList.add("fill");
+  QS.total++;if(ok){QS.right++;z.right++}
+  const k=q.sec+q.lv;QS.lv[k]=QS.lv[k]||[0,0];QS.lv[k][1]++;if(ok)QS.lv[k][0]++;
+  if(q.g){if(ok)QS.mist=QS.mist.filter(n=>n!==q.g);else if(!QS.mist.includes(q.g))QS.mist.push(q.g)}
   if(!QS.days.includes(today())){QS.days.push(today());QS.days=QS.days.slice(-400)}saveQS();
   const a=$("#after");a.classList.remove("hidden");
-  a.innerHTML=`<div class="note" style="margin-top:8px">${ok?"✔ إجابة صحيحة":"✘ الصواب: "+q.ans} — ${q.type=="sura"?"الآية من "+q.ref:""}</div>
-  <div class="row" style="margin-top:8px"><button class="btn" id="nx">${z.i+1<z.qs.length?"السؤال التالي":"النتيجة"}</button><button class="btn light" id="sg">قارن المواضع</button></div>`;
+  a.innerHTML=`<div class="note ${ok?"okn":"badn"}" style="margin-top:8px">${ok?"✔ إجابة صحيحة":"✘ إجابة غير صحيحة"}${q.ex?` — ${q.ex}`:""}</div>${extra||""}
+  ${q.after||""}${q.grp?`<details class="qd" ${ok?"":"open"}><summary>قارن المواضع</summary>${miniCmp(q.grp)}</details>`:""}
+  <div class="row" style="margin-top:8px"><button class="btn" id="nx">${z.i+1<z.qs.length?"السؤال التالي":"النتيجة"}</button>${q.grp?`<button class="btn light" id="sg">صفحة المقارنة</button>`:""}</div>`;
+  a.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
+  a.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>toggleTf(b));
+  if($("#legq"))$("#legq").onclick=tajLegend;
   $("#nx").onclick=()=>{z.i++;if(z.i<z.qs.length)showQ();else result()};
-  $("#sg").onclick=()=>showGroups([G[q.g-1]])}
+  if($("#sg"))$("#sg").onclick=()=>showGroups([q.grp])}
 function result(){const z=QZ,p=Math.round(z.right*100/z.qs.length);if(p>QS.best){QS.best=p;saveQS()}
+  const lv=z.qs[0].lv,sec=z.qs[0].sec,nextLv=typeof lv=="number"&&lv<LVN[sec].length&&p>=80;
   main.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">${p>=80?"🌟":p>=50?"👍":"📖"}</div><h2 style="margin:4px 0">${AR(z.right)} من ${AR(z.qs.length)}</h2>
-  <div class="muted">${p>=80?"أحسنت، ضبطك قوي.":p>=50?"جيد، راجع المواضع التي أخطأت فيها.":"راجع هذه المواضع في المصحف ثم أعد الاختبار."}</div>
-  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn gold" id="again">اختبار جديد</button>${QS.mist.length?`<button class="btn" id="rv">راجع أخطائي (${AR(QS.mist.length)})</button>`:""}</div></div>`;
-  $("#again").onclick=()=>viewQuiz();if($("#rv"))$("#rv").onclick=()=>startQuiz(G.filter(g=>QS.mist.includes(g.n)),"mix",Math.min(30,QS.mist.length),true)}
+  <div class="muted">${p>=80?"أحسنت، مستواك قوي هنا."+(nextLv?" جرّب المستوى التالي.":""):p>=50?"جيد، راجع ما أخطأت فيه ثم أعد المحاولة.":"راجع الدروس والمواضع ثم أعد الاختبار."}</div>
+  <div class="row" style="justify-content:center;margin-top:12px;flex-wrap:wrap">${nextLv?`<button class="btn gold" id="nl">المستوى ${AR(lv+1)}</button>`:""}<button class="btn ${nextLv?"light":"gold"}" id="again">العودة للاختبار</button>${sec=="m"&&QS.mist.length?`<button class="btn" id="rv">راجع أخطائي (${AR(QS.mist.length)})</button>`:""}</div></div>`;
+  $("#again").onclick=()=>viewQuiz();
+  if($("#nl"))$("#nl").onclick=()=>{QCFG.lv[sec]=lv+1;ls.set("qcfg",QCFG);viewQuiz()};
+  if($("#rv"))$("#rv").onclick=()=>startM(G.filter(g=>QS.mist.includes(g.n)),QCFG.lv.m,Math.min(30,QS.mist.length),true)}
+
+/* ----- التفسير ----- */
+async function toggleTf(b){const i=+b.dataset.tf,c=b.closest(".cmp");if(c){const d=c.querySelector(".tfsbox");if(d){d.remove();return}}
+  await loadJS("tafsir.js","TFS");if(!window.TFS){toast("تعذّر تحميل التفسير، تأكد من الاتصال بالإنترنت أول مرة");return}
+  const h=`<div class="tfsbox"><b>المعنى:</b> ${TFS[i]}<div class="muted" style="font-size:12px">التفسير الميسّر</div></div>`;if(c)c.insertAdjacentHTML("beforeend",h);else showTafsir(i)}
+async function showTafsir(i){await loadJS("tafsir.js","TFS");if(!window.TFS){toast("تعذّر تحميل التفسير، تأكد من الاتصال بالإنترنت أول مرة");return}
+  openSheet(`<h3>${ref(i)}</h3><div class="q">${TEXT[i]}</div><div class="tfsbox"><b>المعنى:</b> ${TFS[i]}</div><div class="muted" style="font-size:12.5px">من «التفسير الميسّر» — مجمع الملك فهد لطباعة المصحف الشريف.</div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="tpl">▶ استمع</button><button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
+  $("#tpl").onclick=()=>playFrom(i,true)}
+
 
 /* ---------- المنظومة ---------- */
 const PO=Q.poem;
@@ -940,6 +1151,8 @@ function sources(){openSheet(`<h3>المصادر</h3><ul class="src">
  <li><b>المنظومة:</b> «هداية المرتاب» لعلم الدين السخاوي (ت ٦٤٣هـ)، نص تراثي.</li>
  <li><b>التلاوة:</b> المصحف المعلّم والمرتّل بصوت الشيخ محمود خليل الحصري رحمه الله، من موقع EveryAyah.com، آيةً آية.</li>
  <li><b>ألوان التجويد:</b> بيانات أحكام التجويد من Quran.com، طُبّقت على نص تنزيل نفسه بعد مطابقة الحروف آلياً.</li>
+ <li><b>المعاني:</b> «التفسير الميسّر» — نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف، بنصّه من مشروع تنزيل (Tanzil.net) المتاح للاستخدام غير التجاري. والتطبيق مجاني.</li>
+ <li><b>أسئلة مستويات التجويد:</b> من متن «تحفة الأطفال» و«المقدمة الجزرية» لابن الجزري وما تقرّر في كتب التجويد لرواية حفص من طريق الشاطبية. وأسئلة «ما حكم الحرف المعلَّم» و«استخرج من الآيات» مولّدة آلياً من بيانات ألوان التجويد.</li>
  <li><b>الخط:</b> خط أميري قرآن (Amiri Quran) — رخصة SIL المفتوحة.</li>
  <li><b>تمييز الكلمات المختلفة:</b> يُحسب آلياً بمقارنة كلمات الآيتين بعد حذف التشكيل.</li></ul>
  <button class="btn light" onclick="closeSheet()">إغلاق</button>`)}

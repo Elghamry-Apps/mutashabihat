@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 Ahmed El-Ghamry (أحمد الغمري). All rights reserved. جميع الحقوق محفوظة. لا يجوز بيعه أو نشره باسم آخر أو تعديله أو إضافة إعلانات إليه إلا بإذن مكتوب. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -360,7 +361,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.0.0";
+const VERSION="3.1.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -913,7 +914,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
    <div class="set" style="flex-wrap:wrap"><span>حفظ تلاوة سورة للاستماع بدون إنترنت</span><div class="row" style="width:100%"><select id="svS" style="flex:1">${NAMES.map((n,s)=>`<option value="${s}">${AR(s+1)}. ${n}</option>`).join("")}</select><button class="btn" id="svB">احفظ</button></div></div>
    <div class="muted">للاستماع: اضغط «استمع للسورة» أعلى السورة، أو اضغط رقم أي آية ﴿ ﴾ ليبدأ منها. التلاوة تحتاج إنترنت إلا للسور المحفوظة.</div></div>
   <div class="card"><div class="ctitle">عن التطبيق</div><div class="muted" style="margin-top:4px">يساعد حافظ القرآن على التفريق بين الآيات المتشابهة: في المصحف تُعلَّم كل آية لها شبيه، وبالضغط عليها تظهر كل المواضع مع تلوين الكلمات المختلفة. وفيه فهرس مرقّم لـ${AR(G.length)} موضعاً، واختبار، ومنظومة السخاوي.</div>
-   <div class="row" style="margin-top:10px"><button class="btn" id="srcB">المصادر</button><button class="btn light" id="tourB">الجولة التعريفية</button></div></div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="srcB">المصادر</button><button class="btn light" id="tourB">الجولة التعريفية</button></div><button class="btn light" id="rtB" style="margin-top:8px;width:100%">© حقوق الملكية وشروط الاستخدام</button></div>
   <div class="card"><div class="ctitle">تثبيت التطبيق</div><div class="muted">من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» ليعمل كتطبيق بدون إنترنت.</div>
    <button class="btn light" id="shareApp" style="margin-top:8px">أرسل التطبيق لغيرك</button></div>
   <div class="card"><div class="ctitle">بيانات الاختبار</div><div class="muted">تُحفظ نتائجك على هذا الجهاز فقط.</div><button class="btn light" id="rs" style="margin-top:8px">مسح نتائج الاختبار</button></div>${FOOT()}`;
@@ -921,7 +922,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
   $("#sy").onclick=()=>{S.sym=!S.sym;applySet();viewMore()};
   $("#fm").onclick=()=>{S.size=Math.max(18,S.size-2);applySet();$("#fz").textContent=AR(S.size)};
   $("#fp").onclick=()=>{S.size=Math.min(44,S.size+2);applySet();$("#fz").textContent=AR(S.size)};
-  $("#srcB").onclick=sources;$("#tourB").onclick=showOnb;
+  $("#srcB").onclick=sources;$("#rtB").onclick=rights;$("#tourB").onclick=showOnb;
   $("#tjS").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();viewMore()};
   $("#recS").onchange=e=>{S.rec=e.target.value;applySet();if(PL.on)pUI()};
   $("#repS").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.rep=+b.dataset.v;applySet();$("#repS").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
@@ -941,6 +942,15 @@ function sources(){openSheet(`<h3>المصادر</h3><ul class="src">
  <li><b>ألوان التجويد:</b> بيانات أحكام التجويد من Quran.com، طُبّقت على نص تنزيل نفسه بعد مطابقة الحروف آلياً.</li>
  <li><b>الخط:</b> خط أميري قرآن (Amiri Quran) — رخصة SIL المفتوحة.</li>
  <li><b>تمييز الكلمات المختلفة:</b> يُحسب آلياً بمقارنة كلمات الآيتين بعد حذف التشكيل.</li></ul>
+ <button class="btn light" onclick="closeSheet()">إغلاق</button>`)}
+
+function rights(){openSheet(`<h3>حقوق الملكية وشروط الاستخدام</h3>
+ <div style="font-weight:800;text-align:center;color:var(--em2);margin:6px 0">© ٢٠٢٦ أحمد الغمري — جميع الحقوق محفوظة</div>
+ <div class="muted">تطبيق «ضبط المتشابهات من الآيات» بتصميمه وبرمجته ورسوماته وأيقونته وطريقة عرضه ملكٌ لصاحبه، ومحميٌّ بأنظمة حماية حقوق المؤلف.</div>
+ <ul class="src">
+ <li><b>مسموح للجميع:</b> استخدام التطبيق مجاناً، ومشاركة رابطه مع الآخرين.</li>
+ <li><b>غير مسموح إلا بإذن مكتوب من صاحب التطبيق:</b> بيع التطبيق أو أي نسخة منه أو جعله بمقابل مادي · نشره أو نشر نسخة معدّلة منه باسم آخر أو رفعه على متاجر التطبيقات · إضافة إعلانات إليه أو إلى أي نسخة منه · استخدام تصميمه أو أيقونته أو رسوماته في عمل آخر.</li>
+ <li><b>المحتوى الشرعي:</b> القرآن الكريم وكتب العلماء ليست ملكاً للتطبيق، ومصادرها ورخصها مذكورة في صفحة «المصادر». والحقوق المحفوظة هنا تخص التطبيق نفسه، لا هذا المحتوى.</li></ul>
  <button class="btn light" onclick="closeSheet()">إغلاق</button>`)}
 
 /* ---------- start ---------- */

@@ -221,6 +221,18 @@ body.playing .tsbar{bottom:calc(140px + env(safe-area-inset-bottom))}
 .daily{border:1.5px solid var(--gold)}.daily .ctitle svg,.ctitle svg,h3 svg{width:20px;height:20px;vertical-align:-4px}
 .okb{color:var(--ok);font-weight:700;font-size:13px}
 .misc .ref{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+#news{position:fixed;inset:0;z-index:85;background:rgba(4,30,27,.62);display:flex;align-items:center;justify-content:center;padding:14px;animation:fadeIn .25s}
+#news .nbox{background:var(--paper);border:1.5px solid var(--gold);border-radius:24px;max-width:460px;width:100%;max-height:92vh;display:flex;flex-direction:column;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#news .nhead{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,var(--em2),var(--em));color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+#news .nhead img{width:54px;height:54px;border-radius:14px}
+#news .nhead small{color:var(--gold2);font-size:12.5px}#news .nhead h2{margin:0;font:700 26px/1.3 "Kufi",serif;color:var(--gold2)}
+#news .nlist{overflow-y:auto;flex:1;margin-bottom:10px}
+#news .nitem{display:flex;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line)}
+#news .nitem>i{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(19,120,107,.12);color:var(--em);display:grid;place-items:center}
+#news .nitem>i svg{width:22px;height:22px}
+#news .nitem b{font-size:16px}#news .nitem p{margin:3px 0;font-size:14px;line-height:1.75;color:var(--ink)}
+#news .nw{font-size:13px;color:var(--muted);background:rgba(214,169,72,.12);border-radius:10px;padding:5px 8px;margin:4px 0}#news .nw span{color:var(--gold3);font-weight:700}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px;margin:0 0 12px;box-shadow:var(--sh1)}
 .seg button{flex:1;border:0;background:none;border-radius:14px;padding:9px 4px;font:700 15px "Plex";color:var(--muted)}
 .seg button.on{background:var(--em);color:#fff}
@@ -404,7 +416,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.3.0";
+const VERSION="3.3.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -578,12 +590,34 @@ const ONB=[
  {t:"اضغط الآية الملوّنة",d:"في المصحف، كل آية لها شبيه عليها لون خفيف ورمز صغير. اضغط عليها لترى كل المواضع التي تشبهها.",pic:`<svg viewBox="0 0 230 170"><rect x="10" y="20" width="210" height="130" rx="16" fill="#fffaf0"/><rect x="28" y="44" width="174" height="14" rx="7" fill="#d9cfb8"/><rect x="28" y="70" width="174" height="22" rx="8" fill="#cfe7e1"/><rect x="40" y="76" width="140" height="10" rx="5" fill="#13786b"/><circle cx="192" cy="81" r="7" fill="#13786b"/><rect x="28" y="104" width="150" height="14" rx="7" fill="#d9cfb8"/><path d="M150 120 l18 30 l6-10 l12 2z" fill="#f6dc93" stroke="#a8761f" stroke-width="2"/></svg>`},
  {t:"الأحمر هو الفرق",d:"تظهر الآيات متقابلة، والكلمات المختلفة باللون الأحمر، فركّز عليها. وتحتها «لماذا اختلف اللفظ؟» من كتاب الكرماني، وزر للاستماع للمقارنة.",pic:`<svg viewBox="0 0 230 170"><rect x="10" y="14" width="210" height="64" rx="14" fill="#e5f1ec"/><rect x="10" y="90" width="210" height="64" rx="14" fill="#fffaf0"/><rect x="26" y="36" width="70" height="12" rx="6" fill="#1d2725"/><rect x="104" y="36" width="50" height="12" rx="6" fill="#1d2725"/><rect x="162" y="36" width="44" height="12" rx="6" fill="#1d2725"/><rect x="26" y="112" width="70" height="12" rx="6" fill="#1d2725"/><rect x="104" y="108" width="50" height="20" rx="6" fill="#fbdcd2"/><rect x="108" y="112" width="42" height="12" rx="6" fill="#b3341f"/><rect x="162" y="112" width="44" height="12" rx="6" fill="#1d2725"/></svg>`},
  {t:"اختر أجزاءك وابدأ",d:"في الفهرس والاختبار اختر الأجزاء التي تحفظها، وعلّم كل موضع «أتقنته» أو «يحتاج مراجعة». وفي المصحف جرّب «اختبر نفسك» لتُخفى الكلمات المختلفة.",pic:`<svg viewBox="0 0 230 170">${Array.from({length:12},(_,k)=>`<rect x="${20+(k%4)*50}" y="${24+Math.floor(k/4)*44}" width="40" height="34" rx="10" fill="${k>7?"#13786b":"#fffaf0"}"/><text x="${40+(k%4)*50}" y="${47+Math.floor(k/4)*44}" text-anchor="middle" font-size="15" font-family="Plex" fill="${k>7?"#fff":"#1d2725"}">${["١٩","٢٠","٢١","٢٢","٢٣","٢٤","٢٥","٢٦","٢٧","٢٨","٢٩","٣٠"][k]}</text>`).join("")}</svg>`}];
+ONB.push({t:"سمّع وراجع كل يوم",d:"زر «سمّع» يخفي الآيات لتسمّع من حفظك وتعلّم الكلمات التي أخطأت فيها. وبطاقة «مراجعة اليوم» في الرئيسية تختار لك ما حان وقت مراجعته.",pic:`<svg viewBox="0 0 230 170"><rect x="10" y="16" width="210" height="138" rx="16" fill="#fffaf0"/><rect x="28" y="36" width="174" height="12" rx="6" fill="#1d2725"/>${[64,90,116].map(y=>`<path d="M28 ${y}h44M80 ${y}h40M128 ${y}h30M166 ${y}h36" stroke="#d9cfb8" stroke-width="4" stroke-linecap="round"/>`).join("")}<rect x="78" y="52" width="46" height="20" rx="6" fill="#fbdcd2"/><rect x="84" y="58" width="34" height="8" rx="4" fill="#b3341f"/><circle cx="190" cy="136" r="16" fill="#13786b"/><rect x="185" y="126" width="10" height="16" rx="5" fill="#fff"/></svg>`});
+ONB.push({t:"اختبر بمستويات وتحدَّ حلقتك",d:"في «الاختبار» خمسة مستويات تتعمّق تدريجياً في المتشابهات والتجويد، واختبار للمعاني. وأرسل «تحدّي الحلقة» لأصدقائك ليجيبوا الأسئلة نفسها. واحفظ بياناتك من الإعدادات في نسخة احتياطية.",pic:`<svg viewBox="0 0 230 170">${[0,1,2,3,4].map(k=>`<rect x="${30+k*36}" y="${130-k*22}" width="28" height="${22+k*22}" rx="6" fill="${k<3?"#13786b":"#d6a948"}"/><text x="${44+k*36}" y="${124-k*22}" text-anchor="middle" font-size="14" font-family="Plex" fill="#fff">${"١٢٣٤٥"[k]}</text>`).join("")}<circle cx="196" cy="34" r="16" fill="#f6dc93"/><text x="196" y="40" text-anchor="middle" font-size="17">🏆</text></svg>`});
 function showOnb(){let k=0;const d=document.createElement("div");d.id="onb";document.body.appendChild(d);
-  const end=()=>{ls.set("onb",1);d.remove()};
+  const end=()=>{ls.set("onb",1);ls.set("news",NEWS_ID);d.remove()};
   const draw=()=>{const s=ONB[k];d.innerHTML=`<div class="pic">${s.pic}</div><h2>${s.t}</h2><p>${s.d}</p><div class="dots">${ONB.map((_,j)=>`<i class="${j===k?"on":""}"></i>`).join("")}</div>
    <div class="row" style="justify-content:center"><button class="btn gold" id="onN">${k<ONB.length-1?"التالي":"ابدأ"}</button>${k<ONB.length-1?`<button class="btn light" id="onS" style="background:rgba(255,255,255,.12);color:#fff">تخطَّ</button>`:""}</div>`;
    $("#onN").onclick=()=>{if(k<ONB.length-1){k++;draw()}else end()};if($("#onS"))$("#onS").onclick=end};
   draw()}
+
+
+/* ---------- ما الجديد ---------- */
+const NEWS_ID="3.3";
+const NEWS=[
+ {ic:"mic",t:"تسمّع حفظك وتعلّم أخطاءك",d:"تختفي الآيات فتسمّع من حفظك، ثم تكشفها كلمة كلمة أو آية آية. والمس أي كلمة أخطأت فيها لتُحفظ في «أخطاء التسميع» وتعود إليك في المراجعة.",w:"مربع «التسميع» في الشاشة الرئيسية، أو زر «سمّع» أعلى أي سورة في المصحف.",go:()=>{const i=ls.get("last",0)||0,s=SURA_OF[i];tab="mushaf";openTasmee(STARTS[s],STARTS[s]+COUNTS[s]-1,()=>openSura(s))}},
+ {ic:"cal",t:"تراجع كل يوم ما يحتاج مراجعة",d:"تختار لك «مراجعة اليوم» المواضع التي حان وقتها: ما تتقنه يتأخر موعده، وما تخطئ فيه يعود إليك غداً، وتصعب الأسئلة كلما تقدّمت.",w:"بطاقة «مراجعة اليوم» في أعلى الشاشة الرئيسية.",go:()=>{go("home");setTimeout(()=>{const e=$(".daily");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},150)}},
+ {ic:"quiz",t:"تختبر نفسك بخمسة مستويات",d:"في المتشابهات: من «في أي سورة؟» إلى «أكمل الآية» ثم «اكتب من حفظك». وفي التجويد: من التعريفات إلى «ما حكم الحرف المعلَّم؟» و«استخرج الأحكام من الآيات» ثم أسئلة الجزرية.",w:"تبويب «الاختبار» في أسفل الشاشة، ثم اختر القسم والمستوى.",go:()=>go("quiz")},
+ {ic:"mushaf",t:"تفهم معنى أي آية",d:"المس أي آية في المصحف ليظهر معناها من «التفسير الميسّر»، وفي صفحة المقارنة زر «المعنى» تحت كل موضع. وفي الاختبار قسم «المعاني»: تقرأ المعنى وتختار آيته.",w:"تبويب «المصحف» في أسفل الشاشة.",go:()=>go("mushaf")},
+ {ic:"index",t:"تستخرج المتشابهات بنفسك",d:"تمرين «استخرج الفروق»: تظهر آيتان متشابهتان فتلمس الكلمات المختلفة. ودرسان جديدان: «كيف تستخرج المتشابهات بنفسك» و«كيف تفهم معنى الآية».",w:"الاختبار ← المتشابهات ← «استخرج الفروق بنفسك»، والدروس ← دروس المتشابهات.",go:()=>go("lessons")},
+ {ic:"users",t:"تتحدّى حلقتك وأصدقاءك",d:"أنشئ رابطاً فيه الأسئلة نفسها للجميع وأرسله في مجموعة واتساب، وكل واحد يجيب ثم يرسل لك نتيجته ووقته.",w:"مربع «تحدَّ حلقتك» في الشاشة الرئيسية، أو في صفحة الاختبار.",go:()=>{go("quiz");newChallenge()}},
+ {ic:"gear",t:"تحفظ بياناتك في نسخة احتياطية",d:"احفظ ملاحظاتك ونتائجك ومواعيد مراجعتك في ملف، واسترجعها إذا غيّرت الهاتف أو مسحت المتصفح.",w:"الإعدادات (رمز الترس أعلى الشاشة) ← «نسختي الاحتياطية».",go:()=>go("more")}];
+function showNews(){const d=document.createElement("div");d.id="news";
+  d.innerHTML=`<div class="nbox"><div class="nhead"><img src="logo.svg" alt=""><div><small>جديد التطبيق · الإصدار ${VERSION}</small><h2>الآن يمكنك</h2></div></div>
+  <div class="nlist">${NEWS.map((n,k)=>`<div class="nitem"><i>${svgI(n.ic)}</i><div><b>${n.t}</b><p>${n.d}</p><div class="nw"><span>📍 مكانها:</span> ${n.w}</div><button class="linkbtn" data-k="${k}">جرّبها الآن ←</button></div></div>`).join("")}
+  <div class="muted" style="font-size:12.5px;padding:4px 2px">وأصلحنا أيضاً مشكلات كانت تسبّب تعليق بعض الشاشات عند ضعف الإنترنت.</div></div>
+  <button class="btn gold" id="nOk" style="width:100%">فهمت، بارك الله فيكم</button><div class="muted" style="font-size:12px;text-align:center;margin-top:6px">تجد هذه الرسالة دائماً في الإعدادات ← «ما الجديد»</div></div>`;
+  document.body.appendChild(d);const close=()=>{ls.set("news",NEWS_ID);d.remove()};
+  $("#nOk").onclick=close;d.onclick=e=>{if(e.target===d)close()};
+  d.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{close();stack=[];NEWS[+b.dataset.k].go()})}
 
 /* ---------- الرئيسية ---------- */
 const DAYN=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -1298,8 +1332,14 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
    <div class="set" style="flex-wrap:wrap"><span>تكرار كل آية (للحفظ)</span><div class="chips" id="repS" style="padding:0;width:100%">${[1,2,3,5,10].map(n=>`<button data-v="${n}" class="${S.rep==n?"on":""}">${n==1?"مرة":AR(n)+" مرات"}</button>`).join("")}</div></div>
    <div class="set" style="flex-wrap:wrap"><span>حفظ تلاوة سورة للاستماع بدون إنترنت</span><div class="row" style="width:100%"><select id="svS" style="flex:1">${NAMES.map((n,s)=>`<option value="${s}">${AR(s+1)}. ${n}</option>`).join("")}</select><button class="btn" id="svB">احفظ</button></div></div>
    <div class="muted">للاستماع: اضغط «استمع للسورة» أعلى السورة، أو اضغط رقم أي آية ﴿ ﴾ ليبدأ منها. التلاوة تحتاج إنترنت إلا للسور المحفوظة.</div></div>
-  <div class="card"><div class="ctitle">عن التطبيق</div><div class="muted" style="margin-top:4px">يساعد حافظ القرآن على التفريق بين الآيات المتشابهة: في المصحف تُعلَّم كل آية لها شبيه، وبالضغط عليها تظهر كل المواضع مع تلوين الكلمات المختلفة. وفيه فهرس مرقّم لـ${AR(G.length)} موضعاً، واختبار، ومنظومة السخاوي.</div>
-   <div class="row" style="margin-top:10px"><button class="btn" id="srcB">المصادر</button><button class="btn light" id="tourB">الجولة التعريفية</button></div><button class="btn light" id="rtB" style="margin-top:8px;width:100%">© حقوق الملكية وشروط الاستخدام</button></div>
+  <div class="card"><div class="ctitle">عن التطبيق</div><div class="muted" style="margin-top:4px;line-height:1.9">يساعد حافظ القرآن على التفريق بين الآيات المتشابهة وضبط حفظه:
+   <br>• <b>المصحف:</b> تُعلَّم فيه كل آية لها شبيه، وبلمسها تظهر كل المواضع والكلمات المختلفة بالأحمر، مع توجيه الكرماني، والاستماع للحصري، وتلوين أحكام التجويد. ولمس أي آية أخرى يُظهر معناها من التفسير الميسّر.
+   <br>• <b>التسميع:</b> تُخفى الآيات وتكشفها بنفسك، وتعلّم الكلمات التي أخطأت فيها لتعود إليك في المراجعة.
+   <br>• <b>مراجعة اليوم:</b> تختار لك كل يوم المواضع التي حان وقتها؛ ما تتقنه يتأخر وما تخطئ فيه يعود غداً.
+   <br>• <b>الاختبار:</b> خمسة مستويات في المتشابهات وخمسة في التجويد، واختبار للمعاني، وتمرين «استخرج الفروق»، و«تحدّي الحلقة» برابط موحّد الأسئلة.
+   <br>• <b>الفهرس</b> لـ${AR(G.length)} موضعاً، و<b>الدروس</b> في التجويد والمتشابهات، و<b>منظومة السخاوي</b>.
+   <br>• <b>نسخة احتياطية</b> لبياناتك في ملف تسترجعه متى شئت.</div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="srcB">المصادر</button><button class="btn light" id="tourB">الجولة التعريفية</button><button class="btn light" id="newsB">ما الجديد</button></div><button class="btn light" id="rtB" style="margin-top:8px;width:100%">© حقوق الملكية وشروط الاستخدام</button></div>
   <div class="card"><div class="ctitle">تثبيت التطبيق</div><div class="muted">من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» ليعمل كتطبيق بدون إنترنت.</div>
    <button class="btn light" id="shareApp" style="margin-top:8px">أرسل التطبيق لغيرك</button></div>
   ${backupCard()}<div class="card"><div class="ctitle">بيانات الاختبار</div><div class="muted">تُحفظ نتائجك على هذا الجهاز فقط.</div><button class="btn light" id="rs" style="margin-top:8px">مسح نتائج الاختبار</button></div>${FOOT()}`;
@@ -1307,7 +1347,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
   $("#sy").onclick=()=>{S.sym=!S.sym;applySet();viewMore()};
   $("#fm").onclick=()=>{S.size=Math.max(18,S.size-2);applySet();$("#fz").textContent=AR(S.size)};
   $("#fp").onclick=()=>{S.size=Math.min(44,S.size+2);applySet();$("#fz").textContent=AR(S.size)};
-  bindBackup();$("#srcB").onclick=sources;$("#rtB").onclick=rights;$("#tourB").onclick=showOnb;
+  bindBackup();$("#newsB").onclick=showNews;$("#srcB").onclick=sources;$("#rtB").onclick=rights;$("#tourB").onclick=showOnb;
   $("#tjS").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();viewMore()};
   $("#recS").onchange=e=>{S.rec=e.target.value;applySet();if(PL.on)pUI()};
   $("#repS").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.rep=+b.dataset.v;applySet();$("#repS").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
@@ -1342,10 +1382,10 @@ function rights(){openSheet(`<h3>حقوق الملكية وشروط الاستخ
 
 /* ---------- start ---------- */
 go("home");
-{const c=chParse(location.hash||"");if(c){history.replaceState(null,"",location.pathname);viewChallenge(c)}}
+let CH_OPEN=false;{const c=chParse(location.hash||"");if(c){CH_OPEN=true;history.replaceState(null,"",location.pathname);viewChallenge(c)}}
 window.addEventListener("hashchange",()=>{const c=chParse(location.hash||"");if(c){history.replaceState(null,"",location.pathname);viewChallenge(c)}});
 $("#splashVer").textContent="الإصدار v"+VERSION;
-setTimeout(()=>{const s=$("#splash");s.classList.add("off");setTimeout(()=>s.remove(),600);if(!ls.get("onb",0))showOnb()},1900);
+setTimeout(()=>{const s=$("#splash");s.classList.add("off");setTimeout(()=>s.remove(),600);if(!ls.get("onb",0))showOnb();else if(ls.get("news","")!==NEWS_ID&&!CH_OPEN)showNews()},1900);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js").then(r=>{r.onupdatefound=()=>{const w=r.installing;w.onstatechange=()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)toast("تم تحديث التطبيق — أعد فتحه")}}}).catch(()=>{})}
 </script>

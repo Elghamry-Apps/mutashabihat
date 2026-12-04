@@ -474,7 +474,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 let tab="home",stack=[];
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{stack=[];go(b.dataset.t)});
 $("#backBtn").onclick=()=>{const p=stack.pop();if(p)p();else go(tab)};
-const APP_DESC="تطبيق «ضبط المتشابهات من الآيات» يعين حافظ القرآن على ضبط الآيات المتشابهة: مقارنة المواضع، والتسميع، والمراجعة اليومية، واختبارات بمستويات. مجاني وبلا إعلانات.";
+const APP_DESC="تطبيق «ضبط المتشابهات من الآيات» يعين حافظ القرآن على ضبط الآيات المتشابهة: مقارنة المواضع، والتسميع، والمراجعة اليومية، واختبارات بمستويات في المتشابهات والتجويد والمعاني، ودروس في القراءات (ورش وقالون والدوري) مع الاستماع لها. مجاني وبلا إعلانات، ويعمل بدون إنترنت.";
 let SHR={t:APP_DESC,h:""},SHEET_SHR=null;
 ICON.share='<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>';
 const SHARE_IC=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>`;
@@ -1460,7 +1460,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
   $("#repS").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.rep=+b.dataset.v;applySet();$("#repS").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
   $("#svB").onclick=e=>saveSura(+$("#svS").value,e.target);
   $("#rs").onclick=()=>{if(confirmBox())return};
-  $("#shareApp").onclick=async()=>{const u=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:"ضبط المتشابهات من الآيات",text:"تطبيق ضبط المتشابهات من الآيات",url:u});return}}catch(e){if(e.name==="AbortError")return}try{await navigator.clipboard.writeText(u);toast("تم نسخ الرابط")}catch(e){}}}
+  $("#shareApp").onclick=()=>{setShare(APP_DESC,"");shareCurrent()}}
 function confirmBox(){openSheet(`<h3>مسح نتائج الاختبار؟</h3><div class="muted">سيتم حذف الأيام المتتالية والأخطاء المحفوظة.</div><div class="row" style="margin-top:12px"><button class="btn" id="yes" style="background:var(--bad)">نعم، امسح</button><button class="btn light" id="no">إلغاء</button></div>`);
   $("#yes").onclick=()=>{Object.assign(QS,{mist:[],days:[],best:0,total:0,right:0});saveQS();closeSheet();toast("تم المسح")};$("#no").onclick=closeSheet}
 function sources(){openSheet(`<h3>المصادر</h3><ul class="src">

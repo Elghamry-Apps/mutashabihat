@@ -461,7 +461,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.8.1";
+const VERSION="3.8.2";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -493,7 +493,9 @@ function lcs(A,B){const n=A.length,m=B.length,dp=Array.from({length:n+1},()=>new
   const ca=new Array(n).fill(false),cb=new Array(m).fill(false);let i=0,j=0;
   while(i<n&&j<m){if(A[i]===B[j]){ca[i]=cb[j]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
   return [ca,cb]}
-function wordsHTML(tokens,common,cls){let k=0;return tokens.map(t=>{if(!isWord(t))return `<span class="ano">${t}</span>`;const c=common?common[k++]:true;return c?t:`<span class="w ${cls}">${t}</span>`}).join(" ")}
+function wordsHTML(tokens,common,cls){let k=0;return tokens.map(t=>{if(!isWord(t))return `<span class="ano">${t}</span>`;const c=common?common[k++]:true;return c?t:`<span class="w ${cls}">${ZW}${t}${ZW}</span>`}).join(" ")}
+/* ZWNJ around word spans: stops WebKit (iPhone/Android) from dropping the first word of a new text run below the line */
+const ZW="\u200c";
 
 /* ---------- settings ---------- */
 const S=Object.assign({theme:"light",size:26,sym:true,taj:false,rec:"m",rep:1,test:false},ls.get("set",{}));
@@ -553,7 +555,7 @@ function buildHide(){HIDE={};for(const g of G){if(g.f||g.s.length!==1)continue;c
   const sw=TEXT[i].split(" ").filter(isWord).map(norm);const keep=new Array(sw.length).fill(true);
   for(const m of g.m){const w=tok(m).filter(isWord).map(norm);const [ca]=lcs(sw,w);ca.forEach((c,k)=>{if(!c)keep[k]=false})}
   const set=HIDE[i]||new Set();keep.forEach((c,k)=>{if(!c)set.add(k)});if(set.size)HIDE[i]=set}}
-function hiddenAyah(i){const set=HIDE[i];let k=0;return TEXT[i].split(" ").map(t=>{if(!isWord(t))return `<span class="ano">${t}</span>`;const h=set&&set.has(k++);return h?`<span class="hid">${t}</span>`:t}).join(" ")}
+function hiddenAyah(i){const set=HIDE[i];let k=0;return TEXT[i].split(" ").map(t=>{if(!isWord(t))return `<span class="ano">${t}</span>`;const h=set&&set.has(k++);return h?`<span class="hid">${ZW}${t}${ZW}</span>`:t}).join(" ")}
 
 /* ---------- التجويد ---------- */
 let TAJ_FAIL=0;function loadTaj(){if(window.TAJ)return Promise.resolve(true);if(Date.now()-TAJ_FAIL<60000)return Promise.resolve(false);return loadJS("tajweed.js","TAJ").then(ok=>{if(!ok){TAJ_FAIL=Date.now();toast("تعذّر تحميل بيانات التجويد — تأكد من الاتصال بالإنترنت")}return ok})}
@@ -762,7 +764,7 @@ async function viewKhw(sel,sura){await loadJS("khawatim.js","KHW");if(!window.KH
   if(sel&&KHW_HINT[sel])h+=`<div class="note">💡 «${sel}»: ${KHW_HINT[sel]} وهذه قاعدة أغلبية، فاقرأ المعنى لتتأكد.</div>`;
   h+=list.slice(0,200).map(([i,k])=>{const toks=TEXT[i].split(" "),tl=new Set(khwTail(i));
     return `<div class="card cmp khi"><div class="ref"><b>${ref(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-tf="${i}">المعنى</button><button class="linkbtn" data-go="${i}">افتحها</button></span></div>
-    <div class="q">${toks.map((t,x)=>tl.has(x)?`<span class="khw">${t}</span>`:t).join(" ")}</div></div>`}).join("")+(list.length>200?`<div class="muted" style="text-align:center">أول ٢٠٠ موضع — اختر سورة لتقليل النتائج</div>`:"");
+    <div class="q">${toks.map((t,x)=>tl.has(x)?`<span class="khw">${ZW}${t}${ZW}</span>`:t).join(" ")}</div></div>`}).join("")+(list.length>200?`<div class="muted" style="text-align:center">أول ٢٠٠ موضع — اختر سورة لتقليل النتائج</div>`:"");
   main.innerHTML=h+FOOT();
   $("#khS").onchange=e=>viewKhw(sel,e.target.value);
   main.querySelectorAll(".khc [data-k]").forEach(b=>b.onclick=()=>viewKhw(b.dataset.k,$("#khS").value));
@@ -803,7 +805,7 @@ async function openMPage(p,focus){p=Math.max(0,Math.min(603,p));if(!window.MLAY)
     if(ln.h!=null){h+=`<div class="ml mh"><span>سُورَةُ ${NAMES[ln.h]}</span></div>`;return}
     if(ln.b){h+=`<div class="ml mb"><span class="mi">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span></div>`;return}
     h+=`<div class="ml"><span class="mi">`+ln.map(([i,a,b,e])=>{const gs=GROUP_OF[i];const id=seen.has(i)?"":` id="a${i}"`;seen.add(i);
-      return `<span class="ay${gs?" has"+(gs.some(g=>g.f)?" full":""):""}"${id} data-i="${i}">${segHTML(i,a,b)}${e?` <span class="ano pl" data-p="${i}">${"۝"+AR(AYA_OF[i])}</span>`:""}</span>`}).join(" ")+`</span></div>`});
+      return `<span class="ay${gs?" has"+(gs.some(g=>g.f)?" full":""):""}"${id} data-i="${i}">${ZW}${segHTML(i,a,b)}${ZW}${e?` <span class="ano pl" data-p="${i}">${"۝"+AR(AYA_OF[i])}</span>`:""}</span>`}).join(" ")+`</span></div>`});
   h+=`</div><div class="mfoot"><span>${AR(p+1)}</span></div></div>
   <div class="pager">${p<603?`<button class="btn light" id="nx">← الصفحة التالية</button>`:"<span></span>"}${p>0?`<button class="btn light" id="pv">الصفحة السابقة →</button>`:""}</div>
   <div class="muted" style="font-size:12px;text-align:center;margin:6px 0 14px">اسحب يميناً أو يساراً لتقليب الصفحات</div>`;
@@ -852,7 +854,7 @@ function viewFawFam(fi){const f=FAW[fi];setHead(f.t,true);setShare(`الفواص
   main.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>fawAyah(+b.dataset.i));$("#fwQ1").onclick=()=>startFaw(QCFG.n,fi)}
 function fawAyah(i){const hits=(FAW_AT[i]||[]);const toks=TEXT[i].split(" ");const hl=new Set();hits.forEach(([,,a,b])=>{for(let k=a;k<=b;k++)hl.add(k)});
   SHEET_SHR={t:`﴿${TEXT[i]}﴾ [${ref(i)}]`,h:`#a=${i+1}`};
-  openSheet(`<div class="cmp"><div class="ref"><b>${ref(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-tf="${i}">المعنى</button></span></div><div class="q">${toks.map((t,k)=>hl.has(k)?`<span class="khw">${t}</span>`:t).join(" ")}</div></div>
+  openSheet(`<div class="cmp"><div class="ref"><b>${ref(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-tf="${i}">المعنى</button></span></div><div class="q">${toks.map((t,k)=>hl.has(k)?`<span class="khw">${ZW}${t}${ZW}</span>`:t).join(" ")}</div></div>
   <div class="row" style="margin-top:10px"><button class="btn" id="fwGo">افتحها في المصحف</button><button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
   $("#sheet").querySelector("[data-pl]").onclick=()=>playFrom(i,true);$("#sheet").querySelector("[data-tf]").onclick=e=>toggleTf(e.target);
   $("#fwGo").onclick=()=>{closeSheet();setTab("mushaf");openAt(i)}}
@@ -1026,7 +1028,7 @@ function closeSheet(){SHEET_SHR=null;const sh=$("#sheet"),d=$("#dim");sh.classLi
 $("#dim").onclick=closeSheet;
 function groupHTML(g){
   const src=tok(g.s),srcW=src.filter(isWord).map(norm);
-  const nextCtx=a=>{const n=a[a.length-1]+1;if(!g.c||n>=6236||SURA_OF[n]!==SURA_OF[a[a.length-1]])return"";return ` <span class="ctx">${TEXT[n].split(" ").slice(0,6).join(" ")} …</span>`};
+  const nextCtx=a=>{const n=a[a.length-1]+1;if(!g.c||n>=6236||SURA_OF[n]!==SURA_OF[a[a.length-1]])return"";return ` <span class="ctx">${ZW}${TEXT[n].split(" ").slice(0,6).join(" ")} …</span>`};
   // union of words that differ in source vs any match
   const srcCommonAll=new Array(srcW.length).fill(true);
   const items=g.m.map(m=>{const t=tok(m),w=t.filter(isWord).map(norm);const [ca,cb]=lcs(srcW,w);ca.forEach((c,k)=>{if(!c)srcCommonAll[k]=false});return {m,t,cb,same:ca.every(Boolean)&&cb.every(Boolean)}});
@@ -1194,7 +1196,7 @@ function openTasmee(a,b,back){b=Math.min(b,6235);TS={a,b,cur:0,w:[],sess:new Set
   <div class="row" style="margin-top:6px"><span class="muted">تلميح:</span><div class="chips" id="tsH"><button data-v="0" class="on">بلا تلميح</button><button data-v="1">أول كلمة من كل آية</button></div></div></div>
   <div class="reader tsm" id="tsR">${AYA_OF[a]===1&&s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}`;
   let id=0;for(let i=a;i<=b;i++){const toks=TEXT[i].split(" ");let first=true;
-    toks.forEach((t,k)=>{const wd=isWord(t),key=i+"."+k;TS.w.push({key,wd,i});h+=wd?`<span class="tsw h${first?" fw":""}${MIS[key]?" old":""}" data-x="${id}">${t}</span> `:`<span class="tsw h wq" data-x="${id}" data-t="${t}"></span> `;if(wd)first=false;id++});
+    toks.forEach((t,k)=>{const wd=isWord(t),key=i+"."+k;TS.w.push({key,wd,i});h+=wd?`<span class="tsw h${first?" fw":""}${MIS[key]?" old":""}" data-x="${id}">${ZW}${t}${ZW}</span> `:`<span class="tsw h wq" data-x="${id}" data-t="${t}"></span> `;if(wd)first=false;id++});
     h+=`<span class="ano tsn" data-i="${i}">﴿${AR(AYA_OF[i])}﴾</span> `}
   h+=`</div><div class="tsbar" id="tsB"><button id="tsW">كشف كلمة</button><button id="tsA">كشف الآية</button><button id="tsE">إنهاء</button></div>`;
   main.innerHTML=h;

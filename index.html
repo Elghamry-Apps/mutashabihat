@@ -387,7 +387,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.2.0";
+const VERSION="3.2.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -455,7 +455,7 @@ function buildHide(){HIDE={};for(const g of G){if(g.f||g.s.length!==1)continue;c
 function hiddenAyah(i){const set=HIDE[i];let k=0;return TEXT[i].split(" ").map(t=>{if(!isWord(t))return `<span class="ano">${t}</span>`;const h=set&&set.has(k++);return h?`<span class="hid">${t}</span>`:t}).join(" ")}
 
 /* ---------- التجويد ---------- */
-function loadTaj(){if(window.TAJ)return Promise.resolve();return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="tajweed.js";sc.onload=ok;sc.onerror=()=>{toast("تعذّر تحميل بيانات التجويد");no()};document.head.appendChild(sc)})}
+let TAJ_FAIL=0;function loadTaj(){if(window.TAJ)return Promise.resolve(true);if(Date.now()-TAJ_FAIL<60000)return Promise.resolve(false);return loadJS("tajweed.js","TAJ").then(ok=>{if(!ok){TAJ_FAIL=Date.now();toast("تعذّر تحميل بيانات التجويد — تأكد من الاتصال بالإنترنت")}return ok})}
 const MARK=/[\u064B-\u065F\u0670\u06D6-\u06ED]/;
 function ayahHTML(i){if(!S.taj||!window.TAJ)return TEXT[i];const t=TEXT[i],f=TAJ.v[i];let out="",p=0;
   for(let k=0;k<f.length;k+=3){let a=p+f[k];const b=a+f[k+1];while(a>p&&MARK.test(t[a]))a--;out+=t.slice(p,a)+`<span class="c${f[k+2]}">${t.slice(a,b)}</span>`;p=b}
@@ -477,7 +477,7 @@ function markPlaying(){document.querySelectorAll(".ay.playing").forEach(e=>e.cla
 function pUI(){$("#player").classList.toggle("hidden",!PL.on);document.body.classList.toggle("playing",PL.on);if(!PL.on)return;
   $("#pRef").textContent=PL.list?`مقارنة ${AR(PL.li+1)}/${AR(PL.list.length)}: ${ref(PL.i)}`:PL.basm?"البسملة – "+NAMES[SURA_OF[PL.i]]:ref(PL.i)+(S.rep>1?` · تكرار ${AR(S.rep-PL.left+1>S.rep?S.rep:S.rep-PL.left+1)}/${AR(S.rep)}`:"");
   $("#pRec").textContent=RECS[S.rec].n;$("#pPlay").innerHTML=audio.paused?ICP:ICS}
-function playIdx(){const i=PL.i;audio.src=PL.basm?BASM_URL():aurl(i);audio.play().catch(()=>{toast("تعذّر التشغيل — تأكد من الاتصال بالإنترنت أو احفظ السورة أولاً")});markPlaying();pUI()}
+function playIdx(){const i=PL.i;audio.src=PL.basm?BASM_URL():aurl(i);audio.play().catch(e=>{if(e&&e.name==="AbortError")return;pStop();toast("تعذّر التشغيل — تأكد من الاتصال بالإنترنت أو احفظ السورة أولاً")});markPlaying();pUI()}
 function playFrom(i,single){PL.list=null;PL.on=true;PL.i=i;PL.single=!!single;PL.left=S.rep;const s=SURA_OF[i];PL.basm=AYA_OF[i]===1&&s!==0&&s!==8&&!single;playIdx()}
 function pStop(){audio.pause();PL.on=false;document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));pUI()}
 function playList(arr){PL.on=true;PL.list=arr;PL.li=0;PL.i=arr[0];PL.single=true;PL.basm=false;PL.left=1;playIdx();toast("يُشغَّل الموضع وشبيهاته متتالية")}
@@ -489,6 +489,7 @@ audio.onended=()=>{if(PL.list&&PL.li<PL.list.length-1){PL.li++;PL.i=PL.list[PL.l
   const n=PL.i+1;if(n>=6236||SURA_OF[n]!==SURA_OF[PL.i]){pStop();toast("انتهت السورة");return}
   PL.i=n;PL.left=S.rep;playIdx()};
 audio.onplay=audio.onpause=pUI;
+audio.onerror=()=>{if(!PL.on||!audio.src)return;pStop();toast("تعذّر تشغيل التلاوة — تأكد من الاتصال بالإنترنت أو احفظ السورة أولاً")};
 $("#pPlay").onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};
 $("#pStop").onclick=pStop;
 $("#pNext").onclick=()=>{const n=PL.i+1;if(n<6236&&SURA_OF[n]===SURA_OF[PL.i]){PL.basm=false;PL.i=n;PL.left=S.rep;playIdx()}};
@@ -508,7 +509,8 @@ function tajRange(i,from,to){const t=TEXT[i];const f=window.TAJ?TAJ.v[i]:[];let 
 function exHTML(i,k){const toks=TEXT[i].split(" ");let a=0;for(let x=0;x<k[0];x++)a+=toks[x].length+1;let b=a;for(let x=k[0];x<=k[1];x++)b+=toks[x].length+(x<k[1]?1:0);
   return {html:tajRange(i,0,a)+`<mark class="exw">`+tajRange(i,a,b)+`</mark>`+tajRange(i,b,TEXT[i].length),word:TEXT[i].slice(a,b)}}
 async function viewLessons(){setHead("الدروس",false);main.innerHTML=`<div class="card"><div class="muted">جارٍ التحميل…</div></div>`;
-  await loadJS("lessons.js","LES");await loadTaj().catch(()=>{});
+  await loadJS("lessons.js","LES");await loadTaj();
+  if(!window.LES){main.innerHTML=`<div class="card"><div class="muted">تعذّر تحميل الدروس — تأكد من الاتصال بالإنترنت.</div><button class="btn" id="rtry" style="margin-top:8px">إعادة المحاولة</button></div>`;$("#rtry").onclick=viewLessons;return}
   const li=(L,n,kind)=>`<button class="litem ${LDONE.has(L.id)?"done":""}" data-l="${kind}:${L.id}"><span class="ln">${LDONE.has(L.id)?"✓":AR(n)}</span><span><b>${L.t}</b><small>${kind=="taj"?(L.ex.length?AR(L.ex.length)+" أمثلة · ":"")+AR(L.quiz.length)+" أسئلة":(L.pairs.length?AR(L.pairs.length)+" أمثلة · ":"")+AR(L.quiz.length)+" أسئلة"}</small></span></button>`;
   const dt=LES.taj.filter(l=>LDONE.has(l.id)).length,dm=LES.mut.filter(l=>LDONE.has(l.id)).length;
   main.innerHTML=`<div class="card"><div class="ctitle">دروس مبسّطة بأمثلة من المصحف</div><div class="muted">كل درس فيه شرح، وأمثلة ملوّنة بألوان التجويد تسمعها بصوت الحصري، وأسئلة قصيرة في آخره.</div>
@@ -656,7 +658,7 @@ function openPage(p,focus){p=Math.max(0,Math.min(603,p));stack=[viewSuras];setHe
   $("#stB").onclick=()=>{S.test=!S.test;applySet();openPage(p)};
   $("#srB").onclick=()=>{ls.set("pgmode",false);openSura(SURA_OF[a0],a0)};
   if($("#nx"))$("#nx").onclick=()=>openPage(p+1);if($("#pv"))$("#pv").onclick=()=>openPage(p-1);
-  if(S.taj&&!window.TAJ)loadTaj().then(()=>openPage(p,focus));
+  if(S.taj&&!window.TAJ)loadTaj().then(ok=>{if(ok)openPage(p,focus)});
   if(PL.on)markPlaying();
   if(focus!=null){const e=$("#a"+focus);if(e)setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1600)},60)}}
 
@@ -676,7 +678,7 @@ function openSura(s,focus){stack=[viewSuras];setHead("سورة "+NAMES[s],true);
   $("#lis").onclick=()=>playFrom(STARTS[s]);
   $("#tjB").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();openSura(s,ls.get("last",null))};
   if($("#tjL"))$("#tjL").onclick=tajLegend;
-  if(S.taj&&!window.TAJ)loadTaj().then(()=>openSura(s,focus));
+  if(S.taj&&!window.TAJ)loadTaj().then(ok=>{if(ok)openSura(s,focus)});
   if(PL.on&&SURA_OF[PL.i]===s)markPlaying();
   ls.set("last",focus!=null?focus:STARTS[s]);
   if(focus!=null){const e=$("#a"+focus);if(e){setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1600)},60)}}
@@ -701,7 +703,8 @@ function groupHTML(g){
   if(g.n)h+=`<div class="mrow"><button class="mbt ok ${MST[g.n]===1?"on":""}" data-mn="${g.n}" data-mv="1">✓ أتقنته</button><button class="mbt rv ${MST[g.n]===2?"on":""}" data-mn="${g.n}" data-mv="2">⟳ يحتاج مراجعة</button><button data-cp="${g.n}">▶ استمع للمقارنة</button></div>
   <textarea class="note-in" data-note="${g.n}" placeholder="ملاحظاتي: اكتب طريقتك في ضبط هذا الموضع…">${(NOTES[g.n]||"").replace(/</g,"&lt;")}</textarea>`;
   return h}
-function loadJS(src,key){if(window[key])return Promise.resolve();return new Promise(ok=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>ok();document.head.appendChild(s)})}
+const JSP={};function loadJS(src,key){if(window[key])return Promise.resolve(true);if(JSP[src])return JSP[src];
+  return JSP[src]=new Promise(ok=>{const sc=document.createElement("script");sc.src=src;sc.onload=()=>{delete JSP[src];ok(!!window[key]);if(!window[key])sc.remove()};sc.onerror=()=>{delete JSP[src];sc.remove();ok(false)};document.head.appendChild(sc)})}
 async function showGroups(gs,noShare){
   if(!window.KRM)await loadJS("karmani.js","KRM");
   let h=gs.map(groupHTML).join("<hr style='border:0;border-top:1px solid var(--line)'>");
@@ -809,7 +812,7 @@ function printGroups(list){if(!list||!list.length){toast("لا توجد نتائ
     return `<div class="pg"><div class="pr">موضع ${AR(g.n)} — ${refs(g.s)} (ص ${AR(pageOf(g.s[0])+1)})</div><div class="pq">${wordsHTML(src,all,"s")}</div>`+
       ms.map(x=>`<div class="pr">${refs(x.m)} (ص ${AR(pageOf(x.m[0])+1)})</div><div class="pq">${wordsHTML(x.t,x.cb,"d")}</div>`).join("")+(NOTES[g.n]?`<div class="pr">ملاحظتي: ${NOTES[g.n].replace(/</g,"&lt;")}</div>`:"")+`</div>`}).join("");
   $("#printArea").innerHTML=`<h1>ضبط المتشابهات من الآيات</h1><div class="sub">${jsSummary()} · ${AR(list.length)} موضع${list.length>400?" (طُبع أول ٤٠٠)":""} — الكلمات المختلفة باللون الأحمر</div>${items}`;
-  toast("اختر «حفظ بصيغة PDF» أو الطابعة");setTimeout(()=>{try{window.print()}catch(e){toast("الطباعة غير متاحة هنا")}},400)}
+  toast("اختر «حفظ بصيغة PDF» أو الطابعة");window.onafterprint=()=>{$("#printArea").innerHTML="";window.onafterprint=null};setTimeout(()=>{try{window.print()}catch(e){toast("الطباعة غير متاحة هنا")}},400)}
 
 /* ---------- الاختبار ---------- */
 const QS=Object.assign({mist:[],days:[],best:0,total:0,right:0},ls.get("quiz",{}));
@@ -1008,7 +1011,7 @@ function bankQ(it){const [q,o,a,ex]=it;const opts=shuffle(o.map((t,y)=>({v:Strin
 function qTuhfa(){const V=LES.tuhfa.verses,k=Math.floor(Math.random()*V.length),v=V[k];
   const others=shuffle(V.filter((_,x)=>x!==k)).slice(0,3).map(w=>({label:w.b,k:w.b}));
   return {kind:"mcq",prompt:"أكمل البيت من «تحفة الأطفال»:",body:`<div class="bayq">${v.a}<span>…</span></div>`,opts:mkOpts({label:v.b,k:v.b},others),ans:"0",verse:true,ex:`البيت ${AR(k+1)} من التحفة.`}}
-async function startT(lv,n){await Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj().catch(()=>{})]);
+async function startT(lv,n){await Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]);if(!window.LES||!window.LVL){toast("تعذّر تحميل أسئلة التجويد — تأكد من الاتصال بالإنترنت ثم أعد المحاولة");return}
   let qs=[];
   if(lv==1){const bank=LES.taj.flatMap(L=>L.quiz.map(x=>[x[0],x[1],x[2],"من درس «"+L.t+"»."])).concat(LVL.t1);qs=shuffle(bank).slice(0,n).map(bankQ)}
   else if(lv==4){const b=shuffle(LVL.t4.slice());let bi=0;for(let x=0;x<n;x++)qs.push(x%3==2?qTuhfa():bankQ(b[bi++%b.length]))}

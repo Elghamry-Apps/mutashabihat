@@ -255,6 +255,23 @@ header.top #title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space
 .fwc{font:700 20px "Plex";color:var(--em);background:rgba(19,120,107,.1);border-radius:10px;padding:2px 12px}
 .card.fwmn{border:1.5px solid var(--gold)}
 .fwl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fwl button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 9px;font:500 13.5px "Plex";color:var(--ink)}.fwl button.tr{border-color:var(--bad);color:var(--bad)}
+.mpage{position:relative;background:#fffdf5;border-radius:10px;padding:12px 12px 10px;margin:0 auto 10px;max-width:560px;border:3px double #b88a2c;box-shadow:inset 0 0 0 5px #fffdf5,inset 0 0 0 6.5px #1f7a6c,0 4px 18px rgba(60,40,10,.12)}
+[data-theme=dark] .mpage{background:#1b2321;box-shadow:inset 0 0 0 5px #1b2321,inset 0 0 0 6.5px #2a8a7a}
+.mtop{display:flex;justify-content:space-between;font:500 12.5px "Plex";color:var(--muted);padding:2px 6px 6px;border-bottom:1px solid rgba(184,138,44,.35);margin-bottom:4px}
+.mlines{font-family:"AmiriQuran","Amiri",serif;line-height:2.02;direction:rtl}
+.ml{height:2.02em;white-space:nowrap;overflow:visible;text-align:right}
+.ml .mi{display:inline-block;white-space:nowrap}
+.mpage.first .ml{text-align:center}
+.ml.mh{display:flex;align-items:center;justify-content:center;height:2.02em}
+.ml.mh span{display:block;width:100%;text-align:center;font:700 .82em/1.75 "Amiri",serif;color:#1d5c52;background:linear-gradient(90deg,#d6ecd9,#f6edd0 20%,#f6edd0 80%,#d6ecd9);border:2px solid #b88a2c;border-radius:6px;box-shadow:inset 0 0 0 2px #fffdf5,inset 0 0 0 3.5px #1f7a6c}
+[data-theme=dark] .ml.mh span{color:#f6dc93;background:linear-gradient(90deg,#123c36,#1f4a43 20%,#1f4a43 80%,#123c36)}
+.ml.mb{text-align:center}
+.mlines .ay{padding:0;border-radius:4px}
+.mlines .ay.has{background:rgba(19,120,107,.06)}.mlines .ay.has.full{background:rgba(214,169,72,.12)}
+.mlines .ano{font-family:"AmiriQuran",serif;color:#a8761f}
+.mfoot{text-align:center;margin-top:6px}.mfoot span{display:inline-block;min-width:34px;padding:1px 10px;border:1.5px solid #b88a2c;border-radius:20px;font:600 13px "Plex";color:#1d5c52}
+.ay.flash{animation:mflash 2.2s}
+@keyframes mflash{0%,40%{background:rgba(214,169,72,.45)}100%{background:transparent}}
 .seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px;margin:0 0 12px;box-shadow:var(--sh1)}
 .seg button{flex:1;border:0;background:none;border-radius:14px;padding:9px 4px;font:700 15px "Plex";color:var(--muted)}
 .seg button.on{background:var(--em);color:#fff}
@@ -439,7 +456,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.7.0";
+const VERSION="3.8.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -765,6 +782,45 @@ function genKhw(n,sura){const pool=KHW.filter(([i])=>inScope(i)&&(sura==null||su
 async function startKhw(n,sura){await loadJS("khawatim.js","KHW");if(!window.KHW){toast("تعذّر التحميل — تأكد من الاتصال بالإنترنت");return}khwPrep();
   const qs=genKhw(n,sura);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل خاتمة الآية")}
 
+
+/* ---------- صفحات مصحف المدينة (١٥ سطراً) ---------- */
+function wordToks(i){const toks=TEXT[i].split(" "),w=[];toks.forEach((t,k)=>{if(isWord(t))w.push([k,k]);else if(w.length)w[w.length-1][1]=k});return {toks,w}}
+function segHTML(i,a,b){const {toks,w}=wordToks(i);if(a>b||!w[a])return "";const t0=w[a][0],t1=w[Math.min(b,w.length-1)][1];
+  if(S.taj&&window.TAJ){let cs=0;for(let k=0;k<t0;k++)cs+=toks[k].length+1;let ce=cs;for(let k=t0;k<=t1;k++)ce+=toks[k].length+(k<t1?1:0);return tajRange(i,cs,ce)}
+  return toks.slice(t0,t1+1).join(" ")}
+async function openMPage(p,focus){p=Math.max(0,Math.min(603,p));if(!window.MLAY){main.innerHTML=`<div class="card"><div class="muted">جارٍ تحميل صفحات المصحف…</div></div>`;await loadJS("mushaf.js","MLAY");if(!window.MLAY){toast("تعذّر تحميل صفحات المصحف — تأكد من الاتصال بالإنترنت");ls.set("mpg",false);openPage(p,focus);return}}
+  stack=[viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
+  const a0=PAGES[p],a1=p<603?PAGES[p+1]:6236,L=MLAY[p],seen=new Set();
+  const sNames=[...new Set(L.filter(Array.isArray).flat().map(x=>SURA_OF[x[0]]))].map(x=>NAMES[x]);
+  let h=`<div class="rtools"><button id="lis">${svgI("play")}استمع للصفحة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="tsB">${svgI("mic")}سمّع</button><button id="mpOff">${svgI("mushaf")}العرض العادي</button></div>
+  <div class="mpage${p<2?" first":""}" id="mpg"><div class="mtop"><span>الجزء ${AR(juzOf(a0)+1)}</span><span>${sNames.join(" · ")}</span></div><div class="mlines${S.taj?" tj":""}">`;
+  L.forEach(ln=>{if(ln===null){h+=`<div class="ml"></div>`;return}
+    if(ln.h!=null){h+=`<div class="ml mh"><span>سُورَةُ ${NAMES[ln.h]}</span></div>`;return}
+    if(ln.b){h+=`<div class="ml mb"><span class="mi">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span></div>`;return}
+    h+=`<div class="ml"><span class="mi">`+ln.map(([i,a,b,e])=>{const gs=GROUP_OF[i];const id=seen.has(i)?"":` id="a${i}"`;seen.add(i);
+      return `<span class="ay${gs?" has"+(gs.some(g=>g.f)?" full":""):""}"${id} data-i="${i}">${segHTML(i,a,b)}${e?` <span class="ano pl" data-p="${i}">${"۝"+AR(AYA_OF[i])}</span>`:""}</span>`}).join(" ")+`</span></div>`});
+  h+=`</div><div class="mfoot"><span>${AR(p+1)}</span></div></div>
+  <div class="pager">${p<603?`<button class="btn light" id="nx">← الصفحة التالية</button>`:"<span></span>"}${p>0?`<button class="btn light" id="pv">الصفحة السابقة →</button>`:""}</div>
+  <div class="muted" style="font-size:12px;text-align:center;margin:6px 0 14px">اسحب يميناً أو يساراً لتقليب الصفحات</div>`;
+  main.innerHTML=h;fitMPage();bindReader();
+  $("#tsB").onclick=()=>openTasmee(a0,a1-1,()=>openPage(p));ls.set("last",focus!=null?focus:a0);
+  $("#lis").onclick=()=>playFrom(a0);
+  $("#tjB").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();openMPage(p)};
+  $("#mpOff").onclick=()=>{ls.set("mpg",false);openPage(p)};
+  if($("#nx"))$("#nx").onclick=()=>openMPage(p+1);if($("#pv"))$("#pv").onclick=()=>openMPage(p-1);
+  const pg=$("#mpg");let sx=0,sy=0;pg.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
+  pg.ontouchend=e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dy)<50){if(dx>0&&p<603)openMPage(p+1);else if(dx<0&&p>0)openMPage(p-1)}};
+  if(S.taj&&!window.TAJ)loadTaj().then(ok=>{if(ok)openMPage(p,focus)});
+  if(focus!=null){const e=document.getElementById("a"+focus);if(e){e.classList.add("flash");setTimeout(()=>e.scrollIntoView({block:"center"}),50)}}
+  if(PL.on)markPlaying()}
+function fitMPage(){const box=$("#mpg .mlines");if(!box)return;const W=box.clientWidth;let fs=Math.min(30,W/15.5);box.style.fontSize=fs+"px";
+  const lines=[...box.querySelectorAll(".ml:not(.mh):not(.mb) .mi")];
+  let maxw=0;lines.forEach(m=>{m.style.wordSpacing="0px";maxw=Math.max(maxw,m.getBoundingClientRect().width)});
+  if(maxw>W){fs=fs*W/maxw*0.985;box.style.fontSize=fs+"px"}
+  if($("#mpg").classList.contains("first"))return;
+  lines.forEach(m=>{m.style.wordSpacing="0px";const w=m.getBoundingClientRect().width,gaps=(m.textContent.trim().match(/\s+/g)||[]).length;
+    if(gaps&&w<W)m.style.wordSpacing=Math.min((W-w)/gaps,fs*1.6)+"px"})}
+window.addEventListener("resize",()=>{if($("#mpg"))fitMPage()});
 /* ---------- الفواصل المتشابهة ---------- */
 let FAW_AT=null;
 const FAW_NOTE={0:"ضابط: من مواضع «خالدين فيها أبداً» الأحد عشر، ثمانية في الجنة وثلاثة فقط في النار: النساء ١٦٩، والأحزاب ٦٥، والجن ٢٣. وتتجاور الصيغتان في التغابن ٩ و١٠ وفي البيّنة ٦ و٨.",2:"«بصير بما تعملون» بهذا الترتيب في موضع واحد فقط: الحجرات ١٨."};
@@ -810,8 +866,9 @@ function genFaw(n,fi){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)retu
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.7";
+const NEWS_ID="3.8";
 const NEWS=[
+ {ic:"mushaf",t:"تقرأ بشكل صفحات مصحف المدينة",d:"اختر عرض المصحف صفحاتٍ كاملة ١٥ سطراً، بنفس توزيع الآيات والأسطر في مصحف المدينة، لتحفظ شكل الصفحة كما تعوّدت. وتقلّب الصفحات بالسحب، وتبقى مواضع التشابه والتجويد والاستماع والتسميع.",w:"زر «شكل المصحف» أعلى أي سورة أو صفحة، أو الإعدادات ← «شكل المصحف».",go:()=>{ls.set("mpg",true);setTab("mushaf");openMPage(pageOf(ls.get("last",0)||0))}},
  {ic:"index",t:"تضبط الفواصل المتشابهة",d:"«خالدين فيها» أم «خالدين فيها أبداً»؟ «ذلك الفوز العظيم» أم «ذلك هو الفوز العظيم»؟ جمعنا هذه الصيغ المتقاربة في عائلات، مع عدد كل صيغة ومواضعها، والصيغة الأقل التي تُحفظ، والسور التي تجتمع فيها الصيغتان. ومعها تمرين «أكمل الفاصلة».",w:"الفهرس ← «الفواصل المتشابهة»، والاختبار ← المتشابهات.",go:()=>{setTab("index");viewFaw()}},
  {ic:"index",t:"تضبط خواتيم الآيات بالأسماء الحسنى",d:"أكثر من ٣٠٠ آية تُختم باسمين مثل «غفور رحيم» و«عزيز حكيم» و«عليم حكيم». جمعناها مصنّفة حسب الخاتمة والسورة، مع درس يعلّمك ربط الخاتمة بمعنى الآية، وتمرين «أكمل خاتمة الآية».",w:"الفهرس ← «خواتيم الآيات»، والدروس ← دروس المتشابهات، والاختبار ← المتشابهات.",go:()=>{setTab("index");viewKhw()}},
  {ic:"cap",t:"تتعلّم القراءات وتستمع لها",d:"دروس لروايات ورش وقالون والدوري عن أبي عمرو: أصول كل رواية، ونماذج من الفرش، والفرق بينها وبين حفص، وجدول مقارنة. وتستمع لها بصوت الحصري، وورش أيضاً بصوت عبد الباسط آية آية. وفي الاختبار قسم «القراءات» بأربعة مستويات.",w:"الدروس ← القراءات، والاختبار ← القراءات.",go:()=>go("lessons")},
@@ -905,16 +962,16 @@ function searchMushaf(q){const box=$("#sr");if(!NPLAIN)NPLAIN=Q.plain.map(t=>pla
     const txt=k>=0&&pt.length===t.length?t.slice(0,k)+"<mark>"+t.slice(k,k+p.length)+"</mark>"+t.slice(k+p.length):t;
     return `<div class="sres" data-i="${i}"><div class="muted">${refp(i)}${GROUP_OF[i]?" · لها متشابه":""}</div><div class="t">${txt}</div></div>`}).join("")+(res.length>80?`<div class="muted" style="padding:8px;text-align:center">يظهر أول ٨٠ — أضف كلمة لتضييق البحث</div>`:"");
   box.querySelectorAll(".sres").forEach(e=>e.onclick=()=>openAt(+e.dataset.i))}
-function openAt(i){if(ls.get("pgmode",false))openPage(pageOf(i),i);else openSura(SURA_OF[i],i)}
+function openAt(i){if(ls.get("mpg",false))openMPage(pageOf(i),i);else if(ls.get("pgmode",false))openPage(pageOf(i),i);else openSura(SURA_OF[i],i)}
 function bindReader(){
   main.querySelectorAll(".ay.has").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;ls.set("last",i);showGroups(GROUP_OF[i])});
   main.querySelectorAll(".ay:not(.has)").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;ls.set("last",i);showTafsir(i)});
   main.querySelectorAll(".ano.pl").forEach(e=>e.onclick=ev=>{ev.stopPropagation();playFrom(+e.dataset.p)});
   main.querySelectorAll(".hid").forEach(e=>e.onclick=ev=>{ev.stopPropagation();e.classList.add("show")})}
-function openPage(p,focus){p=Math.max(0,Math.min(603,p));stack=[viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
+function openPage(p,focus){if(ls.get("mpg",false))return openMPage(p,focus);p=Math.max(0,Math.min(603,p));stack=[viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
   const a0=PAGES[p],a1=p<603?PAGES[p+1]:6236;if(S.test&&!HIDE)buildHide();
   let h=`<div class="reader"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="muted">الجزء ${AR(juzOf(a0)+1)}</span><span class="muted">صفحة ${AR(p+1)} من ٦٠٤</span></div>
-  <div class="rtools"><button id="lis">${svgI("play")}استمع للصفحة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="srB">${svgI("mushaf")}عرض بالسور</button></div>`;
+  <div class="rtools"><button id="lis">${svgI("play")}استمع للصفحة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="srB">${svgI("mushaf")}عرض بالسور</button><button id="mpOn">${svgI("mushaf")}شكل المصحف</button></div>`;
   let open=false;
   for(let i=a0;i<a1;i++){const s=SURA_OF[i],a=AYA_OF[i],gs=GROUP_OF[i];
     if(a===1){if(open)h+=`</div>`;h+=`<div class="shead">سورة ${NAMES[s]}</div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}`;open=false}
@@ -929,13 +986,14 @@ function openPage(p,focus){p=Math.max(0,Math.min(603,p));stack=[viewSuras];setHe
   $("#tjB").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();openPage(p)};
   $("#stB").onclick=()=>{S.test=!S.test;applySet();openPage(p)};
   $("#srB").onclick=()=>{ls.set("pgmode",false);openSura(SURA_OF[a0],a0)};
+  $("#mpOn").onclick=()=>{ls.set("mpg",true);openMPage(p)};
   if($("#nx"))$("#nx").onclick=()=>openPage(p+1);if($("#pv"))$("#pv").onclick=()=>openPage(p-1);
   if(S.taj&&!window.TAJ)loadTaj().then(ok=>{if(ok)openPage(p,focus)});
   if(PL.on)markPlaying();
   if(focus!=null){const e=$("#a"+focus);if(e)setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1600)},60)}}
 
-function openSura(s,focus){stack=[viewSuras];setHead("سورة "+NAMES[s],true);setShare(`سورة ${NAMES[s]}${SURA_GCOUNT[s]?` — فيها ${AR(SURA_GCOUNT[s])} موضع تشابه معلَّم، وبلمس أي موضع تظهر الآيات التي تشبهه والفرق بينها`:""}`,`#s=${s+1}`);window.scrollTo(0,0);
-  let h=`<div class="reader"><div class="shead">سورة ${NAMES[s]}<small>${AR(COUNTS[s])} آية · صفحة ${AR(pageOf(STARTS[s])+1)} · ${SURA_GCOUNT[s]?AR(SURA_GCOUNT[s])+" موضع تشابه":"لا متشابهات"}</small></div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}<div class="rtools"><button id="lis">${svgI("play")}استمع للسورة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="pgB">${svgI("mushaf")}عرض بالصفحات</button>${S.taj?`<button id="tjL">${svgI("info")}دليل الألوان</button>`:""}</div>${S.test?`<div class="note" style="margin-bottom:8px">وضع «اختبر نفسك»: الكلمات المختلفة في الآيات المتشابهة مخفية بالذهبي. تذكّرها ثم اضغطها لتظهر.</div>`:""}<div class="q${S.taj?" tj":""}">`;
+function openSura(s,focus){if(ls.get("mpg",false))return openMPage(pageOf(focus!=null?focus:STARTS[s]),focus);stack=[viewSuras];setHead("سورة "+NAMES[s],true);setShare(`سورة ${NAMES[s]}${SURA_GCOUNT[s]?` — فيها ${AR(SURA_GCOUNT[s])} موضع تشابه معلَّم، وبلمس أي موضع تظهر الآيات التي تشبهه والفرق بينها`:""}`,`#s=${s+1}`);window.scrollTo(0,0);
+  let h=`<div class="reader"><div class="shead">سورة ${NAMES[s]}<small>${AR(COUNTS[s])} آية · صفحة ${AR(pageOf(STARTS[s])+1)} · ${SURA_GCOUNT[s]?AR(SURA_GCOUNT[s])+" موضع تشابه":"لا متشابهات"}</small></div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}<div class="rtools"><button id="lis">${svgI("play")}استمع للسورة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="pgB">${svgI("mushaf")}عرض بالصفحات</button><button id="mpOn2">${svgI("mushaf")}شكل المصحف</button>${S.taj?`<button id="tjL">${svgI("info")}دليل الألوان</button>`:""}</div>${S.test?`<div class="note" style="margin-bottom:8px">وضع «اختبر نفسك»: الكلمات المختلفة في الآيات المتشابهة مخفية بالذهبي. تذكّرها ثم اضغطها لتظهر.</div>`:""}<div class="q${S.taj?" tj":""}">`;
   if(S.test&&!HIDE)buildHide();
   for(let a=0;a<COUNTS[s];a++){const i=STARTS[s]+a,gs=GROUP_OF[i];
     if(a>0&&PAGESET.has(i))h+=`<span class="pgdiv">صفحة ${AR(pageOf(i)+1)}</span>`;
@@ -946,7 +1004,7 @@ function openSura(s,focus){stack=[viewSuras];setHead("سورة "+NAMES[s],true);
   bindReader();
   $("#stB").onclick=()=>{S.test=!S.test;applySet();openSura(s,ls.get("last",null))};
   $("#tsB").onclick=()=>openTasmee(STARTS[s],STARTS[s]+COUNTS[s]-1,()=>openSura(s));
-  $("#pgB").onclick=()=>{ls.set("pgmode",true);openPage(pageOf(ls.get("last",STARTS[s])))};
+  $("#pgB").onclick=()=>{ls.set("pgmode",true);openPage(pageOf(ls.get("last",STARTS[s])))};if($("#mpOn2"))$("#mpOn2").onclick=()=>{ls.set("mpg",true);const l=ls.get("last",STARTS[s]);openMPage(pageOf(SURA_OF[l]===s?l:STARTS[s]))};
   if($("#nx"))$("#nx").onclick=()=>openSura(s+1);if($("#pv"))$("#pv").onclick=()=>openSura(s-1);
   $("#lis").onclick=()=>playFrom(STARTS[s]);
   $("#tjB").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();openSura(s,ls.get("last",null))};
@@ -1547,6 +1605,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
   main.innerHTML=`<div class="card about"><img src="logo.svg" alt=""><div><b class="kufi" style="font-size:21px;color:var(--em2)">ضبط المتشابهات من الآيات</b><div class="muted">الإصدار <bdi dir="ltr">v${VERSION}</bdi> · يعمل بدون إنترنت</div></div></div>
   <div class="card"><div class="ctitle">المظهر</div>
    <div class="set"><span>الوضع الليلي</span><button class="sw ${S.theme=="dark"?"on":""}" id="th"></button></div>
+   <div class="set"><span>شكل المصحف<small class="muted" style="display:block;font-size:12px">«صفحات المصحف»: الصفحة كاملة ١٥ سطراً كما في مصحف المدينة</small></span><div class="chips" id="mpS"><button data-v="0" class="${ls.get("mpg",false)?"":"on"}">عادي</button><button data-v="1" class="${ls.get("mpg",false)?"on":""}">صفحات المصحف</button></div></div>
    <div class="set"><span>إظهار رموز التشابه في المصحف</span><button class="sw ${S.sym?"on":""}" id="sy"></button></div>
    <div class="set"><span>حجم خط المصحف</span><span class="row"><button class="btn light" id="fm">−</button><b id="fz">${AR(S.size)}</b><button class="btn light" id="fp">+</button></span></div>
    <div class="set"><span>تلوين أحكام التجويد في المصحف</span><button class="sw ${S.taj?"on":""}" id="tjS"></button></div>
@@ -1563,6 +1622,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
    <br>• <b>الاختبار:</b> خمسة مستويات في المتشابهات وخمسة في التجويد، واختبار للمعاني، وتمرين «استخرج الفروق»، و«تحدّي الحلقة» برابط موحّد الأسئلة.
    <br>• <b>الفهرس</b> لـ${AR(G.length)} موضعاً، و<b>الدروس</b> في التجويد والمتشابهات، و<b>منظومة السخاوي</b>.
    <br>• <b>نسخة احتياطية</b> لبياناتك في ملف تسترجعه متى شئت.
+   <br>• <b>صفحات المصحف:</b> عرض الصفحة كاملة ١٥ سطراً بتوزيع مصحف المدينة، أو العرض العادي.
    <br>• <b>الفواصل المتشابهة:</b> صيغ متقاربة في أواخر الآيات محصورة بمواضعها، مع تمرين.
    <br>• <b>خواتيم الآيات:</b> الآيات المختومة بالأسماء الحسنى مجموعة ومصنّفة، مع درس وتمرين لضبطها.
    <br>• <b>القراءات:</b> أصول روايات ورش وقالون والدوري والفرق بينها وبين حفص، مع الاستماع لها واختبار بمستويات.
@@ -1576,7 +1636,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
   $("#sy").onclick=()=>{S.sym=!S.sym;applySet();viewMore()};
   $("#fm").onclick=()=>{S.size=Math.max(18,S.size-2);applySet();$("#fz").textContent=AR(S.size)};
   $("#fp").onclick=()=>{S.size=Math.min(44,S.size+2);applySet();$("#fz").textContent=AR(S.size)};
-  bindBackup();$("#newsB").onclick=showNews;$("#srcB").onclick=sources;$("#rtB").onclick=rights;$("#tourB").onclick=showOnb;
+  bindBackup();$("#newsB").onclick=showNews;$("#mpS").querySelectorAll("button").forEach(b=>b.onclick=()=>{ls.set("mpg",b.dataset.v==="1");$("#mpS").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.v==="1")loadJS("mushaf.js","MLAY");toast(b.dataset.v==="1"?"سيُعرض المصحف بصفحات مصحف المدينة":"سيُعرض المصحف بالشكل العادي")});$("#srcB").onclick=sources;$("#rtB").onclick=rights;$("#tourB").onclick=showOnb;
   $("#tjS").onclick=async()=>{S.taj=!S.taj;applySet();if(S.taj)await loadTaj();viewMore()};
   $("#recS").onchange=e=>{S.rec=e.target.value;applySet();if(PL.on)pUI()};
   $("#repS").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.rep=+b.dataset.v;applySet();$("#repS").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
@@ -1595,6 +1655,7 @@ function sources(){openSheet(`<h3>المصادر</h3><ul class="src">
  <li><b>التلاوة:</b> المصحف المعلّم والمرتّل بصوت الشيخ محمود خليل الحصري رحمه الله، من موقع EveryAyah.com، آيةً آية.</li>
  <li><b>ألوان التجويد:</b> بيانات أحكام التجويد من Quran.com، طُبّقت على نص تنزيل نفسه بعد مطابقة الحروف آلياً.</li>
  <li><b>القراءات:</b> الشرح ملخّص لأشهر أصول روايات ورش وقالون والدوري عن أبي عمرو من طريق الشاطبية، من «حرز الأماني» للشاطبي وشروحه، و«الوافي في شرح الشاطبية» لعبد الفتاح القاضي، و«البدور الزاهرة». والتلاوات بالسورة الكاملة من موقع mp3quran.net، وتلاوة ورش آية آية بصوت عبد الباسط من everyayah.com. وهذا القسم لم يراجعه شيخ مُجاز، فاعرض ما تتعلّمه على شيخ مُتقن.</li>
+ <li><b>صفحات المصحف:</b> توزيع الأسطر والصفحات وفق مصحف المدينة النبوية (مجمع الملك فهد) كما في بيانات Quran.com، والنص بالخط العثماني للتطبيق لا بصورة المصحف المطبوع.</li>
  <li><b>المعاني:</b> «التفسير الميسّر» — نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف، بنصّه من مشروع تنزيل (Tanzil.net) المتاح للاستخدام غير التجاري. والتطبيق مجاني.</li>
  <li><b>أسئلة مستويات التجويد:</b> من متن «تحفة الأطفال» و«المقدمة الجزرية» لابن الجزري وما تقرّر في كتب التجويد لرواية حفص من طريق الشاطبية. وأسئلة «ما حكم الحرف المعلَّم» و«استخرج من الآيات» مولّدة آلياً من بيانات ألوان التجويد.</li>
  <li><b>الخط:</b> خط أميري قرآن (Amiri Quran) — رخصة SIL المفتوحة.</li>

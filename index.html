@@ -239,6 +239,13 @@ body.playing .tsbar{bottom:calc(140px + env(safe-area-inset-bottom))}
 .shx{position:absolute;top:10px;left:12px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--em);display:grid;place-items:center;z-index:2}
 .shg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shg .btn{text-align:center;text-decoration:none;color:#fff}.shg .btn.light{color:var(--ink)}
 header.top #title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrow{margin:6px 0;line-height:1.8}.qrow b{color:var(--em)}
+.usl{padding:8px 0;border-bottom:1px dashed var(--line)}.usl:last-child{border:0}.usl b{color:var(--gold3)}.usl p{margin:3px 0 0;line-height:1.85}
+.ftab,.ctab{width:100%;border-collapse:collapse;margin-top:8px}.ftab th,.ftab td,.ctab th,.ctab td{border:1px solid var(--line);padding:6px;text-align:center;vertical-align:middle}
+.ftab th,.ctab tr:first-child th{background:rgba(19,120,107,.1)}.ctab th{font-size:13px}.ctab td{font-size:13.5px}
+.fq{font:400 19px/1.8 "AmiriQuran","Amiri",serif}.fq.rw{color:var(--bad)}.fq small{display:block;font:500 11.5px "Plex";color:var(--muted)}
+.raay{border:1px solid var(--line);border-radius:14px;padding:10px}
+.seg button{font-size:14px}
 .seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px;margin:0 0 12px;box-shadow:var(--sh1)}
 .seg button{flex:1;border:0;background:none;border-radius:14px;padding:9px 4px;font:700 15px "Plex";color:var(--muted)}
 .seg button.on{background:var(--em);color:#fff}
@@ -423,7 +430,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.4.0";
+const VERSION="3.5.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -472,7 +479,7 @@ let SHR={t:APP_DESC,h:""},SHEET_SHR=null;
 ICON.share='<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>';
 const SHARE_IC=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>`;
 function setShare(t,h){SHR={t,h:h||""}}
-function setHead(t,back){$("#title").textContent=t;$("#backBtn").classList.toggle("hidden",!back);SHR={t:APP_DESC,h:""}}
+function setHead(t,back){if(typeof pauseRA==="function")pauseRA();$("#title").textContent=t;$("#backBtn").classList.toggle("hidden",!back);SHR={t:APP_DESC,h:""}}
 function setTab(t){tab=t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==t))}
 async function shareCurrent(){const sheetOn=!$("#sheet").classList.contains("hidden");const o=sheetOn&&SHEET_SHR?SHEET_SHR:SHR;
   const url=location.origin+location.pathname+o.h;const text=o.t.trim()+"\n\n"+(o.h?"افتحه في التطبيق:\n":"رابط التطبيق:\n")+url;
@@ -559,7 +566,7 @@ function tajRange(i,from,to){const t=TEXT[i];const f=window.TAJ?TAJ.v[i]:[];let 
 function exHTML(i,k){const toks=TEXT[i].split(" ");let a=0;for(let x=0;x<k[0];x++)a+=toks[x].length+1;let b=a;for(let x=k[0];x<=k[1];x++)b+=toks[x].length+(x<k[1]?1:0);
   return {html:tajRange(i,0,a)+`<mark class="exw">`+tajRange(i,a,b)+`</mark>`+tajRange(i,b,TEXT[i].length),word:TEXT[i].slice(a,b)}}
 async function viewLessons(){setHead("الدروس",false);setShare("دروس التجويد والمتشابهات بأمثلة من المصحف واختبار بعد كل درس.","#v=lessons");main.innerHTML=`<div class="card"><div class="muted">جارٍ التحميل…</div></div>`;
-  await loadJS("lessons.js","LES");await loadTaj();
+  await Promise.all([loadJS("lessons.js","LES"),loadJS("qiraat.js","QRA")]);await loadTaj();
   if(!window.LES){main.innerHTML=`<div class="card"><div class="muted">تعذّر تحميل الدروس — تأكد من الاتصال بالإنترنت.</div><button class="btn" id="rtry" style="margin-top:8px">إعادة المحاولة</button></div>`;$("#rtry").onclick=viewLessons;return}
   const li=(L,n,kind)=>`<button class="litem ${LDONE.has(L.id)?"done":""}" data-l="${kind}:${L.id}"><span class="ln">${LDONE.has(L.id)?"✓":AR(n)}</span><span><b>${L.t}</b><small>${kind=="taj"?(L.ex.length?AR(L.ex.length)+" أمثلة · ":"")+AR(L.quiz.length)+" أسئلة":(L.pairs.length?AR(L.pairs.length)+" أمثلة · ":"")+AR(L.quiz.length)+" أسئلة"}</small></span></button>`;
   const dt=LES.taj.filter(l=>LDONE.has(l.id)).length,dm=LES.mut.filter(l=>LDONE.has(l.id)).length;
@@ -567,11 +574,15 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
    <div class="stats" style="margin-top:10px"><div><b>${AR(dt)}/${AR(LES.taj.length)}</b><span>دروس التجويد</span></div><div><b>${AR(dm)}/${AR(LES.mut.length)}</b><span>دروس المتشابهات</span></div><div><b>${AR(LDONE.size)}</b><span>درساً أتممتها</span></div></div></div>
   <div class="lsec">دروس المتشابهات</div>${LES.mut.map((L,n)=>li(L,n+1,"mut")).join("")}
   <div class="lsec">دروس التجويد</div>${LES.taj.map((L,n)=>li(L,n+1,"taj")).join("")}
+  ${window.QRA?`<div class="lsec">القراءات</div><div class="muted" style="margin:-2px 4px 6px;font-size:13px">أصول كل رواية والفرق بينها وبين حفص، مع الاستماع لها.</div>
+  ${QRA.riw.map((R,k)=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${AR(k+1)}</span><span><b>رواية ${R.n}</b><small>${R.id==="hafs"?"الرواية المعروضة في المصحف · للمقارنة":AR(R.usul.length)+" أصلاً · "+AR(R.farsh.length)+" أمثلة من الفرش · استماع"}</small></span></button>`).join("")}
+  <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`:""}
   <div class="lsec">المتون</div>
   <button class="litem" id="toPoem"><span class="ln">١</span><span><b>منظومة السخاوي «هداية المرتاب»</b><small>في متشابه القرآن · ${AR(PO.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toTuhfa"><span class="ln">٢</span><span><b>متن «تحفة الأطفال» للجمزوري</b><small>في التجويد · ${AR(LES.tuhfa.verses.length)} بيتاً</small></span></button>
   ${FOOT()}`;
   main.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.l.split(":");openLesson(k,id)});
+  main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));if($("#toCmp"))$("#toCmp").onclick=viewQCmp;
   $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa}
 function tuhfaHTML(from,to){const T=LES.tuhfa;let h="",hi=0;for(let i=from;i<to;i++){
     T.heads.forEach(([p,t])=>{if(p===i&&to-from>12)h+=`<div class="bab">${t}</div>`});
@@ -637,15 +648,58 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
   if(p.has("a")){const i=n("a")-1;if(!(i>=0&&i<6236))return false;setTab("mushaf");openAt(i);showTafsir(i);return true}
   if(p.has("ts")){const [a,b]=p.get("ts").split("-").map(x=>parseInt(x,10)-1);if(!(a>=0&&b>=a&&b<6236&&SURA_OF[a]===SURA_OF[b]))return false;setTab("mushaf");openTasmee(a,b,()=>openSura(SURA_OF[a]));return true}
   if(p.has("l")){const [k,id]=(p.get("l")||"").split(".");setTab("lessons");loadJS("lessons.js","LES").then(()=>{if(window.LES&&LES[k]&&LES[k].some(x=>x.id===id))openLesson(k,id);else go("lessons")});return true}
+  if(p.has("r")){const id=p.get("r");setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA&&QRA.riw.some(x=>x.id===id))viewRiwaya(id);else go("lessons")});return true}
   if(p.has("v")){const v=p.get("v");
+    if(v==="qcmp"){setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA)viewQCmp();else go("lessons")});return true}
     if(v==="quiz"){const sc=p.get("sec");if(SECN[sc]){QCFG.sec=sc;const l=n("lv");if(l>=1&&l<=LVN[sc].length)QCFG.lv[sc]=l;ls.set("qcfg",QCFG)}go("quiz");return true}
     if(["index","lessons","mushaf"].includes(v)){go(v);return true}
     if(v==="poem"){setTab("lessons");viewPoem();return true}
     if(v==="tuhfa"){setTab("lessons");loadJS("lessons.js","LES").then(()=>{if(window.LES)viewTuhfa();else go("lessons")});return true}}
   return false}
+
+/* ---------- القراءات ---------- */
+function viewRiwaya(id){const R=QRA.riw.find(x=>x.id===id);if(!R){go("lessons");return}
+  setHead("رواية "+R.n,true);setShare(`رواية ${R.n}: أصولها والفرق بينها وبين رواية حفص، مع الاستماع لها.`,`#r=${R.id}`);stack=[viewLessons];window.scrollTo(0,0);
+  const ayaIdx=(sn,a)=>{const s=NAMES.indexOf(sn);return s<0?-1:STARTS[s]+a-1};
+  let h=`<div class="note">${QRA.note}</div>
+  <div class="card"><div class="ctitle" style="color:${R.color}">رواية ${R.n}</div>
+   <div class="qrow"><b>القارئ:</b> ${R.qari}</div><div class="qrow"><b>الراوي:</b> ${R.rawi}</div><div class="qrow"><b>أين تُقرأ:</b> ${R.where}</div></div>
+  <div class="card"><div class="ctitle">${R.id==="hafs"?"أصول رواية حفص (للمقارنة)":"أشهر الأصول"}</div>${R.usul.map(([t,d])=>`<div class="usl"><b>${t}</b><p>${d}</p></div>`).join("")}</div>`;
+  if(R.farsh.length)h+=`<div class="card"><div class="ctitle">نماذج من الفرش</div><div class="muted">الفرش: كلمات بعينها تختلف قراءتها. اضغط الموضع لتفتحه في المصحف.</div>
+   <table class="ftab"><tr><th>الموضع</th><th>حفص</th><th>${R.short}</th></tr>${R.farsh.map(([sn,a,hf,rw,note])=>{const i=ayaIdx(sn,a);return `<tr><td><button class="linkbtn" data-go="${i}">${sn} ${AR(a)}</button></td><td class="fq">${hf}</td><td class="fq rw">${rw}<small>${note}</small></td></tr>`}).join("")}</table></div>`;
+  h+=`<div class="card"><div class="ctitle">استمع للرواية</div>
+   ${R.aud.length>1?`<div class="row"><span>القارئ:</span><select id="raR" style="flex:1">${R.aud.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("")}</select></div>`:`<div class="muted">القارئ: ${R.aud[0][0]}</div>`}
+   <div class="row" style="margin-top:8px"><span>السورة:</span><select id="raS" style="flex:1">${NAMES.map((n,k)=>`<option value="${k}">${AR(k+1)}. ${n}</option>`).join("")}</select></div>
+   <div id="raP" style="margin-top:10px"></div>
+   ${R.id!=="hafs"?`<div class="muted" style="font-size:12.5px;margin-top:6px">نصّ المصحف في التطبيق برواية حفص، فاستمع وانتبه لمواضع الاختلاف. والتلاوة تحتاج اتصالاً بالإنترنت.</div>`:""}</div>
+  <div class="row" style="margin:4px 0 14px"><button class="btn gold" id="raQ" style="flex:1">اختبر نفسك في القراءات</button><button class="btn light" id="raC">مقارنة الروايات</button></div>`;
+  main.innerHTML=h+FOOT();
+  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const i=+b.dataset.go;if(i>=0){setTab("mushaf");openAt(i)}});
+  $("#raQ").onclick=()=>{QCFG.sec="q";ls.set("qcfg",QCFG);go("quiz")};$("#raC").onclick=viewQCmp;
+  const draw=()=>{const a=R.aud[$("#raR")?+$("#raR").value:0],s=+$("#raS").value,p=$("#raP");pauseRA();
+    if(a[1]==="sura"){p.innerHTML=`<audio class="ra" controls preload="none" src="${a[2]}${String(s+1).padStart(3,"0")}.mp3" style="width:100%"></audio>`;p.querySelector("audio").onplay=()=>{if(PL.on)pStop()}}
+    else{let k=0;const au=document.createElement("audio");au.className="ra";const total=COUNTS[s];
+      p.innerHTML=`<div class="raay"><div class="row" style="justify-content:space-between"><b id="raN"></b><span class="row" style="gap:6px"><button class="btn light" id="raPv">→</button><button class="btn" id="raGo">▶ تشغيل</button><button class="btn light" id="raNx">←</button></span></div><div class="q" id="raT" style="margin-top:6px"></div></div>`;p.appendChild(au);
+      const show=()=>{$("#raN").textContent=`الآية ${AR(k+1)} من ${AR(total)}`;$("#raT").textContent=TEXT[STARTS[s]+k]};
+      const load=()=>{au.src=`${a[2]}${String(s+1).padStart(3,"0")}${String(k+1).padStart(3,"0")}.mp3`;show()};
+      const play=()=>{if(PL.on)pStop();load();au.play().catch(()=>toast("تعذّر التشغيل — تأكد من الاتصال بالإنترنت"))};
+      const lab=t=>{const e=$("#raGo");if(e)e.textContent=t};au.onplay=()=>lab("⏸ إيقاف");au.onpause=()=>lab("▶ تشغيل");
+      au.onended=()=>{if(!document.body.contains(au))return;if(k<total-1){k++;play()}else lab("▶ تشغيل")};au.onerror=()=>{if(au.src)toast("تعذّر تشغيل التلاوة")};
+      $("#raGo").onclick=()=>{if(!au.paused)au.pause();else if(au.src&&au.currentTime>0)au.play();else play()};
+      $("#raNx").onclick=()=>{if(k<total-1){k++;au.paused?(load()):play()}};$("#raPv").onclick=()=>{if(k>0){k--;au.paused?(load()):play()}};show()}};
+  $("#raS").onchange=draw;if($("#raR"))$("#raR").onchange=draw;draw()}
+function pauseRA(){document.querySelectorAll("audio.ra").forEach(a=>{try{a.pause()}catch(e){}})}
+function viewQCmp(){setHead("مقارنة الروايات",true);setShare("جدول مقارنة بين روايات حفص وورش وقالون والدوري في أهم الأصول.","#v=qcmp");stack=[viewLessons];window.scrollTo(0,0);
+  main.innerHTML=`<div class="note">${QRA.note}</div><div class="card" style="overflow-x:auto"><table class="ctab"><tr><th></th>${QRA.riw.map(R=>`<th style="color:${R.color}">${R.short}</th>`).join("")}</tr>
+  ${QRA.cmp.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>
+  <div class="card">${QRA.riw.map(R=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${R.short[0]}</span><span><b>تفصيل رواية ${R.n}</b></span></button>`).join("")}</div>${FOOT()}`;
+  main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r))}
+function genQR(lv,n){const b=(QRA.q[lv]||[]).slice();return shuffle(b).slice(0,n).map(it=>{const q=bankQ(it);q.sec="q";q.lv=lv;return q})}
+async function startQR(lv,n){await loadJS("qiraat.js","QRA");if(!window.QRA){toast("تعذّر تحميل أسئلة القراءات — تأكد من الاتصال بالإنترنت");return}runQZ(genQR(lv,n),"القراءات · المستوى "+AR(lv))}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.4";
+const NEWS_ID="3.5";
 const NEWS=[
+ {ic:"cap",t:"تتعلّم القراءات وتستمع لها",d:"دروس لروايات ورش وقالون والدوري عن أبي عمرو: أصول كل رواية، ونماذج من الفرش، والفرق بينها وبين حفص، وجدول مقارنة. وتستمع لها بصوت الحصري، وورش أيضاً بصوت عبد الباسط آية آية. وفي الاختبار قسم «القراءات» بأربعة مستويات.",w:"الدروس ← القراءات، والاختبار ← القراءات.",go:()=>go("lessons")},
  {ic:"share",t:"تشارك أي صفحة مع غيرك",d:"زر المشاركة أعلى الشاشة يرسل الصفحة التي أمامك برابط يفتحها مباشرة: سورة، أو صفحة مصحف، أو موضع متشابه، أو معنى آية، أو درس، أو سؤال اختبار. وتختار واتساب أو قناتك أو ماسنجر أو غيرها.",w:"زر المشاركة أعلى كل شاشة بجانب رمز الإعدادات، وفي النوافذ المنبثقة أعلاها.",go:()=>go("mushaf")},
  {ic:"mic",t:"تسمّع حفظك وتعلّم أخطاءك",d:"تختفي الآيات فتسمّع من حفظك، ثم تكشفها كلمة كلمة أو آية آية. والمس أي كلمة أخطأت فيها لتُحفظ في «أخطاء التسميع» وتعود إليك في المراجعة.",w:"مربع «التسميع» في الشاشة الرئيسية، أو زر «سمّع» أعلى أي سورة في المصحف.",go:()=>{const i=ls.get("last",0)||0,s=SURA_OF[i];tab="mushaf";openTasmee(STARTS[s],STARTS[s]+COUNTS[s]-1,()=>openSura(s))}},
  {ic:"cal",t:"تراجع كل يوم ما يحتاج مراجعة",d:"تختار لك «مراجعة اليوم» المواضع التي حان وقتها: ما تتقنه يتأخر موعده، وما تخطئ فيه يعود إليك غداً، وتصعب الأسئلة كلما تقدّمت.",w:"بطاقة «مراجعة اليوم» في أعلى الشاشة الرئيسية.",go:()=>{go("home");setTimeout(()=>{const e=$(".daily");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},150)}},
@@ -1025,14 +1079,14 @@ function bindBackup(){$("#bkE").onclick=exportBackup;$("#bkI").onclick=()=>$("#b
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function chLink(c){const p=new URLSearchParams({s:c.s,l:String(c.l),n:String(c.n),r:String(c.r),j:c.j.join(","),o:c.o?"1":"0"});if(c.f)p.set("f",c.f);return location.origin+location.pathname+"#ch?"+p.toString()}
 function chParse(h){if(!h.startsWith("#ch?"))return null;const p=new URLSearchParams(h.slice(4));const s=p.get("s"),l=p.get("l"),n=+p.get("n"),r=+p.get("r");
-  if(!["m","t","n"].includes(s)||!r||!(n>0&&n<=30))return null;const lv=l==="spot"?"spot":+l;if(lv!=="spot"&&!(lv>=1&&lv<=LVN[s].length))return null;
+  if(!["m","t","n","q"].includes(s)||!r||!(n>0&&n<=30))return null;const lv=l==="spot"?"spot":+l;if(lv!=="spot"&&!(lv>=1&&lv<=LVN[s].length))return null;
   return {s,l:lv,n,r,j:(p.get("j")||"").split(",").filter(Boolean).map(Number).filter(x=>x>=0&&x<30),o:p.get("o")!=="0",f:(p.get("f")||"").slice(0,60)}}
 const chDesc=c=>`${SECN[c.s]} · ${c.l==="spot"?"استخرج الفروق":"المستوى "+AR(c.l)} · ${AR(c.n)} أسئلة`;
 function chScope(c){if(!c.j.length||c.j.length>=30)return "كل المصحف";return "الأجزاء "+c.j.slice().sort((a,b)=>a-b).map(x=>AR(x+1)).join("، ")}
-async function chGen(c){await Promise.all([loadJS("karmani.js","KRM"),c.s=="t"?Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]):null,c.s=="n"?loadJS("tafsir.js","TFS"):null]);
-  if(c.s=="t"&&(!window.LES||!window.LVL||((c.l==2||c.l==3)&&!window.TAJ))||c.s=="n"&&!window.TFS){toast("تعذّر تحميل بيانات التحدي — تأكد من الاتصال بالإنترنت");return null}
+async function chGen(c){await Promise.all([loadJS("karmani.js","KRM"),c.s=="t"?Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]):null,c.s=="n"?loadJS("tafsir.js","TFS"):null,c.s=="q"?loadJS("qiraat.js","QRA"):null]);
+  if(c.s=="t"&&(!window.LES||!window.LVL||((c.l==2||c.l==3)&&!window.TAJ))||c.s=="n"&&!window.TFS||c.s=="q"&&!window.QRA){toast("تعذّر تحميل بيانات التحدي — تأكد من الاتصال بالإنترنت");return null}
   const sv=[...JS_],so=JONLY,rnd=Math.random;JS_.clear();c.j.forEach(x=>JS_.add(x));JONLY=c.o;Math.random=mulberry(c.r);
-  try{return c.s=="m"?genM(scopeGroups(),c.l,c.n,true):c.s=="t"?genT(c.l,c.n):genN(c.l,c.n)}
+  try{return c.s=="m"?genM(scopeGroups(),c.l,c.n,true):c.s=="t"?genT(c.l,c.n):c.s=="q"?genQR(c.l,c.n):genN(c.l,c.n)}
   finally{Math.random=rnd;JS_.clear();sv.forEach(x=>JS_.add(x));JONLY=so}}
 async function startChallenge(c){const qs=await chGen(c);if(!qs)return;if(!qs.length){toast("لم يمكن إنشاء أسئلة لهذا التحدي");return}
   tab="quiz";runQZ(qs,"تحدّي الحلقة");QZ.ch=c;QZ.t0=Date.now()}
@@ -1093,10 +1147,13 @@ function makeQ(g,type){
   return null}
 let QZ=null;
 QS.lv=QS.lv||{};
+const SECN_LV0={m:1,t:1,n:1,q:1};
 const QCFG=Object.assign({sec:"m",lv:{m:1,t:1,n:1},n:10},ls.get("qcfg",{}));
-const SECN={m:"المتشابهات",t:"التجويد",n:"المعاني"};
+for(const k in SECN_LV0)if(!QCFG.lv[k])QCFG.lv[k]=1;
+const SECN={m:"المتشابهات",t:"التجويد",n:"المعاني",q:"القراءات"};
 const LVN={m:[["في أي سورة؟ وما الكلمة المختلفة؟","تمييز الموضع وكلمة الفرق"],["أكمل الآية من موضع الاختلاف","تظهر لك بداية الآية وتختار تكملتها الصحيحة"],["النص الصحيح والآية التالية","تختار نص الآية كما في سورتها، أو الآية التي تليها"],["الفراغات المتعددة والآية السابقة","كل كلمات الفرق محذوفة مرة واحدة، أو تختار الآية التي قبلها"],["اكتب من حفظك","تكتب بنفسك الجزء المختلف دون خيارات"]],
  t:[["التعريفات والحروف","أساسيات أحكام النون والميم والمدّ واللام"],["ما حكم الحرف المعلَّم؟","آية من نطاقك وتحت حرف منها خط، وتختار حكمه"],["استخرج من الآيات","تلمس كل كلمة فيها الحكم المطلوب"],["أكمل الفراغ وأبيات التحفة","أنواع المدود ومراتب الغنّة والتفخيم والترقيق"],["مستوى الجزرية","المخارج والصفات واللحن ومراتب القراءة والوقف والابتداء"]],
+ q:[["القرّاء والرواة","من روى عن مَن، وأين تنتشر كل رواية"],["أصول الروايات","المدود والهمز وميم الجمع والإمالة والبسملة"],["كيف تُقرأ الكلمة؟","تطبيق الأصول والفرش على كلمات من المصحف"],["المقارنة بين الروايات","أيّ رواية تقرأ بكذا؟"]],
  n:[["معنى وآيات من سور مختلفة","تقرأ المعنى من التفسير الميسّر وتختار آيته"],["الخيارات من السورة نفسها","الآيات أقرب في الموضوع"],["آيات متجاورة","الخيارات آيات متتالية، فتحتاج دقة في الفهم"]]};
 const lvAcc=k=>{const v=QS.lv[k];return v&&v[1]?Math.round(v[0]*100/v[1]):null};
 function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.lv[sc];setShare(`اختبر نفسك في ${SECN[sc]} — المستوى ${AR(l)}: ${LVN[sc][l-1][0]}`,`#v=quiz&sec=${sc}&lv=${l}`)}
@@ -1105,7 +1162,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <div class="seg" id="sec">${Object.keys(SECN).map(k=>`<button data-v="${k}" class="${k==sec?"on":""}">${SECN[k]}</button>`).join("")}</div>
   <div class="card"><div class="ctitle">اختر المستوى</div><div class="muted" style="margin-bottom:6px">كل مستوى أعمق من الذي قبله. ابدأ من حيث يناسبك، والنسبة بجانب كل مستوى هي صوابك فيه.</div>
   ${LVN[sec].map(([t,d],k)=>{const a=lvAcc(sec+(k+1));return `<button class="lvb ${cur==k+1?"on":""}" data-l="${k+1}"><span class="ln">${AR(k+1)}</span><span class="lt"><b>${t}</b><small>${d}</small></span><span class="la">${a==null?"—":AR(a)+"٪"}</span></button>`}).join("")}</div>
-  ${sec=="t"&&(cur==1||cur>=4)?"":scopeHTML(false)}
+  ${sec=="q"||sec=="t"&&(cur==1||cur>=4)?"":scopeHTML(false)}
   <div class="card">${sec=="m"?`<div class="row"><span>المجال:</span><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>`:""}
   <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq">${[10,20,30].map(v=>`<button data-v="${v}" class="${QCFG.n==v?"on":""}">${AR(v)}</button>`).join("")}</div></div>
   <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ المستوى ${AR(cur)}</button></div>
@@ -1114,6 +1171,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <div class="muted">المواضع التي أخطأت فيها تبقى هنا حتى تجيبها صحيحة. والمواضع التي علّمتها «أتقنته» لا تظهر في الاختبار، و«يحتاج مراجعة» تأتي أولاً.</div>
   <button class="btn" id="rv" style="margin-top:8px" ${QS.mist.length?"":"disabled"}>راجع أخطائي</button></div>`:""}
   <div class="card"><div class="ctitle">${svgI("users")} تحدَّ حلقتك</div><div class="muted">أرسل رابطاً فيه أسئلة هذا المستوى نفسها لأصدقائك أو طلابك، وكل واحد يرسل نتيجته ووقته.</div><button class="btn" id="chB" style="margin-top:8px">أنشئ رابط تحدٍّ</button></div>
+  ${sec=="q"?`<div class="note">أسئلة القراءات من طريق الشاطبية لروايات حفص وورش وقالون والدوري عن أبي عمرو، وتجد شرحها في «الدروس» ← القراءات. ${"والقراءات تُتلقّى بالمشافهة، فاعرض ما تتعلّمه على شيخ مُتقن."}</div>`:""}
   ${sec=="n"?`<div class="note">المعاني من «التفسير الميسّر» (مجمع الملك فهد). يُحمَّل أول مرة من الإنترنت ثم يعمل بدونه.</div>`:""}
   ${sec=="t"&&cur>=4?`<div class="note">أسئلة هذا المستوى من متن «تحفة الأطفال» و«المقدمة الجزرية» وما تقرّر في كتب التجويد لرواية حفص من طريق الشاطبية، وبعد كل سؤال شرح قصير.</div>`:""}`;
   const save=()=>ls.set("qcfg",QCFG);
@@ -1122,7 +1180,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   $("#nq").querySelectorAll("button").forEach(b=>b.onclick=()=>{QCFG.n=+b.dataset.v;save();$("#nq").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
   if($("#jg"))bindScope(()=>{});
   $("#go").onclick=()=>{if(sec=="m"){const sc=$("#sc").value;let pool=scopeGroups();if(sc[0]=="s"){const s=+sc.slice(1);pool=pool.filter(g=>SURA_OF[g.s[0]]==s)}startM(pool,cur,QCFG.n)}
-    else if(sec=="t")startT(cur,QCFG.n);else startN(cur,QCFG.n)};
+    else if(sec=="t")startT(cur,QCFG.n);else if(sec=="q")startQR(cur,QCFG.n);else startN(cur,QCFG.n)};
   $("#chB").onclick=newChallenge;
   if($("#spot"))$("#spot").onclick=()=>startM(scopeGroups(),"spot",QCFG.n);
   if($("#rv"))$("#rv").onclick=()=>startM(G.filter(g=>QS.mist.includes(g.n)),QCFG.lv.m,Math.min(30,QS.mist.length),true)}
@@ -1385,6 +1443,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
    <br>• <b>الاختبار:</b> خمسة مستويات في المتشابهات وخمسة في التجويد، واختبار للمعاني، وتمرين «استخرج الفروق»، و«تحدّي الحلقة» برابط موحّد الأسئلة.
    <br>• <b>الفهرس</b> لـ${AR(G.length)} موضعاً، و<b>الدروس</b> في التجويد والمتشابهات، و<b>منظومة السخاوي</b>.
    <br>• <b>نسخة احتياطية</b> لبياناتك في ملف تسترجعه متى شئت.
+   <br>• <b>القراءات:</b> أصول روايات ورش وقالون والدوري والفرق بينها وبين حفص، مع الاستماع لها واختبار بمستويات.
    <br>• <b>مشاركة</b> أي صفحة برابط يفتحها مباشرة، من زر المشاركة أعلى الشاشة.</div>
    <div class="row" style="margin-top:10px"><button class="btn" id="srcB">المصادر</button><button class="btn light" id="tourB">الجولة التعريفية</button><button class="btn light" id="newsB">ما الجديد</button></div><button class="btn light" id="rtB" style="margin-top:8px;width:100%">© حقوق الملكية وشروط الاستخدام</button></div>
   <div class="card"><div class="ctitle">تثبيت التطبيق</div><div class="muted">من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» ليعمل كتطبيق بدون إنترنت.</div>
@@ -1413,6 +1472,7 @@ function sources(){openSheet(`<h3>المصادر</h3><ul class="src">
  <li><b>المنظومة:</b> «هداية المرتاب» لعلم الدين السخاوي (ت ٦٤٣هـ)، نص تراثي.</li>
  <li><b>التلاوة:</b> المصحف المعلّم والمرتّل بصوت الشيخ محمود خليل الحصري رحمه الله، من موقع EveryAyah.com، آيةً آية.</li>
  <li><b>ألوان التجويد:</b> بيانات أحكام التجويد من Quran.com، طُبّقت على نص تنزيل نفسه بعد مطابقة الحروف آلياً.</li>
+ <li><b>القراءات:</b> الشرح ملخّص لأشهر أصول روايات ورش وقالون والدوري عن أبي عمرو من طريق الشاطبية، من «حرز الأماني» للشاطبي وشروحه، و«الوافي في شرح الشاطبية» لعبد الفتاح القاضي، و«البدور الزاهرة». والتلاوات بالسورة الكاملة من موقع mp3quran.net، وتلاوة ورش آية آية بصوت عبد الباسط من everyayah.com. وهذا القسم لم يراجعه شيخ مُجاز، فاعرض ما تتعلّمه على شيخ مُتقن.</li>
  <li><b>المعاني:</b> «التفسير الميسّر» — نخبة من العلماء، مجمع الملك فهد لطباعة المصحف الشريف، بنصّه من مشروع تنزيل (Tanzil.net) المتاح للاستخدام غير التجاري. والتطبيق مجاني.</li>
  <li><b>أسئلة مستويات التجويد:</b> من متن «تحفة الأطفال» و«المقدمة الجزرية» لابن الجزري وما تقرّر في كتب التجويد لرواية حفص من طريق الشاطبية. وأسئلة «ما حكم الحرف المعلَّم» و«استخرج من الآيات» مولّدة آلياً من بيانات ألوان التجويد.</li>
  <li><b>الخط:</b> خط أميري قرآن (Amiri Quran) — رخصة SIL المفتوحة.</li>

@@ -249,6 +249,12 @@ header.top #title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space
 .khc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.khc button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font:500 14px "Plex";color:var(--ink)}.khc button b{color:var(--gold3)}.khc button.on{background:var(--em);color:#fff;border-color:var(--em)}.khc button.on b{color:var(--gold2)}
 .khw{color:var(--gold3);background:rgba(214,169,72,.18);border-radius:6px;padding:0 3px}
 .card.khb{width:100%;font-family:"Plex";text-align:right;border-color:var(--gold);background:linear-gradient(135deg,rgba(214,169,72,.14),var(--card) 60%)}.card.khb .wi{font-family:"AmiriQuran",serif;font-size:20px}.card.khb .ar{color:var(--gold3)}
+.card.fwf{display:block;width:100%;text-align:right;font-family:"Plex"}.card.fwf b{font-size:16px}.card.fwf small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.fwb{display:flex;gap:3px;height:10px;margin:8px 0 2px;border-radius:6px;overflow:hidden}.fwb span{background:rgba(19,120,107,.35)}.fwb span.mn{background:var(--gold)}
+.mnl{color:var(--gold3)!important;font-weight:700}
+.fwc{font:700 20px "Plex";color:var(--em);background:rgba(19,120,107,.1);border-radius:10px;padding:2px 12px}
+.card.fwmn{border:1.5px solid var(--gold)}
+.fwl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fwl button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 9px;font:500 13.5px "Plex";color:var(--ink)}.fwl button.tr{border-color:var(--bad);color:var(--bad)}
 .seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px;margin:0 0 12px;box-shadow:var(--sh1)}
 .seg button{flex:1;border:0;background:none;border-radius:14px;padding:9px 4px;font:700 15px "Plex";color:var(--muted)}
 .seg button.on{background:var(--em);color:#fff}
@@ -433,7 +439,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.6.0";
+const VERSION="3.7.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -652,7 +658,7 @@ const CHANNEL="https://whatsapp.com/channel/0029Vb9sVpoId7nNuKsjyP1J";
 const WA_IC=`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1.1 1.6 2.5 2.8 4.2 3.5 1.5.6 2.1.6 2.8.5.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/></svg>`;
 const chanCard=()=>`<a class="card chan" href="${CHANNEL}" target="_blank" rel="noopener"><span class="wi">${WA_IC}</span><span><b>تابع القناة الرسمية على واتساب</b><small>موضع متشابه كل يوم، وجديد التطبيق، وتحديات للحفّاظ</small></span><span class="ar">←</span></a>`;
 
-function qShareHash(z,q){if(z.ch)return "#"+chLink(z.ch).split("#")[1];if(q&&q.lv==="khw")return "#v=khw";if(q&&q.sec&&typeof q.lv==="number")return `#v=quiz&sec=${q.sec}&lv=${q.lv}`;return "#v=quiz"}
+function qShareHash(z,q){if(z.ch)return "#"+chLink(z.ch).split("#")[1];if(q&&q.lv==="khw")return "#v=khw";if(q&&q.lv==="faw")return "#v=faw";if(q&&q.sec&&typeof q.lv==="number")return `#v=quiz&sec=${q.sec}&lv=${q.lv}`;return "#v=quiz"}
 function qShareText(q){const strip=h=>String(h||"").replace(/<span class="blank[^"]*"[^>]*>[\s\S]*?<\/span>/g," …… ").replace(/<\/div>/g,"\n").replace(/<[^>]+>/g,"").replace(/[ \t]+/g," ").replace(/\n\s*/g,"\n").trim();
   let t=`سؤال من «ضبط المتشابهات من الآيات»:\n${q.shareP||strip(q.prompt)}`;const b=q.shareP?"":strip(q.body);if(b)t+=`\n${b}`;
   if(q.kind==="mcq")t+="\n"+q.opts.map((o,k)=>`${"أبجد"[k]||k+1}) ${strip(o.label)}`).join("\n");
@@ -664,9 +670,11 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
   if(p.has("a")){const i=n("a")-1;if(!(i>=0&&i<6236))return false;setTab("mushaf");openAt(i);showTafsir(i);return true}
   if(p.has("ts")){const [a,b]=p.get("ts").split("-").map(x=>parseInt(x,10)-1);if(!(a>=0&&b>=a&&b<6236&&SURA_OF[a]===SURA_OF[b]))return false;setTab("mushaf");openTasmee(a,b,()=>openSura(SURA_OF[a]));return true}
   if(p.has("l")){const [k,id]=(p.get("l")||"").split(".");setTab("lessons");loadJS("lessons.js","LES").then(()=>{if(window.LES&&LES[k]&&LES[k].some(x=>x.id===id))openLesson(k,id);else go("lessons")});return true}
+  if(p.has("f")){const fi=n("f");setTab("index");fawLoad().then(ok=>{if(ok&&FAW[fi])viewFawFam(fi);else if(ok)viewFaw()});return true}
   if(p.has("r")){const id=p.get("r");setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA&&QRA.riw.some(x=>x.id===id))viewRiwaya(id);else go("lessons")});return true}
   if(p.has("v")){const v=p.get("v");
     if(v==="khw"){setTab("index");viewKhw();return true}
+    if(v==="faw"){setTab("index");viewFaw();return true}
     if(v==="qcmp"){setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA)viewQCmp();else go("lessons")});return true}
     if(v==="quiz"){const sc=p.get("sec");if(SECN[sc]){QCFG.sec=sc;const l=n("lv");if(l>=1&&l<=LVN[sc].length)QCFG.lv[sc]=l;ls.set("qcfg",QCFG)}go("quiz");return true}
     if(["index","lessons","mushaf"].includes(v)){go(v);return true}
@@ -756,9 +764,55 @@ function genKhw(n,sura){const pool=KHW.filter(([i])=>inScope(i)&&(sura==null||su
   for(const [i,k] of shuffle(pool.slice())){if(qs.length>=n)break;const q=qKhw(i,k);if(q)qs.push(q)}return qs}
 async function startKhw(n,sura){await loadJS("khawatim.js","KHW");if(!window.KHW){toast("تعذّر التحميل — تأكد من الاتصال بالإنترنت");return}khwPrep();
   const qs=genKhw(n,sura);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل خاتمة الآية")}
+
+/* ---------- الفواصل المتشابهة ---------- */
+let FAW_AT=null;
+const FAW_NOTE={0:"ضابط: من مواضع «خالدين فيها أبداً» الأحد عشر، ثمانية في الجنة وثلاثة فقط في النار: النساء ١٦٩، والأحزاب ٦٥، والجن ٢٣. وتتجاور الصيغتان في التغابن ٩ و١٠ وفي البيّنة ٦ و٨.",2:"«بصير بما تعملون» بهذا الترتيب في موضع واحد فقط: الحجرات ١٨."};
+function fawPrep(){if(FAW_AT)return;FAW_AT={};FAW.forEach((f,fi)=>f.v.forEach((v,vi)=>v.o.forEach(o=>{if(o[1]>=0)(FAW_AT[o[0]]=FAW_AT[o[0]]||[]).push([fi,vi,o[1],o[2]])})))}
+const fawLoad=async()=>{await loadJS("fawasil.js","FAW");if(!window.FAW){toast("تعذّر التحميل — تأكد من الاتصال بالإنترنت");return false}fawPrep();return true};
+function fawMin(f){return f.v.reduce((m,v)=>v.o.length<m.o.length?v:m,f.v[0])}
+function fawTraps(f){const by={};f.v.forEach((v,vi)=>v.o.forEach(o=>{const s=SURA_OF[o[0]];(by[s]=by[s]||new Set()).add(vi)}));return Object.keys(by).filter(s=>by[s].size>1).map(Number).sort((a,b)=>a-b)}
+async function viewFaw(){if(!await fawLoad())return;setHead("الفواصل المتشابهة",true);setShare("الفواصل المتشابهة: «خالدين فيها» و«خالدين فيها أبداً»، و«ذلك الفوز العظيم» و«ذلك هو الفوز العظيم» وغيرها، محصورة بمواضعها.","#v=faw");stack=[()=>go("index")];window.scrollTo(0,0);
+  let h=`<div class="card"><div class="ctitle">الفواصل المتشابهة</div><div class="muted">عبارات تتكرر في آخر الآيات بصيغ متقاربة جداً. الطريقة المضمونة لضبطها: <b>اعرف عدد كل صيغة، واحفظ مواضع الصيغة الأقل</b>، والباقي على الصيغة الأكثر. وانتبه للسور التي تجتمع فيها الصيغتان. كل الأعداد محسوبة من نص المصحف.</div>
+  <button class="btn gold" id="fwQ" style="width:100%;margin-top:8px">تمرين: أكمل الفاصلة</button></div>`;
+  h+=FAW.map((f,fi)=>{const tot=f.v.reduce((a,v)=>a+v.o.length,0),mn=fawMin(f);return `<button class="card fwf" data-f="${fi}"><b>${f.t}</b><div class="fwb">${f.v.map(v=>`<span style="flex:${v.o.length}" class="${v===mn?"mn":""}" title="${v.l}"></span>`).join("")}</div><small>${f.v.map(v=>`${v.l}: ${AR(v.o.length)}`).join(" · ")}</small><small class="mnl">الأقل: «${mn.l}» — ${AR(mn.o.length)} ${mn.o.length>2&&mn.o.length<11?"مواضع":"موضعاً"}</small></button>`}).join("");
+  main.innerHTML=h+FOOT();
+  main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>viewFawFam(+b.dataset.f));$("#fwQ").onclick=()=>startFaw(QCFG.n)}
+function viewFawFam(fi){const f=FAW[fi];setHead(f.t,true);setShare(`الفواصل المتشابهة: ${f.t}\n${f.v.map(v=>`«${v.l}»: ${v.o.length} — ${v.o.map(o=>ref(o[0])).join("، ")}`).join("\n")}`,`#f=${fi}`);stack=[viewFaw];window.scrollTo(0,0);
+  const mn=fawMin(f),traps=fawTraps(f),tot=f.v.reduce((a,v)=>a+v.o.length,0);
+  let h=`<div class="card"><div class="ctitle">${f.t}</div><div class="muted">${AR(tot)} موضعاً في الصيغ التالية. احفظ مواضع الصيغة الأقل «${mn.l}»، وما سواها على الأكثر.</div></div>`;
+  if(FAW_NOTE[fi])h+=`<div class="note">💡 ${FAW_NOTE[fi]}</div>`;
+  if(traps.length)h+=`<div class="note">⚠️ سور تجتمع فيها أكثر من صيغة — انتبه لها: ${traps.map(s=>`<b>${NAMES[s]}</b>`).join("، ")}</div>`;
+  h+=f.v.map(v=>`<div class="card ${v===mn?"fwmn":""}"><div class="row" style="justify-content:space-between"><span class="fq" style="font-size:22px">${v.d}</span><span class="fwc">${AR(v.o.length)}</span></div>
+   ${v===mn?`<div class="mnl" style="margin:2px 0 6px">الأقل — احفظ هذه المواضع</div>`:""}
+   <div class="fwl">${v.o.map(o=>`<button class="${traps.includes(SURA_OF[o[0]])?"tr":""}" data-i="${o[0]}">${ref(o[0])}</button>`).join("")}</div></div>`).join("");
+  h+=`<button class="btn gold" id="fwQ1" style="width:100%;margin:4px 0 14px">تمرين هذه الفاصلة</button>`;
+  main.innerHTML=h+FOOT();
+  main.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>fawAyah(+b.dataset.i));$("#fwQ1").onclick=()=>startFaw(QCFG.n,fi)}
+function fawAyah(i){const hits=(FAW_AT[i]||[]);const toks=TEXT[i].split(" ");const hl=new Set();hits.forEach(([,,a,b])=>{for(let k=a;k<=b;k++)hl.add(k)});
+  SHEET_SHR={t:`﴿${TEXT[i]}﴾ [${ref(i)}]`,h:`#a=${i+1}`};
+  openSheet(`<div class="cmp"><div class="ref"><b>${ref(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-tf="${i}">المعنى</button></span></div><div class="q">${toks.map((t,k)=>hl.has(k)?`<span class="khw">${t}</span>`:t).join(" ")}</div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="fwGo">افتحها في المصحف</button><button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
+  $("#sheet").querySelector("[data-pl]").onclick=()=>playFrom(i,true);$("#sheet").querySelector("[data-tf]").onclick=e=>toggleTf(e.target);
+  $("#fwGo").onclick=()=>{closeSheet();setTab("mushaf");openAt(i)}}
+function qFaw(fi,vi,o){const f=FAW[fi],v=f.v[vi],[i,a,b]=o;if(a<0)return null;
+  const others=f.v.filter((x,k)=>k!==vi).sort((x,y)=>y.o.length-x.o.length).slice(0,3).map(x=>({label:x.d,k:norm(x.d)}));
+  const clean=x=>x.replace(/[\u06D6-\u06ED]/g,"");const realW=TEXT[i].split(" ").slice(a,b+1).filter(isWord).join(" ");
+  const ans={label:clean(realW),k:norm(v.d)};others.forEach(x=>x.label=clean(x.label));const opts=shuffle([{v:"0",label:ans.label,k:ans.k},...others.filter(x=>x.k!==ans.k).map((x,k)=>({v:String(k+1),label:x.label,k:x.k}))]);if(opts.length<2)return null;
+  const toks=TEXT[i].split(" ");const real=toks.slice(a,b+1).join(" ");
+  const body=toks.map((t,k)=>k===a?`<span class="blank" id="bl">${real}</span>`:k>a&&k<=b?"":t).filter(Boolean).join(" ");
+  const mn=fawMin(f);
+  return {kind:"mcq",sec:"m",lv:"faw",quran:true,prompt:`اختر الفاصلة الصحيحة (${ref(i)}):`,body:`<div class="q">${body}</div>`,opts,ans:"0",
+    ex:`«${v.l}» جاءت ${AR(v.o.length)} ${v.o.length>2&&v.o.length<11?"مرات":"مرة"}${v===mn?" — وهي الأقل في عائلتها":""}.`,
+    after:`<div class="cmp"><div class="ref"><b>${ref(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-tf="${i}">المعنى</button></span></div><div class="q">${TEXT[i]}</div></div><button class="btn light" style="margin-top:6px" onclick="viewFawFam(${fi})">كل مواضع «${f.t}»</button>`}}
+function genFaw(n,fi){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)return;f.v.forEach((v,vi)=>v.o.forEach(o=>{if(inScope(o[0])||fi!=null)pool.push([k,vi,o])}))});
+  const qs=[];for(const [k,vi,o] of shuffle(pool)){if(qs.length>=n)break;const q=qFaw(k,vi,o);if(q)qs.push(q)}return qs}
+async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
+function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.6";
+const NEWS_ID="3.7";
 const NEWS=[
+ {ic:"index",t:"تضبط الفواصل المتشابهة",d:"«خالدين فيها» أم «خالدين فيها أبداً»؟ «ذلك الفوز العظيم» أم «ذلك هو الفوز العظيم»؟ جمعنا هذه الصيغ المتقاربة في عائلات، مع عدد كل صيغة ومواضعها، والصيغة الأقل التي تُحفظ، والسور التي تجتمع فيها الصيغتان. ومعها تمرين «أكمل الفاصلة».",w:"الفهرس ← «الفواصل المتشابهة»، والاختبار ← المتشابهات.",go:()=>{setTab("index");viewFaw()}},
  {ic:"index",t:"تضبط خواتيم الآيات بالأسماء الحسنى",d:"أكثر من ٣٠٠ آية تُختم باسمين مثل «غفور رحيم» و«عزيز حكيم» و«عليم حكيم». جمعناها مصنّفة حسب الخاتمة والسورة، مع درس يعلّمك ربط الخاتمة بمعنى الآية، وتمرين «أكمل خاتمة الآية».",w:"الفهرس ← «خواتيم الآيات»، والدروس ← دروس المتشابهات، والاختبار ← المتشابهات.",go:()=>{setTab("index");viewKhw()}},
  {ic:"cap",t:"تتعلّم القراءات وتستمع لها",d:"دروس لروايات ورش وقالون والدوري عن أبي عمرو: أصول كل رواية، ونماذج من الفرش، والفرق بينها وبين حفص، وجدول مقارنة. وتستمع لها بصوت الحصري، وورش أيضاً بصوت عبد الباسط آية آية. وفي الاختبار قسم «القراءات» بأربعة مستويات.",w:"الدروس ← القراءات، والاختبار ← القراءات.",go:()=>go("lessons")},
  {ic:"share",t:"تشارك أي صفحة مع غيرك",d:"زر المشاركة أعلى الشاشة يرسل الصفحة التي أمامك برابط يفتحها مباشرة: سورة، أو صفحة مصحف، أو موضع متشابه، أو معنى آية، أو درس، أو سؤال اختبار. وتختار واتساب أو قناتك أو ماسنجر أو غيرها.",w:"زر المشاركة أعلى كل شاشة بجانب رمز الإعدادات، وفي النوافذ المنبثقة أعلاها.",go:()=>go("mushaf")},
@@ -981,7 +1035,7 @@ async function shareImage(g){
 
 /* ---------- الفهرس ---------- */
 let BYN={},LASTR=[];const GPLAIN=G.map(g=>{const a=[...g.s,...g.m.flat()];return plain(a.map(i=>TEXT[i]).join(" "))+" | "+plain(a.map(i=>Q.plain[i]).join(" "))});
-function viewIndex(){setHead("فهرس المتشابهات",false);setTimeout(()=>{if($("#gl")&&!$("#khwB")){$("#gl").insertAdjacentHTML("beforebegin",`<button class="card chan khb" id="khwB"><span class="wi" style="background:var(--gold)">﴿﴾</span><span><b>خواتيم الآيات بالأسماء الحسنى</b><small>«غفور رحيم» و«عزيز حكيم» و«عليم حكيم»… مجموعة ومُصنّفة</small></span><span class="ar">←</span></button>`);$("#khwB").onclick=()=>viewKhw()}},0);setShare(`فهرس ${AR(G.length)} موضع تشابه في القرآن الكريم، تبحث فيه برقم الموضع أو بكلمة من الآية، وتختار أجزاءك.`,"#v=index");loadJS("karmani.js","KRM");
+function viewIndex(){setHead("فهرس المتشابهات",false);setTimeout(()=>{if($("#gl")&&!$("#khwB")){$("#gl").insertAdjacentHTML("beforebegin",`<button class="card chan khb" id="khwB"><span class="wi" style="background:var(--gold)">﴿﴾</span><span><b>خواتيم الآيات بالأسماء الحسنى</b><small>«غفور رحيم» و«عزيز حكيم» و«عليم حكيم»… مجموعة ومُصنّفة</small></span><span class="ar">←</span></button>`);$("#khwB").onclick=()=>viewKhw();$("#khwB").insertAdjacentHTML("afterend",`<button class="card chan khb" id="fawB"><span class="wi" style="background:var(--em)">≈</span><span><b>الفواصل المتشابهة</b><small>«خالدين فيها» أم «خالدين فيها أبداً»؟ صيغ متقاربة محصورة بمواضعها</small></span><span class="ar">←</span></button>`);$("#fawB").onclick=viewFaw}},0);setShare(`فهرس ${AR(G.length)} موضع تشابه في القرآن الكريم، تبحث فيه برقم الموضع أو بكلمة من الآية، وتختار أجزاءك.`,"#v=index");loadJS("karmani.js","KRM");
   main.innerHTML=scopeHTML(!jsActive())+`<div class="card"><input class="search" id="q" placeholder="ابحث برقم الموضع أو بكلمة من الآية…" inputmode="search">
   <div class="row" style="margin-top:8px"><select id="fs" style="flex:2"><option value="">كل السور</option>${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="${s}">${n} (${AR(SURA_GCOUNT[s])})</option>`:"").join("")}</select>
   <select id="ft" style="flex:1"><option value="">الكل</option><option value="f">بنفس اللفظ</option><option value="p">متشابهة</option><option value="k">لها توجيه</option><option value="m1">أتقنتها</option><option value="m2">تحتاج مراجعة</option><option value="m0">لم أحدّدها بعد</option><option value="nt">لها ملاحظة</option></select></div>
@@ -1085,7 +1139,7 @@ function openTasmee(a,b,back){b=Math.min(b,6235);TS={a,b,cur:0,w:[],sess:new Set
     for(let j=TS.cur;j<=x;j++){const e=el(j);e.classList.remove("h");if(e.dataset.t)e.textContent=e.dataset.t}TS.cur=Math.max(TS.cur,x+1);curMark();if(TS.cur>=TS.w.length)endTs()};
   const toggle=x=>{const w=TS.w[x];if(!w.wd)return;const e=el(x);
     if(TS.sess.has(w.key)){TS.sess.delete(w.key);const r=MIS[w.key];if(r){r[0]--;if(r[0]<=0)delete MIS[w.key]}e.classList.remove("m")}
-    else{TS.sess.add(w.key);MIS[w.key]=[(MIS[w.key]?MIS[w.key][0]:0)+1,dnum()];e.classList.add("m");khwTsHint(w.i,+w.key.split(".")[1]);if(navigator.vibrate)navigator.vibrate(30)}misSave()};
+    else{TS.sess.add(w.key);MIS[w.key]=[(MIS[w.key]?MIS[w.key][0]:0)+1,dnum()];e.classList.add("m");khwTsHint(w.i,+w.key.split(".")[1]);fawTsHint(w.i,+w.key.split(".")[1]);if(navigator.vibrate)navigator.vibrate(30)}misSave()};
   $("#tsR").onclick=ev=>{const t=ev.target.closest(".tsw");if(t){const x=+t.dataset.x;if(t.classList.contains("h"))reveal(x);else toggle(x);return}
     const n=ev.target.closest(".tsn");if(n){const i=+n.dataset.i;const x=TS.w.findIndex(w=>w.i===i);for(let j=x;j<TS.w.length;j++){const e=el(j);e.classList.add("h");if(e.dataset.t)e.textContent=""}TS.cur=x;curMark();toast("أعد التسميع من الآية "+AR(AYA_OF[i]))}};
   $("#tsW").onclick=()=>reveal(TS.cur);
@@ -1141,14 +1195,14 @@ function bindBackup(){$("#bkE").onclick=exportBackup;$("#bkI").onclick=()=>$("#b
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function chLink(c){const p=new URLSearchParams({s:c.s,l:String(c.l),n:String(c.n),r:String(c.r),j:c.j.join(","),o:c.o?"1":"0"});if(c.f)p.set("f",c.f);return location.origin+location.pathname+"#ch?"+p.toString()}
 function chParse(h){if(!h.startsWith("#ch?"))return null;const p=new URLSearchParams(h.slice(4));const s=p.get("s"),l=p.get("l"),n=+p.get("n"),r=+p.get("r");
-  if(!["m","t","n","q"].includes(s)||!r||!(n>0&&n<=30))return null;const lv=l==="spot"||l==="khw"?l:+l;if(lv!=="spot"&&lv!=="khw"&&!(lv>=1&&lv<=LVN[s].length))return null;
+  if(!["m","t","n","q"].includes(s)||!r||!(n>0&&n<=30))return null;const lv=l==="spot"||l==="khw"||l==="faw"?l:+l;if(lv!=="spot"&&lv!=="khw"&&lv!=="faw"&&!(lv>=1&&lv<=LVN[s].length))return null;
   return {s,l:lv,n,r,j:(p.get("j")||"").split(",").filter(Boolean).map(Number).filter(x=>x>=0&&x<30),o:p.get("o")!=="0",f:(p.get("f")||"").slice(0,60)}}
-const chDesc=c=>`${SECN[c.s]} · ${c.l==="spot"?"استخرج الفروق":c.l==="khw"?"أكمل خاتمة الآية":"المستوى "+AR(c.l)} · ${AR(c.n)} أسئلة`;
+const chDesc=c=>`${SECN[c.s]} · ${c.l==="spot"?"استخرج الفروق":c.l==="khw"?"أكمل خاتمة الآية":c.l==="faw"?"أكمل الفاصلة":"المستوى "+AR(c.l)} · ${AR(c.n)} أسئلة`;
 function chScope(c){if(!c.j.length||c.j.length>=30)return "كل المصحف";return "الأجزاء "+c.j.slice().sort((a,b)=>a-b).map(x=>AR(x+1)).join("، ")}
-async function chGen(c){await Promise.all([loadJS("karmani.js","KRM"),c.l==="khw"?loadJS("khawatim.js","KHW"):null,c.s=="t"?Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]):null,c.s=="n"?loadJS("tafsir.js","TFS"):null,c.s=="q"?loadJS("qiraat.js","QRA"):null]);
+async function chGen(c){await Promise.all([loadJS("karmani.js","KRM"),c.l==="khw"?loadJS("khawatim.js","KHW"):null,c.l==="faw"?loadJS("fawasil.js","FAW"):null,c.s=="t"?Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]):null,c.s=="n"?loadJS("tafsir.js","TFS"):null,c.s=="q"?loadJS("qiraat.js","QRA"):null]);
   if(c.s=="t"&&(!window.LES||!window.LVL||((c.l==2||c.l==3)&&!window.TAJ))||c.s=="n"&&!window.TFS||c.s=="q"&&!window.QRA){toast("تعذّر تحميل بيانات التحدي — تأكد من الاتصال بالإنترنت");return null}
   const sv=[...JS_],so=JONLY,rnd=Math.random;JS_.clear();c.j.forEach(x=>JS_.add(x));JONLY=c.o;Math.random=mulberry(c.r);
-  try{if(c.l==="khw"){if(!window.KHW)return null;khwPrep();return genKhw(c.n)}return c.s=="m"?genM(scopeGroups(),c.l,c.n,true):c.s=="t"?genT(c.l,c.n):c.s=="q"?genQR(c.l,c.n):genN(c.l,c.n)}
+  try{if(c.l==="khw"){if(!window.KHW)return null;khwPrep();return genKhw(c.n)}if(c.l==="faw"){if(!window.FAW)return null;fawPrep();return genFaw(c.n)}return c.s=="m"?genM(scopeGroups(),c.l,c.n,true):c.s=="t"?genT(c.l,c.n):c.s=="q"?genQR(c.l,c.n):genN(c.l,c.n)}
   finally{Math.random=rnd;JS_.clear();sv.forEach(x=>JS_.add(x));JONLY=so}}
 async function startChallenge(c){const qs=await chGen(c);if(!qs)return;if(!qs.length){toast("لم يمكن إنشاء أسئلة لهذا التحدي");return}
   tab="quiz";runQZ(qs,"تحدّي الحلقة");QZ.ch=c;QZ.t0=Date.now()}
@@ -1228,6 +1282,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <div class="card">${sec=="m"?`<div class="row"><span>المجال:</span><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>`:""}
   <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq">${[10,20,30].map(v=>`<button data-v="${v}" class="${QCFG.n==v?"on":""}">${AR(v)}</button>`).join("")}</div></div>
   <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ المستوى ${AR(cur)}</button></div>
+  ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: أكمل الفاصلة</div><div class="muted">صيغ متقاربة في أواخر الآيات مثل «ذلك الفوز العظيم» و«ذلك هو الفوز العظيم»، تختار الصحيحة منها.</div><button class="btn" id="fawQ" style="margin-top:8px">ابدأ التمرين</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: أكمل خاتمة الآية</div><div class="muted">آيات تُختم باسمين من الأسماء الحسنى، تظهر بلا خاتمتها فتختار الصحيحة من خواتيم متقاربة.</div><button class="btn" id="khwQ" style="margin-top:8px">ابدأ التمرين</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: استخرج الفروق بنفسك</div><div class="muted">تظهر لك آيتان متشابهتان، فتلمس كل كلمة مختلفة بينهما، ثم ترى التصحيح.</div><button class="btn" id="spot" style="margin-top:8px">ابدأ التمرين</button></div>
   <div class="card"><div class="row" style="justify-content:space-between"><div class="ctitle" style="margin:0">مراجعة أخطائي</div><span class="muted">${AR(QS.mist.length)} موضع</span></div>
@@ -1246,6 +1301,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
     else if(sec=="t")startT(cur,QCFG.n);else if(sec=="q")startQR(cur,QCFG.n);else startN(cur,QCFG.n)};
   $("#chB").onclick=newChallenge;
   if($("#khwQ"))$("#khwQ").onclick=()=>startKhw(QCFG.n);
+  if($("#fawQ"))$("#fawQ").onclick=()=>startFaw(QCFG.n);
   if($("#spot"))$("#spot").onclick=()=>startM(scopeGroups(),"spot",QCFG.n);
   if($("#rv"))$("#rv").onclick=()=>startM(G.filter(g=>QS.mist.includes(g.n)),QCFG.lv.m,Math.min(30,QS.mist.length),true)}
 // compatibility (home tile)
@@ -1507,6 +1563,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];
    <br>• <b>الاختبار:</b> خمسة مستويات في المتشابهات وخمسة في التجويد، واختبار للمعاني، وتمرين «استخرج الفروق»، و«تحدّي الحلقة» برابط موحّد الأسئلة.
    <br>• <b>الفهرس</b> لـ${AR(G.length)} موضعاً، و<b>الدروس</b> في التجويد والمتشابهات، و<b>منظومة السخاوي</b>.
    <br>• <b>نسخة احتياطية</b> لبياناتك في ملف تسترجعه متى شئت.
+   <br>• <b>الفواصل المتشابهة:</b> صيغ متقاربة في أواخر الآيات محصورة بمواضعها، مع تمرين.
    <br>• <b>خواتيم الآيات:</b> الآيات المختومة بالأسماء الحسنى مجموعة ومصنّفة، مع درس وتمرين لضبطها.
    <br>• <b>القراءات:</b> أصول روايات ورش وقالون والدوري والفرق بينها وبين حفص، مع الاستماع لها واختبار بمستويات.
    <br>• <b>مشاركة</b> أي صفحة برابط يفتحها مباشرة، من زر المشاركة أعلى الشاشة.</div>

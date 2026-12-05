@@ -102,6 +102,26 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
 .mk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;color:#fff;vertical-align:middle;font-family:system-ui;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .mk.f{background:var(--full)} .mk.p{background:var(--part)}
+.mapc{display:block;width:100%;text-align:right;cursor:pointer;font:inherit;color:inherit}
+.mbar{display:flex;height:9px;border-radius:6px;overflow:hidden;margin:10px 0 8px;background:var(--line);gap:2px}.mbar.sm{height:6px;margin:8px 0}
+.mbar i,.mleg i{display:block}.mbar .n{background:transparent}
+.g{--pc:#3fae8c}.y{--pc:#d6a948}.r{--pc:#e2725b}.n{--pc:transparent}
+.mbar i.g,.mbar i.y,.mbar i.r{background:var(--pc)}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.mstats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.mstats b{display:block;font-size:28px;color:var(--pc);font-family:system-ui}.mstats span{font-size:13.5px;color:var(--muted)}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.mleg span{display:inline-flex;align-items:center;gap:6px}
+.mleg i{width:14px;height:14px;border-radius:4px;background:var(--pc)}.mleg i.n{border:1.5px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.pg{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:600 13px system-ui;cursor:pointer;padding:0}
+.pg.g,.pg.y,.pg.r{background:var(--pc);border-color:var(--pc);color:#fff}
+.pg.y{color:#3a2a06}
+.monly .mjuz:not(.act){display:none}
+.pgb{font:600 13px/1.6 "Plex",system-ui,sans-serif;display:inline-block;padding:2px 10px;border-radius:20px;background:var(--pc);color:#fff;vertical-align:middle;margin-right:6px;font-weight:600}.pgb.n{background:var(--line);color:var(--muted)}.pgb.y{color:#3a2a06}
+.pgw{margin:0;padding-right:20px;line-height:1.9;font-size:15px}
+.pgrec{background:var(--srcbg);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:14.5px;line-height:1.8}
+.tsh{text-align:center;font-weight:700;color:var(--em3);margin:14px 0 4px;font-family:inherit}
+
 /* home */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px 18px;margin:-4px 0 16px;color:#fff;background:radial-gradient(130% 90% at 85% 0,#13786b,#0a443d 55%,#05302b);box-shadow:var(--sh3)}
 .hero::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--patg)}
@@ -461,7 +481,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.8.2";
+const VERSION="3.9.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -692,12 +712,13 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
   if(p.has("p")){const x=n("p")-1;if(!(x>=0&&x<604))return false;setTab("mushaf");openPage(x);return true}
   if(p.has("g")){const ns=p.get("g").split(",").map(Number).filter(x=>x>=1&&x<=G.length);if(!ns.length)return false;showGroups(ns.map(x=>G[x-1]));return true}
   if(p.has("a")){const i=n("a")-1;if(!(i>=0&&i<6236))return false;setTab("mushaf");openAt(i);showTafsir(i);return true}
-  if(p.has("ts")){const [a,b]=p.get("ts").split("-").map(x=>parseInt(x,10)-1);if(!(a>=0&&b>=a&&b<6236&&SURA_OF[a]===SURA_OF[b]))return false;setTab("mushaf");openTasmee(a,b,()=>openSura(SURA_OF[a]));return true}
+  if(p.has("ts")){const [a,b]=p.get("ts").split("-").map(x=>parseInt(x,10)-1);if(!(a>=0&&b>=a&&b<6236&&(SURA_OF[a]===SURA_OF[b]||b-a<60)))return false;setTab("mushaf");openTasmee(a,b,()=>openSura(SURA_OF[a]));return true}
   if(p.has("l")){const [k,id]=(p.get("l")||"").split(".");setTab("lessons");loadJS("lessons.js","LES").then(()=>{if(window.LES&&LES[k]&&LES[k].some(x=>x.id===id))openLesson(k,id);else go("lessons")});return true}
   if(p.has("f")){const fi=n("f");setTab("index");fawLoad().then(ok=>{if(ok&&FAW[fi])viewFawFam(fi);else if(ok)viewFaw()});return true}
   if(p.has("r")){const id=p.get("r");setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA&&QRA.riw.some(x=>x.id===id))viewRiwaya(id);else go("lessons")});return true}
   if(p.has("v")){const v=p.get("v");
     if(v==="khw"){setTab("index");viewKhw();return true}
+    if(v==="map"){setTab("home");viewMap();return true}
     if(v==="faw"){setTab("index");viewFaw();return true}
     if(v==="qcmp"){setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA)viewQCmp();else go("lessons")});return true}
     if(v==="quiz"){const sc=p.get("sec");if(SECN[sc]){QCFG.sec=sc;const l=n("lv");if(l>=1&&l<=LVN[sc].length)QCFG.lv[sc]=l;ls.set("qcfg",QCFG)}go("quiz");return true}
@@ -873,8 +894,9 @@ function genFaw(n,fi){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)retu
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.8";
+const NEWS_ID="3.9";
 const NEWS=[
+ {ic:"mushaf",t:"ترى إتقانك على خريطة المصحف",d:"«خريطة الإتقان» تلوّن كل صفحة من المصحف بحسب تسميعك واختبارك: أخضر للثابتة، وأصفر لما هو قيد التثبيت، وأحمر لما فيه خطأ. وتصير الصفحة ثابتة حين تسمّعها كاملة بلا خطأ ثم تسمّعها سليمة مرة أخرى بعد ٧ أيام. اضغط أي صفحة لتسمّعها أو تختبر نفسك في متشابهاتها.",w:"بطاقة «خريطة الإتقان» في الشاشة الرئيسية تحت «مراجعة اليوم».",go:()=>openMap()},
  {ic:"mushaf",t:"تقرأ بشكل صفحات مصحف المدينة",d:"اختر عرض المصحف صفحاتٍ كاملة ١٥ سطراً، بنفس توزيع الآيات والأسطر في مصحف المدينة، لتحفظ شكل الصفحة كما تعوّدت. وتقلّب الصفحات بالسحب، وتبقى مواضع التشابه والتجويد والاستماع والتسميع.",w:"زر «شكل المصحف» أعلى أي سورة أو صفحة، أو الإعدادات ← «شكل المصحف».",go:()=>{ls.set("mpg",true);setTab("mushaf");openMPage(pageOf(ls.get("last",0)||0))}},
  {ic:"index",t:"تضبط الفواصل المتشابهة",d:"«خالدين فيها» أم «خالدين فيها أبداً»؟ «ذلك الفوز العظيم» أم «ذلك هو الفوز العظيم»؟ جمعنا هذه الصيغ المتقاربة في عائلات، مع عدد كل صيغة ومواضعها، والصيغة الأقل التي تُحفظ، والسور التي تجتمع فيها الصيغتان. ومعها تمرين «أكمل الفاصلة».",w:"الفهرس ← «الفواصل المتشابهة»، والاختبار ← المتشابهات.",go:()=>{setTab("index");viewFaw()}},
  {ic:"index",t:"تضبط خواتيم الآيات بالأسماء الحسنى",d:"أكثر من ٣٠٠ آية تُختم باسمين مثل «غفور رحيم» و«عزيز حكيم» و«عليم حكيم». جمعناها مصنّفة حسب الخاتمة والسورة، مع درس يعلّمك ربط الخاتمة بمعنى الآية، وتمرين «أكمل خاتمة الآية».",w:"الفهرس ← «خواتيم الآيات»، والدروس ← دروس المتشابهات، والاختبار ← المتشابهات.",go:()=>{setTab("index");viewKhw()}},
@@ -917,6 +939,7 @@ function viewHome(){setHead("ضبط المتشابهات من الآيات",fals
   <div class="feat"><div class="c3d" id="feat"></div></div>
   ${last!=null?`<div class="card cont" id="cont" style="cursor:pointer"><span class="ic" style="--p:${Math.max(1,Math.round(last*100/6235))}%"><span>${AR(Math.round(last*100/6235))}٪</span></span><div style="flex:1"><b>أكمل من حيث توقفت</b><div class="muted">${ref(last)} · الجزء ${AR(juzOf(last)+1)}</div></div><span style="font-size:22px;color:var(--gold3)">←</span></div>`:""}
   ${dailyCard()}
+  ${mapCard()}
   <div class="tiles">
    <button class="tile" data-go="mushaf"><i>${svgI("mushaf")}</i><span><b>المصحف</b><small>الآيات المتشابهة معلَّمة</small></span></button>
    <button class="tile" data-go="index"><i>${svgI("index")}</i><span><b>الفهرس</b><small>بحث برقم أو بكلمة</small></span></button>
@@ -934,6 +957,7 @@ function viewHome(){setHead("ضبط المتشابهات من الآيات",fals
   const drawF=()=>{const f=featHTML();$("#feat").innerHTML=f.html;$("#fAll").onclick=()=>showGroups([f.g]);$("#fNext").onclick=()=>{featOff++;drawF()}};drawF();
   main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   bindDaily();
+  $("#mapB").onclick=viewMap;
   $("#tsT").onclick=()=>{const i=last!=null?last:0,s=SURA_OF[i];tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openTasmee(STARTS[s],STARTS[s]+COUNTS[s]-1,()=>openSura(s))};
   $("#chT").onclick=()=>{go("quiz");newChallenge()};
   $("#qq").onclick=()=>{tab="quiz";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="quiz"));startQuiz(G,"mix",10)};
@@ -1190,12 +1214,12 @@ const misSave=()=>ls.set("mis",MIS);
 function misAyat(){const m={};for(const key in MIS){const [i,k]=key.split(".").map(Number);(m[i]=m[i]||[]).push(k)}return m}
 let TS=null;
 function openTasmee(a,b,back){b=Math.min(b,6235);TS={a,b,cur:0,w:[],sess:new Set(),back};
-  stack=[back||viewSuras];setHead("التسميع",true);setShare(`سمّع ${NAMES[SURA_OF[a]]} من حفظك: تختفي الآيات وتكشفها بنفسك، وتعلّم الكلمات التي أخطأت فيها.`,`#ts=${a+1}-${b+1}`);window.scrollTo(0,0);const s=SURA_OF[a];
-  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>${NAMES[s]} · من الآية ${AR(AYA_OF[a])} إلى ${AR(AYA_OF[b])}</b><button class="linkbtn" id="tsM">أخطائي</button></div>
+  stack=[back||viewSuras];setHead("التسميع",true);setShare(`سمّع ${SURA_OF[a]===SURA_OF[b]?NAMES[SURA_OF[a]]:"صفحة "+AR(pageOf(a)+1)} من حفظك: تختفي الآيات وتكشفها بنفسك، وتعلّم الكلمات التي أخطأت فيها.`,`#ts=${a+1}-${b+1}`);window.scrollTo(0,0);const s=SURA_OF[a];
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>${SURA_OF[b]===s?`${NAMES[s]} · من الآية ${AR(AYA_OF[a])} إلى ${AR(AYA_OF[b])}`:`من ${ref(a)} إلى ${ref(b)}`}</b><button class="linkbtn" id="tsM">أخطائي</button></div>
   <div class="muted" style="margin-top:4px">سمّع من حفظك، ثم اكشف لتتأكد. <b>المس كلمة مكشوفة</b> لتعليمها خطأ، و<b>المس رقم آية</b> لتعيد التسميع منها.</div>
   <div class="row" style="margin-top:6px"><span class="muted">تلميح:</span><div class="chips" id="tsH"><button data-v="0" class="on">بلا تلميح</button><button data-v="1">أول كلمة من كل آية</button></div></div></div>
   <div class="reader tsm" id="tsR">${AYA_OF[a]===1&&s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}`;
-  let id=0;for(let i=a;i<=b;i++){const toks=TEXT[i].split(" ");let first=true;
+  let id=0;for(let i=a;i<=b;i++){const toks=TEXT[i].split(" ");let first=true;if(i>a&&AYA_OF[i]===1){h+=`<div class="tsh">سورة ${NAMES[SURA_OF[i]]}</div>`;if(SURA_OF[i]!==8)h+=`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`}
     toks.forEach((t,k)=>{const wd=isWord(t),key=i+"."+k;TS.w.push({key,wd,i});h+=wd?`<span class="tsw h${first?" fw":""}${MIS[key]?" old":""}" data-x="${id}">${ZW}${t}${ZW}</span> `:`<span class="tsw h wq" data-x="${id}" data-t="${t}"></span> `;if(wd)first=false;id++});
     h+=`<span class="ano tsn" data-i="${i}">﴿${AR(AYA_OF[i])}﴾</span> `}
   h+=`</div><div class="tsbar" id="tsB"><button id="tsW">كشف كلمة</button><button id="tsA">كشف الآية</button><button id="tsE">إنهاء</button></div>`;
@@ -1215,7 +1239,7 @@ function openTasmee(a,b,back){b=Math.min(b,6235);TS={a,b,cur:0,w:[],sess:new Set
   $("#tsH").querySelectorAll("button").forEach(bt=>bt.onclick=()=>{$("#tsH").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===bt));$("#tsR").classList.toggle("hint1",bt.dataset.v==="1")});
   curMark()}
 function khwTsHint(i,k){const go=()=>{khwPrep();const key=KHW_IDX[i];if(key&&khwTail(i).includes(k))toast(`خاتمة «${key}»: ${KHW_HINT[key]||"تأمّل معنى الآية لتضبط خاتمتها."}`)};if(window.KHW)go();else loadJS("khawatim.js","KHW").then(ok=>{if(ok)go()})}
-function endTs(){const n=TS.sess.size;openSheet(`<h3>انتهى التسميع</h3><div class="muted">${n?`علّمت ${AR(n)} ${n>2&&n<11?"كلمات":"كلمة"} خطأً، وحُفظت في «أخطاء التسميع» لتأتيك في مراجعة اليوم.`:"لم تعلّم أي خطأ. أحسنت، بارك الله فيك."}</div>
+function endTs(){const n=TS.sess.size,pr=pgRecord();openSheet(`<h3>انتهى التسميع</h3>${pr}<div class="muted">${n?`علّمت ${AR(n)} ${n>2&&n<11?"كلمات":"كلمة"} خطأً، وحُفظت في «أخطاء التسميع» لتأتيك في مراجعة اليوم.`:"لم تعلّم أي خطأ. أحسنت، بارك الله فيك."}</div>
   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn gold" id="eA">سمّع مرة أخرى</button>${Object.keys(MIS).length?`<button class="btn" id="eM">أخطائي</button>`:""}<button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
   const {a,b,back}=TS;$("#eA").onclick=()=>{closeSheet();openTasmee(a,b,back)};if($("#eM"))$("#eM").onclick=()=>{closeSheet();viewMis(()=>openTasmee(a,b,back))}}
 function viewMis(back){stack=[back||(()=>go("home"))];setHead("أخطاء التسميع",true);window.scrollTo(0,0);
@@ -1229,6 +1253,73 @@ function viewMis(back){stack=[back||(()=>go("home"))];setHead("أخطاء الت
   main.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
   main.querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ts,s=SURA_OF[i];openTasmee(Math.max(STARTS[s],i-1),Math.min(STARTS[s]+COUNTS[s]-1,i+1),()=>viewMis(back))});
   main.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del;Object.keys(MIS).forEach(k=>{if(+k.split(".")[0]===i)delete MIS[k]});misSave();viewMis(back)})}
+
+/* ---------- خريطة الإتقان ---------- */
+// PGS[p]=[box,lastCleanDay,lastDay]  box: 0 أخطأ في آخر تسميع، 1 تسميع سليم، 2+ سليم مرة أخرى بعد ٧ أيام فأكثر
+let PGS=ls.get("pgs",{});
+const PG_GAP=7;
+const pgRange=p=>[PAGES[p],p<603?PAGES[p+1]-1:6235];
+const pgOfIdx=i=>pageOf(i);
+function pgRecord(){if(!TS)return "";const t=dnum(),done=[];let lastW=-1;
+  const lastIdx={};TS.w.forEach((w,x)=>{lastIdx[w.i]=x});
+  const p0=pageOf(TS.a),p1=pageOf(TS.b);
+  for(let p=p0;p<=p1;p++){const [a,b]=pgRange(p);if(a<TS.a||b>TS.b)continue;if(lastIdx[b]==null||lastIdx[b]>=TS.cur)continue;
+    let bad=false;TS.sess.forEach(k=>{const i=+k.split(".")[0];if(i>=a&&i<=b)bad=true});
+    const r=PGS[p]||[0,0,0];let box;
+    if(bad)box=0;else if(!r[1])box=1;else if(t-r[1]>=PG_GAP)box=r[0]+1;else box=Math.max(r[0],1);
+    PGS[p]=[Math.min(box,9),bad?r[1]:t,t];done.push([p,bad])}
+  if(!done.length)return "";ls.set("pgs",PGS);
+  const ok=done.filter(d=>!d[1]).map(d=>d[0]),bd=done.filter(d=>d[1]).map(d=>d[0]),nm=a=>a.map(p=>AR(p+1)).join("، ");
+  return `<div class="pgrec">${ok.length?`<div>✓ سُجّل تسميع سليم ${ok.length>1?"للصفحات":"للصفحة"} ${nm(ok)}${ok.some(p=>pgStat(p)==="g")?" — وصارت ثابتة في خريطة الإتقان":""}</div>`:""}${bd.length?`<div>✗ ${bd.length>1?"الصفحات":"الصفحة"} ${nm(bd)} فيها أخطاء — تظهر بالأحمر حتى تسمّعها سليمة</div>`:""}<button class="linkbtn" onclick="closeSheet();openMap()">افتح خريطة الإتقان</button></div>`}
+let PGG=null;
+function pgGroups(p){if(!PGG){PGG=Array.from({length:604},()=>[]);G.forEach(g=>PGG[pageOf(g.s[0])].push(g))}return PGG[p]}
+// g ثابتة · y قيد التثبيت · r فيها خطأ · n لم تُختبر
+function pgStat(p){const [a,b]=pgRange(p),r=PGS[p],gs=pgGroups(p),since=r?r[1]:0;
+  let misNew=false;for(const k in MIS){const i=+k.split(".")[0];if(i>=a&&i<=b&&MIS[k][1]>since){misNew=true;break}}
+  const srBad=gs.some(g=>SR[g.n]&&SR[g.n][0]===0&&MST[g.n]!==1);
+  if((r&&r[0]===0)||misNew||srBad)return "r";
+  if(r&&r[0]>=2)return "g";
+  if(r||gs.some(g=>SR[g.n]||MST[g.n]))return "y";
+  return "n"}
+function pgWhy(p){const [a,b]=pgRange(p),r=PGS[p],gs=pgGroups(p),out=[],since=r?r[1]:0;
+  if(r){if(r[0]===0)out.push("أخطأت في آخر تسميع لها");else if(r[0]===1)out.push(`سمّعتها سليمة مرة · تصير ثابتة إذا سمّعتها سليمة بعد ${AR(PG_GAP)} أيام من ذلك${dnum()-r[1]>=PG_GAP?" (حان الوقت الآن)":` (بعد ${AR(PG_GAP-(dnum()-r[1]))} ${PG_GAP-(dnum()-r[1])>2?"أيام":"يوم"})`}`);else out.push(`سمّعتها سليمة ${AR(r[0])} مرات متباعدة`);out.push("آخر تسميع: "+dayAgo(r[2]))}
+  else out.push("لم تسمّعها بعد");
+  let mc=0;for(const k in MIS){const i=+k.split(".")[0];if(i>=a&&i<=b&&MIS[k][1]>since)mc++}
+  if(mc)out.push(`${AR(mc)} ${mc>2&&mc<11?"كلمات":"كلمة"} أخطأت فيها بعد آخر تسميع سليم`);
+  if(gs.length){const t=gs.filter(g=>SR[g.n]).length,bd=gs.filter(g=>SR[g.n]&&SR[g.n][0]===0&&MST[g.n]!==1).length;
+    out.push(`مواضع التشابه: ${AR(gs.length)} · اختُبرت في ${AR(t)}${bd?` · أخطأت في ${AR(bd)} في آخر مرة`:""}`)}
+  return out}
+const dayAgo=d=>{const k=dnum()-d;return k<=0?"اليوم":k===1?"أمس":`قبل ${AR(k)} ${k>2&&k<11?"أيام":"يوماً"}`};
+const PGN={g:"ثابتة",y:"قيد التثبيت",r:"فيها خطأ",n:"لم تُختبر"};
+function mapCounts(){const c={g:0,y:0,r:0,n:0};for(let p=0;p<604;p++)c[pgStat(p)]++;return c}
+function mapCard(){const c=mapCounts(),t=c.g+c.y+c.r;
+  return `<button class="card mapc" id="mapB"><div class="row" style="justify-content:space-between;width:100%"><div class="ctitle" style="margin:0">${svgI("mushaf")} خريطة الإتقان</div><span style="font-size:22px;color:var(--gold3)">←</span></div>
+  <div class="mbar">${["g","y","r"].map(k=>c[k]?`<i class="${k}" style="flex:${c[k]}"></i>`:"").join("")}<i class="n" style="flex:${c.n}"></i></div>
+  <div class="muted" style="font-size:13.5px">${t?`ثابتة ${AR(c.g)} · قيد التثبيت ${AR(c.y)} · فيها خطأ ${AR(c.r)} — من ٦٠٤ صفحات`:"لون لكل صفحة من المصحف بحسب تسميعك واختبارك. ابدأ بتسميع صفحة لترى أول لون."}</div></button>`}
+function openMap(){tab="home";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="home"));viewMap()}
+function viewMap(){stack=[()=>go("home")];setHead("خريطة الإتقان",true);setShare("خريطة الإتقان: لون لكل صفحة من المصحف بحسب تسميعك واختبارك","#v=map");window.scrollTo(0,0);
+  const c=mapCounts(),st=[];for(let p=0;p<604;p++)st.push(pgStat(p));
+  let h=`<div class="mstats"><div class="g"><b>${AR(c.g)}</b><span>صفحة ثابتة</span></div><div class="y"><b>${AR(c.y)}</b><span>قيد التثبيت</span></div><div class="r"><b>${AR(c.r)}</b><span>فيها خطأ</span></div></div>
+  <div class="card"><div class="mleg"><span><i class="g"></i>ثابتة</span><span><i class="y"></i>قيد التثبيت</span><span><i class="r"></i>فيها خطأ</span><span><i class="n"></i>لم تُختبر</span></div>
+  <div class="muted" style="font-size:13.5px;margin-top:8px;line-height:1.8">تصير الصفحة <b>ثابتة</b> حين تسمّعها كاملة بلا خطأ، ثم تسمّعها سليمة مرة أخرى بعد ${AR(PG_GAP)} أيام على الأقل. وتصير <b>حمراء</b> إذا أخطأت في تسميعها أو في أحد مواضع التشابه فيها، حتى تصحّح. اضغط أي صفحة لتسمّعها أو تختبر نفسك في متشابهاتها.</div>
+  <div class="chips" id="mF" style="margin-top:10px"><button data-f="all" class="on">كل الأجزاء</button><button data-f="act">الأجزاء التي بدأتها</button></div></div>`;
+  const JP=Array.from({length:30},()=>[]);for(let p=0;p<604;p++)JP[juzOf(PAGES[p])].push(p);
+  for(let j=0;j<30;j++){const ps=JP[j];
+    const cj={g:0,y:0,r:0,n:0};ps.forEach(p=>cj[st[p]]++);const act=cj.g+cj.y+cj.r;
+    h+=`<div class="card mjuz${act?" act":""}"><div class="row" style="justify-content:space-between"><b>الجزء ${AR(j+1)}</b><span class="muted" style="font-size:13px">${act?`${AR(cj.g)} ثابتة من ${AR(ps.length)}${cj.r?` · ${AR(cj.r)} فيها خطأ`:""}`:`${AR(ps.length)} صفحة`}</span></div>
+    <div class="mbar sm">${["g","y","r"].map(k=>cj[k]?`<i class="${k}" style="flex:${cj[k]}"></i>`:"").join("")}<i class="n" style="flex:${cj.n}"></i></div>
+    <div class="mgrid">${ps.map(p=>`<button class="pg ${st[p]}" data-p="${p}">${AR(p+1)}</button>`).join("")}</div></div>`}
+  main.innerHTML=h;
+  main.querySelectorAll(".pg").forEach(b=>b.onclick=()=>pgSheet(+b.dataset.p));
+  $("#mF").querySelectorAll("button").forEach(bt=>bt.onclick=()=>{$("#mF").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===bt));main.classList.toggle("monly",bt.dataset.f==="act");if(bt.dataset.f==="act"&&!main.querySelector(".mjuz.act"))toast("لم تبدأ أي جزء بعد")})}
+function pgSheet(p){const s=pgStat(p),gs=pgGroups(p),[a,b]=pgRange(p);
+  openSheet(`<h3>صفحة ${AR(p+1)} <span class="pgb ${s}">${PGN[s]}</span></h3><div class="muted" style="margin:-4px 0 8px">${ref(a)} — ${ref(b)} · الجزء ${AR(juzOf(a)+1)}</div>
+  <ul class="pgw">${pgWhy(p).map(x=>`<li>${x}</li>`).join("")}</ul>
+  <div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn gold" id="pgT">سمّع الصفحة</button>${gs.length?`<button class="btn" id="pgQ">اختبرني في متشابهاتها</button>`:""}<button class="btn light" id="pgO">افتح الصفحة</button></div>`);
+  const back=()=>{tab="home";viewMap()};
+  $("#pgT").onclick=()=>{closeSheet();openTasmee(a,b,back)};
+  if($("#pgQ"))$("#pgQ").onclick=()=>{closeSheet();tab="quiz";startM(gs,1,Math.min(10,Math.max(gs.length,4)),false)};
+  $("#pgO").onclick=()=>{closeSheet();setTab("mushaf");openPage(p,a)}}
 
 /* ---------- النسخة الاحتياطية ---------- */
 async function exportBackup(){const data={};for(let x=0;x<localStorage.length;x++){const k=localStorage.key(x);if(k&&k.startsWith("dm_"))data[k]=localStorage.getItem(k)}

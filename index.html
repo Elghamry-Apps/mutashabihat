@@ -127,6 +127,7 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .fwr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:right;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer}.fwr small{color:var(--muted)}.fq2{font-family:"AmiriQuran","Amiri",serif;font-weight:400;font-size:18px}
 .ofbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}.ofbar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold2));transition:width .4s}
 .ofok{font-size:12.5px;color:#fff;background:#3fae8c;border-radius:12px;padding:2px 10px;white-space:nowrap}.ofn{margin:8px 0;padding-right:20px;line-height:1.9;font-size:14px}
+.chips.wide{width:100%;padding:4px 0 0;overflow:visible;flex-wrap:wrap}.chips.wide button{flex:1 1 0;min-width:0}
 .tsh{text-align:center;font-weight:700;color:var(--em3);margin:14px 0 4px;font-family:inherit}
 
 /* home */
@@ -488,7 +489,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.14.0";
+const VERSION="3.14.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -1863,7 +1864,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];se
   main.innerHTML=`<div class="card about"><img src="logo.svg" alt=""><div><b class="kufi" style="font-size:21px;color:var(--em2)">الجامع لعلوم القرآن</b><div class="muted">الإصدار <bdi dir="ltr">v${VERSION}</bdi> · يعمل بدون إنترنت</div></div></div>
   <div class="card"><div class="ctitle">المظهر</div>
    <div class="set"><span>الوضع الليلي</span><button class="sw ${S.theme=="dark"?"on":""}" id="th"></button></div>
-   <div class="set"><span>شكل المصحف<small class="muted" style="display:block;font-size:12px">«صفحات المصحف»: الصفحة كاملة ١٥ سطراً كما في مصحف المدينة</small></span><div class="chips" id="mpS"><button data-v="0" class="${ls.get("mpg",false)?"":"on"}">عادي</button><button data-v="1" class="${ls.get("mpg",false)?"on":""}">صفحات المصحف</button></div></div>
+   <div class="set" style="flex-wrap:wrap"><span>شكل المصحف<small class="muted" style="display:block;font-size:12px">«صفحات المصحف»: الصفحة كاملة ١٥ سطراً كما في مصحف المدينة</small></span><div class="chips wide" id="mpS"><button data-v="0" class="${ls.get("mpg",false)?"":"on"}">عادي</button><button data-v="1" class="${ls.get("mpg",false)?"on":""}">صفحات المصحف</button></div></div>
    <div class="set"><span>إظهار رموز التشابه في المصحف</span><button class="sw ${S.sym?"on":""}" id="sy"></button></div>
    <div class="set"><span>حجم خط المصحف</span><span class="row"><button class="btn light" id="fm">−</button><b id="fz">${AR(S.size)}</b><button class="btn light" id="fp">+</button></span></div>
    <div class="set"><span>تلوين أحكام التجويد في المصحف</span><button class="sw ${S.taj?"on":""}" id="tjS"></button></div>

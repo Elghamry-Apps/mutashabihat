@@ -122,6 +122,7 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .pgrec{background:var(--srcbg);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:14.5px;line-height:1.8}
 .paper{background:var(--srcbg);border-radius:12px;padding:8px 12px;margin:8px 0}.paper .q{font-size:calc(var(--qsize) * .85);line-height:2}
 .qw{font-family:"AmiriQuran","Amiri",serif;font-size:1.18em;line-height:1.6;font-weight:400}
+.nskbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.nskl{display:inline-block;font:600 12.5px "Plex";padding:2px 10px;border-radius:20px;margin-left:6px;color:#fff}.nskl.m{background:var(--em)}.nskl.n{background:#b5651d}.nskl.q{background:#6b5b95}.nskt{font:400 15px/1.9 "Plex";margin:6px 0}
 .simbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px}.simh{margin:10px 2px 6px;line-height:1.7}.simh b{color:var(--em3)}
 .cmp.sim .q{font-size:calc(var(--qsize) * .82)}.smt{font-size:12px;color:var(--muted);background:var(--srcbg);border-radius:10px;padding:1px 8px}.simall{width:100%;margin:6px 0 4px}
 .fwr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:right;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer}.fwr small{color:var(--muted)}.fq2{font-family:"AmiriQuran","Amiri",serif;font-weight:400;font-size:18px}
@@ -490,7 +491,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.17.0";
+const VERSION="3.18.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -699,6 +700,32 @@ function tajRange(i,from,to){const t=TEXT[i];const f=window.TAJ?TAJ.v[i]:[];let 
   seg(pos,t.length,null);return out}
 function exHTML(i,k){const toks=TEXT[i].split(" ");let a=0;for(let x=0;x<k[0];x++)a+=toks[x].length+1;let b=a;for(let x=k[0];x<=k[1];x++)b+=toks[x].length+(x<k[1]?1:0);
   return {html:tajRange(i,0,a)+`<mark class="exw">`+tajRange(i,a,b)+`</mark>`+tajRange(i,b,TEXT[i].length),word:TEXT[i].slice(a,b)}}
+const NSK_L={m:"محكمة عند ابن الجوزي",n:"ذكر ابن الجوزي نسخها",q:"فيها خلاف ذكره ابن الجوزي"};
+const NSK_SRC=`من كتاب «المصفّى بأكفّ أهل الرسوخ من علم الناسخ والمنسوخ» لابن الجوزي (ت ٥٩٧هـ).`;
+let NSK_AT=null;
+async function nskLoad(){if(!window.NSK)await loadJS("nasikh.js","NSK");if(!window.NSK)return false;if(!NSK_AT){NSK_AT={};NSK.forEach(([i,v,t])=>(NSK_AT[i]=NSK_AT[i]||[]).push([v,t]))}return true}
+async function nskAppend(i){if(!await nskLoad())return;const L=NSK_AT[i];if(!L)return;const sh=$("#sheet");if(!sh||sh.classList.contains("hidden")||sh.querySelector(".nskbox"))return;
+  const box=document.createElement("div");box.className="nskbox";box.innerHTML=`<div class="simh"><b>الناسخ والمنسوخ</b></div>`+L.map(([v,t])=>`<span class="nskl ${v}">${NSK_L[v]}</span><div class="nskt">${qwrap(t)}</div>`).join("")+`<div class="muted" style="font-size:12.5px">${NSK_SRC}</div><button class="btn light" id="nskAll" style="margin-top:6px">كل الآيات التي قيل بنسخها</button>`;
+  const rows=sh.querySelectorAll(":scope > .row");const last=rows[rows.length-1];if(last)sh.insertBefore(box,last);else sh.appendChild(box);
+  $("#nskAll").onclick=()=>{closeSheet();setTab("lessons");viewNsk()}}
+async function viewNsk(){setHead("الناسخ والمنسوخ",true);setShare("الآيات التي قيل بنسخها، مع ترجيح ابن الجوزي في كل آية — من تطبيق الجامع لعلوم القرآن","#v=nsk");stack=[()=>go("lessons")];window.scrollTo(0,0);
+  main.innerHTML=`<div class="card"><div class="muted">جارٍ التحميل…</div></div>`;if(!await nskLoad()){main.innerHTML=`<div class="card"><div class="muted">تعذّر التحميل — تأكد من الاتصال بالإنترنت.</div></div>`;return}
+  const c={m:0,n:0,q:0};NSK.forEach(e=>c[e[1]]++);
+  main.innerHTML=`<div class="card"><div class="ctitle">الناسخ والمنسوخ</div>
+  <div class="tfsbox"><b>النسخ:</b> رفع حكم شرعي ثابت بدليل شرعي متأخر عنه. ولا يقع النسخ إلا في الأمر والنهي، ولا يدخل الأخبار.</div>
+  <div class="muted" style="line-height:1.9"><b>أنواع المنسوخ في القرآن ثلاثة:</b> ما نُسخ لفظه وحكمه، وما نُسخ لفظه وبقي حكمه، وما نُسخ حكمه وبقي لفظه، وهذا الأخير هو موضوع هذه الصفحة.<br>
+  <b>والاستثناء والتخصيص ليسا نسخاً:</b> فإذا خُصّ من الحكم العام بعض أفراده فالآية باقية محكمة.<br>
+  <b>وآية السيف</b> في أصح الأقوال هي قوله تعالى: ﴿فَإِذَا ٱنسَلَخَ ٱلْأَشْهُرُ ٱلْحُرُمُ فَٱقْتُلُوا۟ ٱلْمُشْرِكِينَ﴾ [التوبة ٥]. وقد ادّعى بعضهم أنها نسخت آيات كثيرة في الصبر والإعراض، وردّ ابن الجوزي أكثر ذلك؛ لأن الأمر بالصبر أو الإعراض لا ينافي القتال، ولأن آيات الوعيد والتهديد أخبار لا تُنسخ.</div>
+  <div class="muted" style="font-size:12.5px;margin-top:8px">${NSK_SRC} جُمعت هنا كل الآيات التي ذكرها في كتابه (${AR(NSK.length)} موضعاً)، ومع كل آية خلاصة كلامه فيها.</div></div>
+  <div class="chips" id="nskF" style="margin:4px 2px 8px"><button class="chip on" data-f="">الكل (${AR(NSK.length)})</button><button class="chip" data-f="m">محكمة عنده (${AR(c.m)})</button><button class="chip" data-f="n">ذكر نسخها (${AR(c.n)})</button><button class="chip" data-f="q">فيها خلاف (${AR(c.q)})</button></div>
+  <input class="search" id="nskS" placeholder="ابحث باسم السورة أو بكلمة من الآية…" inputmode="search"><div id="nskL" style="margin-top:8px"></div>`+FOOT();
+  let f="";const draw=()=>{const qq=plain($("#nskS").value.trim());let last=-1;
+   $("#nskL").innerHTML=NSK.map(([i,v,t],k)=>{if(f&&v!==f)return"";if(qq&&!(plain(TEXT[i]).includes(qq)||plain(NAMES[SURA_OF[i]]).includes(qq)))return"";const s=SURA_OF[i];const hd=s!==last?`<div class="lsec">سورة ${NAMES[s]}</div>`:"";last=s;
+    return hd+`<div class="card"><div class="q" style="font-size:20px">${TEXT[i]}</div><div class="muted" style="margin:2px 0 6px">[${ref(i)}]</div><span class="nskl ${v}">${NSK_L[v]}</span><div class="nskt">${qwrap(t)}</div><div class="row"><button class="btn light" data-go="${i}">افتحها في المصحف</button><button class="btn light" data-t="${i}">المعنى</button></div></div>`}).join("")||`<div class="card"><div class="muted">لا نتائج.</div></div>`;
+   $("#nskL").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{setTab("mushaf");openAt(+b.dataset.go)});
+   $("#nskL").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>showTafsir(+b.dataset.t))};
+  $("#nskF").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{f=b.dataset.f;$("#nskF").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));draw()});
+  let tm;$("#nskS").oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,200)};draw()}
 async function viewLessons(){setHead("الدروس",false);setShare("دروس التجويد والمتشابهات بأمثلة من المصحف واختبار بعد كل درس.","#v=lessons");main.innerHTML=`<div class="card"><div class="muted">جارٍ التحميل…</div></div>`;
   await Promise.all([loadJS("lessons.js","LES"),loadJS("qiraat.js","QRA")]);await loadTaj();
   if(!window.LES){main.innerHTML=`<div class="card"><div class="muted">تعذّر تحميل الدروس — تأكد من الاتصال بالإنترنت.</div><button class="btn" id="rtry" style="margin-top:8px">إعادة المحاولة</button></div>`;$("#rtry").onclick=viewLessons;return}
@@ -711,6 +738,8 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   ${window.QRA?`<div class="lsec">القراءات</div><div class="muted" style="margin:-2px 4px 6px;font-size:13px">أصول كل رواية والفرق بينها وبين حفص، مع الاستماع لها.</div>
   ${QRA.riw.map((R,k)=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${AR(k+1)}</span><span><b>رواية ${R.n}</b><small>${R.id==="hafs"?"الرواية المعروضة في المصحف · للمقارنة":AR(R.usul.length)+" أصلاً · "+AR(R.farsh.length)+" أمثلة من الفرش · استماع"}</small></span></button>`).join("")}
   <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`:""}
+  <div class="lsec">علوم القرآن</div>
+  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button>
   <div class="lsec">المتون</div>
   <button class="litem" id="toPoem"><span class="ln">١</span><span><b>منظومة السخاوي «هداية المرتاب»</b><small>في متشابه القرآن · ${AR(PO.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toTuhfa"><span class="ln">٢</span><span><b>متن «تحفة الأطفال» للجمزوري</b><small>في التجويد · ${AR(LES.tuhfa.verses.length)} بيتاً</small></span></button>
@@ -718,7 +747,7 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   ${FOOT()}`;
   main.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.l.split(":");openLesson(k,id)});
   main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));if($("#toCmp"))$("#toCmp").onclick=viewQCmp;
-  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht()}
+  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht();$("#toNsk").onclick=viewNsk}
 function tuhfaHTML(from,to){const T=LES.tuhfa;let h="",hi=0;for(let i=from;i<to;i++){
     T.heads.forEach(([p,t])=>{if(p===i&&to-from>12)h+=`<div class="bab">${t}</div>`});
     const v=T.verses[i];h+=`<div class="bayt"><span class="n">${AR(i+1)}</span><span>${v.a}</span><span class="h2">${v.b}</span></div>`}
@@ -791,6 +820,7 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
     if(v==="faw"){setTab("index");viewFaw();return true}
     if(v==="mid"){setTab("index");viewMid();return true}
     if(v==="offline"){setTab("home");viewOffline();return true}
+    if(v==="nsk"){setTab("lessons");viewNsk();return true}
     if(v==="sht"){setTab("lessons");loadJS("lessons.js","LES").then(()=>viewSht());return true}
     if(v==="qcmp"){setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA)viewQCmp();else go("lessons")});return true}
     if(v==="quiz"){const sc=p.get("sec");if(SECN[sc]){QCFG.sec=sc;const l=n("lv");if(l>=1&&l<=LVN[sc].length)QCFG.lv[sc]=l;ls.set("qcfg",QCFG)}go("quiz");return true}
@@ -1003,8 +1033,9 @@ function genFaw(n,fi,cur){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.17";
+const NEWS_ID="3.18";
 const NEWS=[
+ {ic:"cap",t:"تعرف الناسخ والمنسوخ في القرآن",d:"أضفنا كل الآيات التي قيل بنسخها (١٤٧ موضعاً) من كتاب «المصفّى بأكفّ أهل الرسوخ من علم الناسخ والمنسوخ» للإمام ابن الجوزي، ومع كل آية خلاصة كلامه: هل هي محكمة عنده، أم ذكر نسخها، أم فيها خلاف. ومعها شرح مختصر لمعنى النسخ وأنواعه والفرق بينه وبين التخصيص. وتظهر أيضاً تحت معنى الآية حين تفتحه.",w:"الدروس ← علوم القرآن ← «الناسخ والمنسوخ»، أو افتح معنى أي آية منها.",go:()=>{setTab("lessons");viewNsk()}},
  {ic:"cap",t:"تُكمل أبواب التجويد كلها",d:"ثمانية دروس جديدة: مخارج الحروف، وصفات الحروف، والتفخيم والترقيق، والمقطوع والموصول، وهاء التأنيث المكتوبة تاءً، والروم والإشمام، وكلمات لها حكم خاص في رواية حفص، وأخطاء شائعة في التلاوة. مع أمثلة من المصحف تسمعها، و٧١ سؤالاً جديداً في الدروس والاختبارات.",w:"الدروس ← دروس التجويد (الدروس من ١٧ إلى ٢٤).",go:()=>go("lessons")},
  {ic:"cap",t:"تتعلّم الوقف والابتداء",d:"ثلاثة دروس جديدة في التجويد: «الوقف: أنواعه وأقسامه وعلاماته»، و«الابتداء والسكت والقطع»، و«الوقف اللازم وأثره في المعنى» بمواضعه الـ٢٢ في المصحف وسبب كل موضع. ومعها ٣٨ سؤالاً جديداً في المستويات الأول والرابع والخامس.",w:"الدروس ← دروس التجويد (الدروس ١٤ و١٥ و١٦).",go:()=>go("lessons")},
  {ic:"cap",t:"تقرأ متن الشاطبية وتختبر نفسك فيه",d:"أضفنا متن الشاطبية «حرز الأماني ووجه التهاني» للإمام الشاطبي كاملاً: ١١٧٣ بيتاً مقسّمة على ٧٧ باباً، مع البحث في الأبيات. ومعه ثلاثة مستويات جديدة في اختبار القراءات: أكمل البيت من المقدمة والأصول، ورموز القرّاء وأبواب الأبيات، وأبيات فرش الحروف.",w:"الدروس ← المتون ← «متن الشاطبية»، والاختبار ← القراءات ← المستويات ٥ و٦ و٧.",go:()=>viewSht()},
@@ -1833,7 +1864,7 @@ async function toggleTf(b){const i=+b.dataset.tf,c=b.closest(".cmp");if(c){const
 async function showTafsir(i){await loadJS("tafsir.js","TFS");if(!window.TFS){toast("تعذّر تحميل التفسير، تأكد من الاتصال بالإنترنت أول مرة");return}
   SHEET_SHR={t:`﴿${TEXT[i]}﴾ [${ref(i)}]\n\nالمعنى: ${TFS[i]}\n(التفسير الميسّر)`,h:`#a=${i+1}`};openSheet(`<h3>${ref(i)}</h3><div class="q">${TEXT[i]}</div><div class="tfsbox"><b>المعنى:</b> ${TFS[i]}</div><div class="muted" style="font-size:12.5px">من «التفسير الميسّر» — مجمع الملك فهد لطباعة المصحف الشريف.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="tpl">▶ استمع</button><button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
-  $("#tpl").onclick=()=>playFrom(i,true);simAppend(i)}
+  $("#tpl").onclick=()=>playFrom(i,true);simAppend(i);nskAppend(i)}
 
 
 /* ---------- المنظومة ---------- */

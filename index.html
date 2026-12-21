@@ -124,6 +124,7 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .qw{font-family:"AmiriQuran","Amiri",serif;font-size:1.18em;line-height:1.6;font-weight:400}
 .nskbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.nskl{display:inline-block;font:600 12.5px "Plex";padding:2px 10px;border-radius:20px;margin-left:6px;color:#fff}.nskl.m{background:var(--em)}.nskl.n{background:#b5651d}.nskl.q{background:#6b5b95}.nskt{font:400 15px/1.9 "Plex";margin:6px 0}
 .fw{border-radius:6px;transition:background .12s}.fw.cw{background:var(--em);color:#fff;box-shadow:0 0 0 2px var(--em)}#player button#pFlw{font:700 12px "Plex";width:48px}#player button#pFlw.on{background:var(--gold);color:#3b2a06}.fwl button.on{background:var(--em);color:#fff}.fwl button.wdone{background:rgba(19,120,107,.18)}
+.lshb{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:6px 14px;font-size:14px}.lshb svg{width:18px;height:18px}
 .simbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px}.simh{margin:10px 2px 6px;line-height:1.7}.simh b{color:var(--em3)}
 .cmp.sim .q{font-size:calc(var(--qsize) * .82)}.smt{font-size:12px;color:var(--muted);background:var(--srcbg);border-radius:10px;padding:1px 8px}.simall{width:100%;margin:6px 0 4px}
 .fwr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:right;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer}.fwr small{color:var(--muted)}.fq2{font-family:"AmiriQuran","Amiri",serif;font-weight:400;font-size:18px}
@@ -492,7 +493,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.20.0";
+const VERSION="3.21.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -796,8 +797,8 @@ function viewTuhfa(){setHead("تحفة الأطفال",true);setShare("متن «
   main.innerHTML=`<div class="card"><div class="ctitle">متن تحفة الأطفال والغلمان في تجويد القرآن</div><div class="muted">للشيخ سليمان الجمزوري، نظمها سنة ١١٩٨هـ. ${AR(LES.tuhfa.verses.length)} بيتاً، وهو العدد الذي ذكره الناظم في قوله «أبياته ندٌّ بدا».</div>
   <div class="note" style="margin-top:8px">النص من ويكي مصدر (نسخة مراجعة ومصحّحة)، مشكول.</div></div><div class="card mtn">${tuhfaHTML(0,LES.tuhfa.verses.length)}</div>${FOOT()}`}
 function openLesson(kind,id){const arr=LES[kind],n=arr.findIndex(l=>l.id===id),L=arr[n];
-  setHead(L.t,true);setShare(`درس: ${L.t}\n${String(L.body[0]||"").replace(/<[^>]+>/g,"")}`,`#l=${kind}.${id}`);stack=[viewLessons];window.scrollTo(0,0);
-  let h=`<div class="card"><div class="muted">${kind=="taj"?"دروس التجويد":"دروس المتشابهات"} · الدرس ${AR(n+1)} من ${AR(arr.length)}</div><div class="ctitle" style="font-size:21px;margin-top:4px">${L.t}</div><div class="lbody">${L.body.map(p=>`<p>${qwrap(p)}</p>`).join("")}</div></div>`;
+  setHead(L.t,true);setShare(`📖 ${kind=="taj"?"من دروس التجويد":"من دروس المتشابهات"} — الدرس ${AR(n+1)}: «${L.t}»\n\n${String(L.body[0]||"").replace(/<[^>]+>/g,"").slice(0,260)}${String(L.body[0]||"").replace(/<[^>]+>/g,"").length>260?"…":""}\n\nالدرس كاملاً بأمثلته من المصحف واختباره:`,`#l=${kind}.${id}`);stack=[viewLessons];window.scrollTo(0,0);
+  let h=`<div class="card"><div class="muted">${kind=="taj"?"دروس التجويد":"دروس المتشابهات"} · الدرس ${AR(n+1)} من ${AR(arr.length)}</div><div class="ctitle" style="font-size:21px;margin-top:4px">${L.t}</div><button class="btn light lshb" id="lsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg> شارك الدرس</button><div class="lbody">${L.body.map(p=>`<p>${qwrap(p)}</p>`).join("")}</div></div>`;
   if(L.ex&&L.ex.length){h+=`<div class="card"><div class="ctitle">أمثلة من المصحف</div><div class="muted">الكلمة المقصودة مظلّلة بالذهبي، والآية ملوّنة بأحكام التجويد.</div>`;
     L.ex.forEach(([lab,i,k],x)=>{const e=exHTML(i,k);h+=`<div class="exc"><div class="top"><span class="tag">${lab}</span><span class="w0">${e.word}</span></div><div class="q tj">${e.html}</div><div class="row" style="justify-content:space-between"><span class="muted">${ref(i)}</span><span class="row" style="gap:14px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-go="${i}">افتحها في المصحف</button></span></div></div>`});
     h+=`<button class="btn light" id="leg">دليل ألوان التجويد</button></div>`}
@@ -816,6 +817,7 @@ function openLesson(kind,id){const arr=LES[kind],n=arr.findIndex(l=>l.id===id),L
     q.querySelectorAll(".qopt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="1")x.classList.add("ok")});if(b.dataset.ok==="1")right++;else b.classList.add("bad");
     if(ans===L.quiz.length){$("#lres").innerHTML=`<div class="note" style="margin-top:10px">${right===ans?"✔ أحسنت، أجبت كل الأسئلة صحيحة. تمّ الدرس.":`أجبت ${AR(right)} من ${AR(ans)}. راجع الشرح ثم أعد الدرس ليُحسب لك.`}</div>`;
       if(right===ans){LDONE.add(L.id);ls.set("ldone",[...LDONE])}}}));
+  $("#lsh").onclick=shareCurrent;
   if($("#lpv"))$("#lpv").onclick=()=>openLesson(kind,arr[n-1].id);
   if($("#lnx"))$("#lnx").onclick=()=>openLesson(kind,arr[n+1].id);
   if($("#lbk"))$("#lbk").onclick=viewLessons}
@@ -851,7 +853,7 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
   if(p.has("g")){const ns=p.get("g").split(",").map(Number).filter(x=>x>=1&&x<=G.length);if(!ns.length)return false;showGroups(ns.map(x=>G[x-1]));return true}
   if(p.has("a")){const i=n("a")-1;if(!(i>=0&&i<6236))return false;setTab("mushaf");openAt(i);showTafsir(i);return true}
   if(p.has("ts")){const [a,b]=p.get("ts").split("-").map(x=>parseInt(x,10)-1);if(!(a>=0&&b>=a&&b<6236&&(SURA_OF[a]===SURA_OF[b]||b-a<60)))return false;setTab("mushaf");openTasmee(a,b,()=>openSura(SURA_OF[a]));return true}
-  if(p.has("l")){const [k,id]=(p.get("l")||"").split(".");setTab("lessons");loadJS("lessons.js","LES").then(()=>{if(window.LES&&LES[k]&&LES[k].some(x=>x.id===id))openLesson(k,id);else go("lessons")});return true}
+  if(p.has("l")){const [k,id]=(p.get("l")||"").split(".");setTab("lessons");Promise.all([loadJS("lessons.js","LES"),loadJS("qiraat.js","QRA")]).then(()=>loadTaj()).then(()=>{if(window.LES&&LES[k]&&LES[k].some(x=>x.id===id))openLesson(k,id);else go("lessons")});return true}
   if(p.has("f")){const fi=n("f");setTab("index");fawLoad().then(ok=>{if(ok&&FAW[fi])viewFawFam(fi);else if(ok)viewFaw()});return true}
   if(p.has("r")){const id=p.get("r");setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA&&QRA.riw.some(x=>x.id===id))viewRiwaya(id);else go("lessons")});return true}
   if(p.has("v")){const v=p.get("v");
@@ -1074,8 +1076,9 @@ function genFaw(n,fi,cur){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.20";
+const NEWS_ID="3.21";
 const NEWS=[
+ {ic:"cap",t:"تشارك أي درس",d:"زر «شارك الدرس» تحت عنوان كل درس: يرسل عنوان الدرس وأوله ورابطاً يفتح الدرس نفسه مباشرة في التطبيق، بأمثلته من المصحف واختباره، عبر واتساب أو تيليجرام أو غيرهما.",w:"الدروس ← افتح أي درس ← «شارك الدرس».",go:()=>go("lessons")},
  {ic:"mushaf",t:"ترجع إلى حيث وقفت",d:"إذا خرجت من التطبيق أثناء القراءة أو الاستماع، أو جاءتك مكالمة، ثم رجعت: تجد نفس السورة أو الصفحة بنفس شكل المصحف، عند الآية التي وقفت عليها، والتلاوة متوقفة عندها، فتضغط ▶ وتكمل. ويمكنك أيضاً إيقاف التلاوة وتشغيلها من شاشة القفل.",w:"تلقائياً، لا تحتاج إلى فعل شيء.",go:()=>{const o=ls.get("ses",null);setTab("mushaf");openAt(o&&o.pl?o.pl.i:ls.get("last",0)||0)}},
  {ic:"cap",t:"تتدرّب على أسئلة اختبار التجويد",d:"أضفنا ٢٢ سؤالاً جديداً في اختبار التجويد على نمط امتحانات الدار، على الآية الثانية من سورة الحشر: أحكام النون والميم الساكنتين ومراتب الغنّة والإخفاء، واللامات، وهمزة الوصل، واللحن الجلي والخفي، والبسملة والاستعاذة، وآداب طالب العلم.",w:"الاختبار ← التجويد ← المستويات الأول والرابع والخامس.",go:()=>go("quiz")},
  {ic:"cal",t:"تضع خطة يومية للحفظ والمراجعة والختمة",d:"«وِردي اليومي» في الصفحة الرئيسية: اختر مقدار الحفظ الجديد كل يوم، والأجزاء التي تحفظها من قبل، ومدة ختمة التلاوة. فيظهر لك كل يوم: الحفظ الجديد (السَّبق)، والمراجعة القريبة لما حفظته في الأسبوع الأخير (السَّبقي)، والمراجعة البعيدة (المنزل) بالتكرار المتباعد: كل صفحة تسمّعها سليمة يتأخر موعدها، وكل خطأ يعيدها إليك غداً. ومعه تذكير يومي تضيفه إلى تقويم هاتفك.",w:"الرئيسية ← «وِردي اليومي».",go:()=>viewWird()},

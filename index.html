@@ -2157,7 +2157,7 @@ function installHelp(){if(INST_EV){INST_EV.prompt();INST_EV.userChoice.finally((
   <div class="muted">فتظهر أيقونة «الجامع» على شاشتك كأي تطبيق.</div><button class="btn light" style="margin-top:10px;width:100%" onclick="closeSheet()">إغلاق</button>`)}
 function guestBar(){if(isStandalone()||$("#guestB"))return;const d=document.createElement("div");d.id="guestB";
   d.innerHTML=`<div><b>«الجامع لعلوم القرآن»</b><small>تطبيق مجاني للمتشابهات والتجويد والتفسير والحفظ</small></div><button class="btn gold" id="gbI">ثبّته</button><button class="gbx" id="gbX" aria-label="إغلاق">✕</button>`;
-  document.body.appendChild(d);$("#gbI").onclick=installHelp;$("#gbX").onclick=()=>d.remove()}
+  document.body.appendChild(d);$("#gbI").onclick=()=>{d.remove();installHelp()};$("#gbX").onclick=()=>d.remove()}
 /* ---------- start ---------- */
 go("home");
 const H0=location.hash||"";try{history.replaceState({dmroot:1},"",location.pathname+location.search)}catch(e){}armBack();

@@ -494,7 +494,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.21.1";
+const VERSION="3.21.2";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -536,6 +536,12 @@ function applySet(){document.documentElement.dataset.theme=S.theme;document.docu
 applySet();
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
 
+/* ---------- الرجوع من المصحف إلى الشاشة التي فُتح منها (درس، اختبار، فهرس…) ---------- */
+var RET=null,IN_MUSHAF=false,TAB_BEFORE="home";
+function retCapture(){if(IN_MUSHAF)return;IN_MUSHAF=true;const y0=scrollY,fr=document.createDocumentFragment();while(main.firstChild)fr.appendChild(main.firstChild);
+  RET={fr,y:y0,t:$("#title").textContent,b:!$("#backBtn").classList.contains("hidden"),st:[...stack],tab:tab==="mushaf"?TAB_BEFORE:tab,shr:SHR}}
+function retBack(){const r=RET;RET=null;if(!r){viewSuras();return}if(typeof flwRestore==="function")flwRestore();
+  setTab(r.tab);setHead(r.t,r.b);main.replaceChildren(r.fr);stack=r.st;SHR=r.shr;[0,80,400].forEach(d=>setTimeout(()=>window.scrollTo(0,r.y),d))}
 /* ---------- router ---------- */
 let tab="home",stack=[];
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{stack=[];go(b.dataset.t)});
@@ -558,8 +564,8 @@ let SHR={t:APP_DESC,h:""},SHEET_SHR=null;
 ICON.share='<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>';
 const SHARE_IC=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>`;
 function setShare(t,h){SHR={t,h:h||""}}
-function setHead(t,back){{const pa=document.getElementById("printArea");if(pa&&pa.innerHTML)pa.innerHTML=""}const ot=$("#title").textContent;if(ot)SCR[ot]=window.scrollY;if(BACKNAV&&SCR[t]){const y=SCR[t];setTimeout(()=>window.scrollTo(0,y),60);setTimeout(()=>window.scrollTo(0,y),350)}if(typeof pauseRA==="function")pauseRA();$("#title").textContent=t;$("#backBtn").classList.toggle("hidden",!back);SHR={t:APP_DESC,h:""}}
-function setTab(t){tab=t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==t))}
+function setHead(t,back){IN_MUSHAF=tab==="mushaf";{const pa=document.getElementById("printArea");if(pa&&pa.innerHTML)pa.innerHTML=""}const ot=$("#title").textContent;if(ot)SCR[ot]=window.scrollY;if(BACKNAV&&SCR[t]){const y=SCR[t];setTimeout(()=>window.scrollTo(0,y),60);setTimeout(()=>window.scrollTo(0,y),350)}if(typeof pauseRA==="function")pauseRA();$("#title").textContent=t;$("#backBtn").classList.toggle("hidden",!back);SHR={t:APP_DESC,h:""}}
+function setTab(t){if(t!==tab)TAB_BEFORE=tab;tab=t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==t))}
 async function shareCurrent(){const sheetOn=!$("#sheet").classList.contains("hidden");const o=sheetOn&&SHEET_SHR?SHEET_SHR:SHR;
   const url=location.origin+location.pathname+o.h;const text=o.t.trim()+"\n\n"+(o.h?"افتحه من هنا (يعمل مباشرة من المتصفح، بلا تنزيل):\n":"رابط التطبيق (يعمل من المتصفح، بلا تنزيل):\n")+url;
   try{if(navigator.share){await navigator.share({title:"الجامع لعلوم القرآن",text});return}}catch(e){if(e.name==="AbortError")return}
@@ -568,7 +574,7 @@ async function shareCurrent(){const sheetOn=!$("#sheet").classList.contains("hid
   <div class="shg"><a class="btn" style="background:#25d366" href="https://wa.me/?text=${en(text)}" target="_blank" rel="noopener">واتساب</a><a class="btn" style="background:#0084ff" href="fb-messenger://share/?link=${en(url)}">ماسنجر</a><a class="btn" style="background:#229ed9" href="https://t.me/share/url?url=${en(url)}&text=${en(o.t.trim())}" target="_blank" rel="noopener">تيليجرام</a><button class="btn light" id="shCp">نسخ</button></div>`);
   $("#shCp").onclick=async()=>{try{await navigator.clipboard.writeText(text);toast("نُسخ، الصقه حيث تريد")}catch(e){toast("تعذّر النسخ")}}}
 const FOOT=()=>`<footer class="appfoot"><span class="brand"><img src="logo.svg" alt="">الجامع لعلوم القرآن · © ٢٠٢٦ أحمد الغمري</span><span class="ver">الإصدار <bdi dir="ltr">v${VERSION}</bdi></span></footer>`;
-function go(t){tab=t;SES.k=null;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));closeSheet();window.scrollTo(0,0);
+function go(t){if(t!==tab)TAB_BEFORE=tab;tab=t;SES.k=null;RET=null;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));closeSheet();window.scrollTo(0,0);
   ({home:viewHome,mushaf:viewSuras,index:viewIndex,quiz:viewQuiz,poem:viewPoem,lessons:viewLessons,more:viewMore})[t]()}
 $("#shareBtn").onclick=shareCurrent;
 $("#gearBtn").onclick=()=>{stack=[];go("more")};
@@ -810,7 +816,7 @@ function openLesson(kind,id){const arr=LES[kind],n=arr.findIndex(l=>l.id===id),L
   h+=`<div class="row" style="justify-content:space-between">${n>0?`<button class="btn light" id="lpv">→ الدرس السابق</button>`:"<span></span>"}${n<arr.length-1?`<button class="btn" id="lnx">الدرس التالي ←</button>`:`<button class="btn" id="lbk">العودة للدروس</button>`}</div>${FOOT()}`;
   main.innerHTML=h;
   main.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
-  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openAt(+b.dataset.go)});
+  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{setTab("mushaf");openAt(+b.dataset.go)});
   main.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>{const [i,j]=L.pairs[+b.dataset.pair];const g=G.find(g=>g.s[0]===i&&g.m.some(m=>m[0]===j))||{n:0,s:[i],m:[[j]],f:0,c:0};showGroups([g])});
   if($("#leg"))$("#leg").onclick=tajLegend;
   let right=0,ans=0;
@@ -962,8 +968,8 @@ function wordToks(i){const toks=TEXT[i].split(" "),w=[];toks.forEach((t,k)=>{if(
 function segHTML(i,a,b){const {toks,w}=wordToks(i);if(a>b||!w[a])return "";const t0=w[a][0],t1=w[Math.min(b,w.length-1)][1];
   if(S.taj&&window.TAJ){let cs=0;for(let k=0;k<t0;k++)cs+=toks[k].length+1;let ce=cs;for(let k=t0;k<=t1;k++)ce+=toks[k].length+(k<t1?1:0);return tajRange(i,cs,ce)}
   return toks.slice(t0,t1+1).join(" ")}
-async function openMPage(p,focus){p=Math.max(0,Math.min(603,p));SES.k="mp";SES.a=p;SES.f=focus;if(!window.MLAY){main.innerHTML=`<div class="card"><div class="muted">جارٍ تحميل صفحات المصحف…</div></div>`;await loadJS("mushaf.js","MLAY");if(!window.MLAY){toast("تعذّر تحميل صفحات المصحف — تأكد من الاتصال بالإنترنت");ls.set("mpg",false);openPage(p,focus);return}}
-  stack=[viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
+async function openMPage(p,focus){retCapture();p=Math.max(0,Math.min(603,p));SES.k="mp";SES.a=p;SES.f=focus;if(!window.MLAY){main.innerHTML=`<div class="card"><div class="muted">جارٍ تحميل صفحات المصحف…</div></div>`;await loadJS("mushaf.js","MLAY");if(!window.MLAY){toast("تعذّر تحميل صفحات المصحف — تأكد من الاتصال بالإنترنت");ls.set("mpg",false);openPage(p,focus);return}}
+  stack=[RET?retBack:viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
   const a0=PAGES[p],a1=p<603?PAGES[p+1]:6236,L=MLAY[p],seen=new Set();
   const sNames=[...new Set(L.filter(Array.isArray).flat().map(x=>SURA_OF[x[0]]))].map(x=>NAMES[x]);
   let h=`<div class="rtools"><button id="lis">${svgI("play")}استمع للصفحة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="tsB">${svgI("mic")}سمّع</button><button id="mpOff">${svgI("mushaf")}العرض العادي</button></div>
@@ -1249,11 +1255,11 @@ function viewHome(){setHead("الجامع لعلوم القرآن",false);
   main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   bindDaily();
   $("#mapB").onclick=viewMap;$("#wrdB").onclick=viewWird;
-  $("#tsT").onclick=()=>{const i=last!=null?last:0,s=SURA_OF[i];tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openTasmee(STARTS[s],STARTS[s]+COUNTS[s]-1,()=>openSura(s))};
+  $("#tsT").onclick=()=>{const i=last!=null?last:0,s=SURA_OF[i];setTab("mushaf");openTasmee(STARTS[s],STARTS[s]+COUNTS[s]-1,()=>openSura(s))};
   $("#chT").onclick=()=>{go("quiz");newChallenge()};
   $("#qq").onclick=()=>{tab="quiz";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="quiz"));startQuiz(G,"mix",10)};
   if($("#rvm"))$("#rvm").onclick=()=>{tab="quiz";startQuiz(G.filter(g=>QS.mist.includes(g.n)),"mix",Math.min(30,QS.mist.length),true)};
-  if($("#cont"))$("#cont").onclick=()=>{tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openAt(last)};
+  if($("#cont"))$("#cont").onclick=()=>{setTab("mushaf");openAt(last)};
 }
 
 /* ---------- المصحف ---------- */
@@ -1290,7 +1296,7 @@ function bindReader(){
   main.querySelectorAll(".ay:not(.has)").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;ls.set("last",i);showTafsir(i)});
   main.querySelectorAll(".ano.pl").forEach(e=>e.onclick=ev=>{ev.stopPropagation();playFrom(+e.dataset.p)});
   main.querySelectorAll(".hid").forEach(e=>e.onclick=ev=>{ev.stopPropagation();e.classList.add("show")})}
-function openPage(p,focus){if(ls.get("mpg",false))return openMPage(p,focus);p=Math.max(0,Math.min(603,p));SES.k="p";SES.a=p;SES.f=focus;stack=[viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
+function openPage(p,focus){if(ls.get("mpg",false))return openMPage(p,focus);retCapture();p=Math.max(0,Math.min(603,p));SES.k="p";SES.a=p;SES.f=focus;stack=[RET?retBack:viewSuras];setHead("صفحة "+AR(p+1),true);setShare(`صفحة ${AR(p+1)} من المصحف، ومواضع التشابه فيها معلَّمة`,`#p=${p+1}`);window.scrollTo(0,0);
   const a0=PAGES[p],a1=p<603?PAGES[p+1]:6236;if(S.test&&!HIDE)buildHide();
   let h=`<div class="reader"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="muted">الجزء ${AR(juzOf(a0)+1)}</span><span class="muted">صفحة ${AR(p+1)} من ٦٠٤</span></div>
   <div class="rtools"><button id="lis">${svgI("play")}استمع للصفحة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="srB">${svgI("mushaf")}عرض بالسور</button><button id="mpOn">${svgI("mushaf")}شكل المصحف</button></div>`;
@@ -1314,7 +1320,7 @@ function openPage(p,focus){if(ls.get("mpg",false))return openMPage(p,focus);p=Ma
   if(PL.on)markPlaying();
   if(focus!=null){const e=$("#a"+focus);if(e)setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1600)},60)}}
 
-function openSura(s,focus){if(ls.get("mpg",false))return openMPage(pageOf(focus!=null?focus:STARTS[s]),focus);SES.k="s";SES.a=s;SES.f=focus;stack=[viewSuras];setHead("سورة "+NAMES[s],true);setShare(`سورة ${NAMES[s]}${SURA_GCOUNT[s]?` — فيها ${AR(SURA_GCOUNT[s])} موضع تشابه معلَّم، وبلمس أي موضع تظهر الآيات التي تشبهه والفرق بينها`:""}`,`#s=${s+1}`);window.scrollTo(0,0);
+function openSura(s,focus){if(ls.get("mpg",false))return openMPage(pageOf(focus!=null?focus:STARTS[s]),focus);retCapture();SES.k="s";SES.a=s;SES.f=focus;stack=[RET?retBack:viewSuras];setHead("سورة "+NAMES[s],true);setShare(`سورة ${NAMES[s]}${SURA_GCOUNT[s]?` — فيها ${AR(SURA_GCOUNT[s])} موضع تشابه معلَّم، وبلمس أي موضع تظهر الآيات التي تشبهه والفرق بينها`:""}`,`#s=${s+1}`);window.scrollTo(0,0);
   let h=`<div class="reader"><div class="shead">سورة ${NAMES[s]}<small>${AR(COUNTS[s])} آية · صفحة ${AR(pageOf(STARTS[s])+1)} · ${SURA_GCOUNT[s]?AR(SURA_GCOUNT[s])+" موضع تشابه":"لا متشابهات"}</small></div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}<div class="rtools"><button id="lis">${svgI("play")}استمع للسورة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="pgB">${svgI("mushaf")}عرض بالصفحات</button><button id="mpOn2">${svgI("mushaf")}شكل المصحف</button>${S.taj?`<button id="tjL">${svgI("info")}دليل الألوان</button>`:""}</div>${S.test?`<div class="note" style="margin-bottom:8px">وضع «اختبر نفسك»: الكلمات المختلفة في الآيات المتشابهة مخفية بالذهبي. تذكّرها ثم اضغطها لتظهر.</div>`:""}<div class="q${S.taj?" tj":""}">`;
   if(S.test&&!HIDE)buildHide();
   for(let a=0;a<COUNTS[s];a++){const i=STARTS[s]+a,gs=GROUP_OF[i];
@@ -1363,7 +1369,7 @@ async function showGroups(gs,noShare){SHEET_SHR={t:gs.length===1?groupText(gs[0]
   let h=gs.map(groupHTML).join("<hr style='border:0;border-top:1px solid var(--line)'>");
   h+=`<div class="row" style="margin-top:10px"><button class="btn" id="shImg">مشاركة كصورة</button><button class="btn light" id="shTxt">مشاركة كنص</button><button class="btn light" id="cl">إغلاق</button></div>`;
   openSheet(h);
-  $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openAt(+b.dataset.go)});
+  $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();setTab("mushaf");openAt(+b.dataset.go)});
   $("#sheet").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
   $("#sheet").querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>toggleTf(b));
   $("#sheet").querySelectorAll(".mbt").forEach(b=>b.onclick=()=>{const n=+b.dataset.mn,v=+b.dataset.mv;setMst(n,v);$("#sheet").querySelectorAll(`.mbt[data-mn="${n}"]`).forEach(x=>x.classList.toggle("on",MST[n]===+x.dataset.mv));toast(MST[n]===1?"أحسنت — لن يظهر في الاختبار":MST[n]===2?"أُضيف لقائمة المراجعة":"أُزيلت العلامة")});
@@ -2009,7 +2015,7 @@ function sakhSheet(vi){const v=PO.verses[vi],arr=Q.sakh[vi];
   <div class="note">ربط آلي: بحث التطبيق عن كلمات البيت في السورة التي يذكرها، ولا يظهر هنا إلا ما تطابق بدرجة عالية. راجعتُ عيّنة منه فكانت صحيحة، لكن تأكد من الآية قبل الاعتماد عليها.</div>
   <button class="btn light" style="margin-top:10px" onclick="closeSheet()">إغلاق</button>`);
   $("#sheet").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
-  $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();tab="mushaf";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t=="mushaf"));openAt(+b.dataset.go)});
+  $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();setTab("mushaf");openAt(+b.dataset.go)});
   $("#sheet").querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>showGroups(GROUP_OF[+b.dataset.gp]))}
 
 function viewPoem(){setHead("منظومة السخاوي",true);setShare("منظومة الإمام السخاوي في متشابهات القرآن، مع ربط أبياتها بمواضعها.","#v=poem");stack=[viewLessons];

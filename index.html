@@ -825,8 +825,9 @@ function openLesson(kind,id){const arr=LES[kind],n=arr.findIndex(l=>l.id===id),L
     if(ans===L.quiz.length){$("#lres").innerHTML=`<div class="note" style="margin-top:10px">${right===ans?"✔ أحسنت، أجبت كل الأسئلة صحيحة. تمّ الدرس.":`أجبت ${AR(right)} من ${AR(ans)}. راجع الشرح ثم أعد الدرس ليُحسب لك.`}</div>`;
       if(right===ans){LDONE.add(L.id);ls.set("ldone",[...LDONE])}}}));
   $("#lsh").onclick=shareCurrent;
-  if($("#lpv"))$("#lpv").onclick=()=>openLesson(kind,arr[n-1].id);
-  if($("#lnx"))$("#lnx").onclick=()=>openLesson(kind,arr[n+1].id);
+  {const step=j=>{const cur=[...stack];openLesson(kind,arr[j].id);stack=[...cur,()=>{openLesson(kind,id);stack=cur}]};
+  if($("#lpv"))$("#lpv").onclick=()=>step(n-1);
+  if($("#lnx"))$("#lnx").onclick=()=>step(n+1)}
   if($("#lbk"))$("#lbk").onclick=viewLessons}
 
 
@@ -1763,7 +1764,10 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
 // compatibility (home tile)
 function startQuiz(pool,ty,n,review){startM(pool,1,n,review)}
 function runQZ(qs,title,review){if(!qs.length){toast("لا توجد أسئلة مناسبة في هذا المجال، وسّع نطاق الأجزاء");return}
-  QZ={qs,i:0,right:0,review,title};tab="quiz";stack=[viewQuiz];showQ()}
+  QZ={qs,i:0,right:0,review,title};tab="quiz";stack=[qzLeave];showQ()}
+function qzLeave(){const z=QZ;const started=z&&!z.done&&(z.i>0||!!main.querySelector(".qopt.ok,.qopt.bad,.opt.ok,.opt.bad,.ok,.bad"));if(!started){viewQuiz();return}
+  stack=[qzLeave];openSheet(`<h3>إنهاء الاختبار؟</h3><div class="muted" style="margin-bottom:10px">أنت في السؤال ${AR(z.i+1)} من ${AR(z.qs.length)}. إن خرجت الآن ستضيع إجاباتك في هذا الاختبار.</div><button class="btn" id="qzStay" style="width:100%">متابعة الاختبار</button><button class="btn light" id="qzEnd" style="width:100%;margin-top:8px">إنهاء الاختبار والخروج</button>`);
+  $("#qzStay").onclick=closeSheet;$("#qzEnd").onclick=()=>{closeSheet();stack=[];QZ.done=true;viewQuiz()}}
 
 /* ----- أدوات ----- */
 const W=a=>tok(a).filter(isWord);
@@ -1986,7 +1990,7 @@ function finishQ(ok,extra){const z=QZ,q=z.qs[z.i];if($("#bl"))$("#bl").classList
   if($("#legq"))$("#legq").onclick=tajLegend;
   $("#nx").onclick=()=>{z.i++;if(z.i<z.qs.length)showQ();else result()};
   if($("#sg"))$("#sg").onclick=()=>showGroups([q.grp])}
-function result(){const z=QZ,p=Math.round(z.right*100/z.qs.length);setShare(`حصلت على ${AR(z.right)} من ${AR(z.qs.length)} في «${z.title}» — جرّبه أنت أيضاً`,qShareHash(z,z.qs[0]));if(p>QS.best){QS.best=p;saveQS()}
+function result(){QZ.done=true;const z=QZ,p=Math.round(z.right*100/z.qs.length);setShare(`حصلت على ${AR(z.right)} من ${AR(z.qs.length)} في «${z.title}» — جرّبه أنت أيضاً`,qShareHash(z,z.qs[0]));if(p>QS.best){QS.best=p;saveQS()}
   const lv=z.qs[0].lv,sec=z.qs[0].sec,nextLv=typeof lv=="number"&&lv<LVN[sec].length&&p>=80;
   main.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">${p>=80?"🌟":p>=50?"👍":"📖"}</div><h2 style="margin:4px 0">${AR(z.right)} من ${AR(z.qs.length)}</h2>
   <div class="muted">${p>=80?"أحسنت، مستواك قوي هنا."+(nextLv?" جرّب المستوى التالي.":""):p>=50?"جيد، راجع ما أخطأت فيه ثم أعد المحاولة.":"راجع الدروس والمواضع ثم أعد الاختبار."}</div>

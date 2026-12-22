@@ -494,7 +494,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.21.2";
+const VERSION="3.22.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -620,16 +620,17 @@ function pUI(){$("#player").classList.toggle("hidden",!PL.on);document.body.clas
   $("#pRef").textContent=PL.list?`مقارنة ${AR(PL.li+1)}/${AR(PL.list.length)}: ${ref(PL.i)}`:PL.basm?"البسملة – "+NAMES[SURA_OF[PL.i]]:ref(PL.i)+(S.rep>1?` · تكرار ${AR(S.rep-PL.left+1>S.rep?S.rep:S.rep-PL.left+1)}/${AR(S.rep)}`:"");
   $("#pRec").textContent=RECS[S.rec].n;$("#pPlay").innerHTML=audio.paused?ICP:ICS}
 function playIdx(){const i=PL.i;audio.src=PL.basm?BASM_URL():aurl(i);audio.play().catch(e=>{if(e&&e.name==="AbortError")return;pStop();toast("تعذّر التشغيل — تأكد من الاتصال بالإنترنت، أو حمّل التلاوة من الإعدادات لتسمعها بدونه")});markPlaying();flwPrep();pUI();msMeta()}
-function playFrom(i,single){PL.list=null;PL.on=true;PL.i=i;PL.single=!!single;PL.left=S.rep;const s=SURA_OF[i];PL.basm=AYA_OF[i]===1&&s!==0&&s!==8&&!single;playIdx()}
-function pStop(){audio.pause();PL.on=false;flwRestore();document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));pUI()}
+function playFrom(i,single){PL.list=null;PL.stop=null;PL.on=true;PL.i=i;PL.single=!!single;PL.left=S.rep;const s=SURA_OF[i];PL.basm=AYA_OF[i]===1&&s!==0&&s!==8&&!single;playIdx()}
+function pStop(){audio.pause();PL.on=false;PL.stop=null;flwRestore();document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));pUI()}
 function playList(arr){PL.on=true;PL.list=arr;PL.li=0;PL.i=arr[0];PL.single=true;PL.basm=false;PL.left=1;playIdx();toast("يُشغَّل الموضع وشبيهاته متتالية")}
 audio.onended=()=>{if(PL.list&&PL.li<PL.list.length-1){PL.li++;PL.i=PL.list[PL.li];PL.left=1;setTimeout(playIdx,600);return}
   if(PL.list){PL.list=null;pStop();return}
   if(PL.basm){PL.basm=false;playIdx();return}
   if(PL.left>1){PL.left--;playIdx();return}
   if(PL.single){pStop();return}
-  const n=PL.i+1;if(n>=6236||SURA_OF[n]!==SURA_OF[PL.i]){pStop();toast("انتهت السورة");return}
-  PL.i=n;PL.left=S.rep;playIdx()};
+  if(PL.stop!=null&&PL.i>=PL.stop){PL.stop=null;pStop();toast("انتهى ورد السماع، تقبّل الله منك");return}
+  const n=PL.i+1;if(n>=6236||(SURA_OF[n]!==SURA_OF[PL.i]&&PL.stop==null)){pStop();toast("انتهت السورة");return}
+  PL.i=n;PL.left=PL.stop!=null?1:S.rep;PL.basm=PL.stop!=null&&AYA_OF[n]===1&&SURA_OF[n]!==8;playIdx()};
 audio.onplay=()=>{pUI();flwTick()};audio.onpause=pUI;
 /* ---------- تتبّع الكلمات أثناء التلاوة ---------- */
 const FLW={el:null,orig:"",i:-1,spans:null,k:-1,raf:0};
@@ -1148,6 +1149,20 @@ function featHTML(){const g=FEAT[(DAYN+featOff)%FEAT.length];
 let WRD=ls.get("wrd",null);
 const WRD_IV=[1,3,7,14,30,60,90,120,150,180];
 const wrdSave=()=>ls.set("wrd",WRD);
+/* أرباع الأحزاب (٢٤٠ ربعاً) — بداية كل ربع [سورة، آية]، من بيانات مشروع تنزيل */
+const HQ=[[1,1],[2,26],[2,44],[2,60],[2,75],[2,92],[2,106],[2,124],[2,142],[2,158],[2,177],[2,189],[2,203],[2,219],[2,233],[2,243],[2,253],[2,263],[2,272],[2,283],[3,15],[3,33],[3,52],[3,75],[3,93],[3,113],[3,133],[3,153],[3,171],[3,186],[4,1],[4,12],[4,24],[4,36],[4,58],[4,74],[4,88],[4,100],[4,114],[4,135],[4,148],[4,163],[5,1],[5,12],[5,27],[5,41],[5,51],[5,67],[5,82],[5,97],[5,109],[6,13],[6,36],[6,59],[6,74],[6,95],[6,111],[6,127],[6,141],[6,151],[7,1],[7,31],[7,47],[7,65],[7,88],[7,117],[7,142],[7,156],[7,171],[7,189],[8,1],[8,22],[8,41],[8,61],[9,1],[9,19],[9,34],[9,46],[9,60],[9,75],[9,93],[9,111],[9,122],[10,11],[10,26],[10,53],[10,71],[10,90],[11,6],[11,24],[11,41],[11,61],[11,84],[11,108],[12,7],[12,30],[12,53],[12,77],[12,101],[13,5],[13,19],[13,35],[14,10],[14,28],[15,1],[15,50],[16,1],[16,30],[16,51],[16,75],[16,90],[16,111],[17,1],[17,23],[17,50],[17,70],[17,99],[18,17],[18,32],[18,51],[18,75],[18,99],[19,22],[19,59],[20,1],[20,55],[20,83],[20,111],[21,1],[21,29],[21,51],[21,83],[22,1],[22,19],[22,38],[22,60],[23,1],[23,36],[23,75],[24,1],[24,21],[24,35],[24,53],[25,1],[25,21],[25,53],[26,1],[26,52],[26,111],[26,181],[27,1],[27,27],[27,56],[27,82],[28,12],[28,29],[28,51],[28,76],[29,1],[29,26],[29,46],[30,1],[30,31],[30,54],[31,22],[32,11],[33,1],[33,18],[33,31],[33,51],[33,60],[34,10],[34,24],[34,46],[35,15],[35,41],[36,28],[36,60],[37,22],[37,83],[37,145],[38,21],[38,52],[39,8],[39,32],[39,53],[40,1],[40,21],[40,41],[40,66],[41,9],[41,25],[41,47],[42,13],[42,27],[42,51],[43,24],[43,57],[44,17],[45,12],[46,1],[46,21],[47,10],[47,33],[48,18],[49,1],[49,14],[50,27],[51,31],[52,24],[53,26],[54,9],[55,1],[56,1],[56,75],[57,16],[58,1],[58,14],[59,11],[60,7],[62,1],[63,4],[65,1],[66,1],[67,1],[68,1],[69,1],[70,19],[72,1],[73,20],[75,1],[76,19],[78,1],[80,1],[82,1],[84,1],[87,1],[90,1],[94,1],[100,9]];let HQI=null;const hqI=()=>HQI||(HQI=[...HQ.map(([s,a])=>STARTS[s-1]+a-1),6236]);
+const M_UNITS=[[1,"ربع حزب"],[2,"نصف حزب"],[4,"حزب"],[8,"جزء"]];
+function mList(){return [...new Set(WRD.m.juz)].sort((a,b)=>a-b).flatMap(j=>Array.from({length:8},(_,k)=>j*8+k))}
+function mName(qs){const a=qs[0],n=qs.length,h=Math.floor(a/4)+1;
+  if(n===8&&a%8===0)return "الجزء "+AR(a/8+1);if(n===4&&a%4===0)return "الحزب "+AR(h);
+  if(n===2&&a%2===0)return `${a%4?"النصف الثاني":"النصف الأول"} من الحزب ${AR(h)}`;
+  if(n===1)return `الربع ${["الأول","الثاني","الثالث","الرابع"][a%4]} من الحزب ${AR(h)}`;
+  return `${AR(n)} أرباع من الحزب ${AR(h)}`}
+function mPart(o){const L=mList();if(!L.length||!o||!o.per)return null;let p=o.pos%L.length;const qs=[L[p]];
+  while(qs.length<o.per){const nx=(p+qs.length)%L.length;if(nx===0||L[nx]!==qs[qs.length-1]+1)break;qs.push(L[nx])}
+  const I=hqI(),a=I[qs[0]],b=I[qs[qs.length-1]+1]-1;return {qs,a,b,name:mName(qs),cyc:Math.floor(o.pos/L.length)+1,done:o.last===dnum(),pct:Math.round(p*100/L.length)}}
+function mDone(o,part){o.dn=part.name;o.pos+=part.qs.length;o.last=dnum();wrdSave()}
+function playRange(a,b){playFrom(a);PL.stop=b;PL.left=1;toast("يُشغَّل ورد السماع، ويتوقف عند نهايته")}
 const pgName=p=>`صفحة ${AR(p+1)}`;
 const pgsTxt=a=>{if(!a.length)return"";const s=[...a].sort((x,y)=>x-y);const out=[];let st=s[0],pr=s[0];for(let k=1;k<=s.length;k++){if(s[k]===pr+1){pr=s[k];continue}out.push(st===pr?AR(st+1):`${AR(st+1)}–${AR(pr+1)}`);st=pr=s[k]}return (s.length>1?"الصفحات ":"الصفحة ")+out.join("، ")};
 function wrdNew(){const h=WRD&&WRD.h;if(!h||!h.on)return[];const t=dnum();const today=h.hist.filter(x=>x[0]===t).map(x=>x[1]);if(today.length)return{done:true,pages:today};
@@ -1166,6 +1181,7 @@ function wirdCard(){if(!WRD)return `<button class="card daily" id="wrdB" style="
   if(WRD.h&&WRD.h.on)items.push(n.done?`✓ الحفظ الجديد: ${pgsTxt(n.pages)}`:n.pages.length?`الحفظ الجديد: ${pgsTxt(n.pages)}`:"✓ أتممت حفظ المصحف");
   if(near.length)items.push(`المراجعة القريبة: ${AR(near.length)} ${near.length>2&&near.length<11?"صفحات":"صفحة"}`);
   if(d.all)items.push(d.due.length?`المراجعة البعيدة: ${AR(d.due.length)} ${d.due.length>2&&d.due.length<11?"صفحات":"صفحة"}`:"✓ المراجعة البعيدة لليوم");
+  if(WRD.m&&WRD.m.on){const ms=mPart(WRD.m.s),mr=mPart(WRD.m.r);if(ms)items.push(ms.done?`✓ ورد السماع: ${WRD.m.s.dn||ms.name}`:`ورد السماع: ${ms.name}`);if(mr)items.push(mr.done?`✓ ورد القراءة: ${WRD.m.r.dn||mr.name}`:`ورد القراءة: ${mr.name}`)}
   if(k)items.push(k.fin?"✓ أتممت الختمة":k.doneToday?`✓ ورد التلاوة (${AR(k.pct)}٪ من الختمة)`:`ورد التلاوة: من صفحة ${AR(k.from+1)} إلى ${AR(k.to+1)}`);
   return `<button class="card daily" id="wrdB" style="text-align:right;width:100%"><div class="row" style="justify-content:space-between"><div class="ctitle" style="margin:0">${svgI("cal")} وِردي اليومي</div><span style="font-size:22px;color:var(--gold3)">←</span></div><ul class="pgw" style="margin:6px 0 0">${items.map(x=>`<li>${x}</li>`).join("")}</ul></button>`}
 function wrdTask(title,sub,pages,opts){const a=PAGES[Math.min(...pages)],b=pgRange(Math.max(...pages))[1];
@@ -1185,6 +1201,13 @@ function viewWird(){stack=[()=>go("home")];setHead("وِردي اليومي",tru
      <div class="mbar" style="margin:8px 0"><i class="g" style="flex:${WRD.k.pos}"></i><i class="n" style="flex:${604-WRD.k.pos}"></i></div>
      ${k.doneToday?`<div class="muted">أتممت ورد اليوم. وردك غداً من صفحة ${AR(WRD.k.pos+1)}.</div>`:`<div><b>وردك اليوم: من صفحة ${AR(k.from+1)} (${ref(PAGES[k.from])}) إلى صفحة ${AR(k.to+1)}</b></div>
      <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn light" data-op="${k.from}">اقرأ</button><button class="btn light" data-pl="${PAGES[k.from]}">استمع</button><button class="btn gold" id="wKd">قرأت وردي ✓</button></div>`}</div>`}
+  if(WRD.m&&WRD.m.on){const L=mList(),jz=[...new Set(WRD.m.juz)].sort((a,b)=>a-b).map(j=>AR(j+1)).join("، ");
+    [["s","ورد السماع","سمعت وردي ✓","استمع"],["r","ورد القراءة","قرأت وردي ✓","اقرأ"]].forEach(([key,tt,dn,act])=>{const P=mPart(WRD.m[key]);if(!P)return;
+      h+=`<div class="card"><div class="ctitle">${P.done?"✓ ":""}${tt} من محفوظك</div><div class="muted">${WRD.m.juz.length>1?"الأجزاء":"الجزء"} ${jz} · ${M_UNITS.find(u=>u[0]===WRD.m[key].per)[1]} كل يوم · الدورة ${AR(P.cyc)}، قطعت منها ${AR(P.pct)}٪</div>
+      <div class="mbar" style="margin:8px 0"><i class="g" style="flex:${P.pct}"></i><i class="n" style="flex:${100-P.pct}"></i></div>
+      ${P.done?`<div class="muted">أتممت ورد اليوم. وردك غداً: ${mPart(WRD.m[key]).name}.</div>`:""}
+      <div><b>${P.done?"":"وردك اليوم: "}${P.done?"":P.name}</b>${P.done?"":`<div class="muted">من ${ref(P.a)} إلى ${ref(P.b)}</div>`}</div>
+      ${P.done?"":`<div class="row" style="margin-top:8px;flex-wrap:wrap">${key==="s"?`<button class="btn light" data-mpl="${P.a}-${P.b}">استمع</button><button class="btn light" data-mop="${P.a}">تابع في المصحف</button>`:`<button class="btn light" data-mop="${P.a}">اقرأ</button>`}<button class="btn gold" data-md="${key}">${dn}</button></div>`}</div>`})}
   h+=`<div class="card"><div class="ctitle">التذكير اليومي</div><div class="muted">أضف تذكيراً يومياً إلى تقويم هاتفك بالوقت الذي تختاره، فيذكّرك بوردك حتى لو كان التطبيق مغلقاً.</div>
    <div class="row" style="margin-top:8px"><input type="time" id="wTm" value="${ls.get("wtm","05:30")}" class="search" style="flex:1;margin:0"><button class="btn" id="wIcs">أضف للتقويم</button></div></div>
    <button class="btn light" id="wSet" style="width:100%;margin-bottom:14px">تعديل الخطة</button>`;
@@ -1193,6 +1216,9 @@ function viewWird(){stack=[()=>go("home")];setHead("وِردي اليومي",tru
   main.querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>{const [a,e]=b.dataset.ts.split("-").map(Number);openTasmee(a,e,back)});
   main.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{setTab("mushaf");openPage(+b.dataset.op,PAGES[+b.dataset.op])});
   main.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl));
+  main.querySelectorAll("[data-mop]").forEach(b=>b.onclick=()=>{const a=+b.dataset.mop;setTab("mushaf");openPage(pageOf(a),a)});
+  main.querySelectorAll("[data-mpl]").forEach(b=>b.onclick=()=>{const [a,e]=b.dataset.mpl.split("-").map(Number);playRange(a,e)});
+  main.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{const o=WRD.m[b.dataset.md];mDone(o,mPart(o));toast("تقبّل الله منك");viewWird()});
   main.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>pgSheet(+b.dataset.pg));
   if($("#wNd"))$("#wNd").onclick=()=>{const t=dnum();n.pages.forEach(p=>WRD.h.hist.push([t,p]));WRD.h.pos=n.pages[n.pages.length-1]+WRD.h.dir;WRD.h.hist=WRD.h.hist.filter(x=>t-x[0]<=60);wrdSave();toast("بارك الله لك — أُضيفت إلى المراجعة القريبة");viewWird()};
   if($("#wKd"))$("#wKd").onclick=()=>{WRD.k.pos=Math.min(604,WRD.k.pos+k.per);WRD.k.last=dnum();wrdSave();toast(WRD.k.pos>=604?"أتممت الختمة، تقبّل الله منك":"تقبّل الله منك");viewWird()};
@@ -1203,6 +1229,7 @@ function wrdIcs(tm){const [hh,mm]=tm.split(":");const d=new Date();const ds=`${d
   const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));const a=document.createElement("a");a.href=url;a.download="wird.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("افتح الملف ثم اختر «إضافة» إلى التقويم")}
 function wirdSetup(){stack=[()=>WRD?viewWird():go("home")];setHead("خطة الوِرد",true);window.scrollTo(0,0);
   const W=WRD||{h:{on:true,per:1,dir:1,pos:0,hist:[]},rv:{per:5},known:[],k:{on:false,days:30,start:dnum(),pos:0,last:0}};
+  const M=W.m||{on:false,juz:[...(W.known||[])],s:{per:4,pos:0,last:0},r:{per:4,pos:0,last:0}};
   const ch=(id,vals,cur)=>`<div class="chips" id="${id}">${vals.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(cur)?"on":""}">${l}</button>`).join("")}</div>`;
   main.innerHTML=`<div class="card"><div class="ctitle">١. الحفظ الجديد</div>
    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="sHo" ${W.h.on?"checked":""}> أريد حفظاً جديداً كل يوم</label>
@@ -1216,15 +1243,26 @@ function wirdSetup(){stack=[()=>WRD?viewWird():go("home")];setHead("خطة ال�
    <label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="sKo" ${W.k.on?"checked":""}> أريد ختمة تلاوة</label>
    <div class="muted" style="margin-top:6px">أختم القرآن في:</div>${ch("sKd",[[7,"أسبوع"],[15,"١٥ يوماً"],[30,"شهر"],[60,"شهرين"]],W.k.days)}
    ${W.k.on&&W.k.pos?`<div class="muted" style="margin-top:6px">أنت الآن في صفحة ${AR(W.k.pos+1)}. تغيير المدة لا يضيّع موضعك.</div>`:""}</div>
+  <div class="card"><div class="ctitle">٥. ورد السماع وورد القراءة من محفوظك</div><div class="muted">تسمع كل يوم مقداراً وتقرأ مقداراً من الأجزاء التي تحفظها، بالترتيب، فإذا انتهت بدأت دورة جديدة.</div>
+   <label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" id="sMo" ${M.on?"checked":""}> أريد ورد سماع وورد قراءة</label>
+   <div class="muted" style="margin-top:6px">الأجزاء:</div><div class="fwl" id="sMj" style="margin-top:6px">${Array.from({length:30},(_,j)=>`<button data-j="${j}" class="${M.juz.includes(j)?"on":""}">${AR(j+1)}</button>`).join("")}</div>
+   <div class="muted" style="margin-top:8px">ورد السماع كل يوم:</div>${ch("sMs",[[0,"بلا"],...M_UNITS],M.s.per)}
+   <div class="muted" style="margin-top:6px">ورد القراءة كل يوم:</div>${ch("sMr",[[0,"بلا"],...M_UNITS],M.r.per)}</div>
   <button class="btn gold" id="sSave" style="width:100%">حفظ الخطة</button>${WRD?`<button class="btn light" id="sDel" style="width:100%;margin:8px 0 14px">حذف الخطة</button>`:""}`+FOOT();
   main.querySelectorAll(".chips").forEach(c=>c.querySelectorAll("button").forEach(b=>b.onclick=()=>{c.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
   $("#sKn").querySelectorAll("button").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+  $("#sMj").querySelectorAll("button").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
   const val=id=>$("#"+id+" .on").dataset.v;
   $("#sSave").onclick=()=>{const kOn=$("#sKo").checked,days=+val("sKd");const sp=Math.max(1,Math.min(604,+$("#sHs").value||1))-1;
     const hOld=W.h;const h={on:$("#sHo").checked,per:+val("sHp"),dir:+val("sHd"),pos:(hOld.pos===sp&&hOld.dir===+val("sHd"))?hOld.pos:sp,hist:hOld.hist||[]};
     const k=W.k.on&&kOn?{...W.k,days}:{on:kOn,days,start:dnum(),pos:0,last:0};
-    WRD={h,rv:{per:+val("sRv")},known:[...$("#sKn").querySelectorAll(".on")].map(b=>+b.dataset.j),k};
-    if(!h.on&&!k.on&&!WRD.known.length){toast("اختر شيئاً واحداً على الأقل");return}wrdSave();toast("حُفظت الخطة");viewWird()};
+    const mj=[...$("#sMj").querySelectorAll(".on")].map(b=>+b.dataset.j),same=mj.join()===[...M.juz].sort((a,b)=>a-b).join();
+    const mo=(o,per)=>({per,pos:same?o.pos:0,last:same?o.last:0});
+    const m={on:$("#sMo").checked,juz:mj,s:mo(M.s,+val("sMs")),r:mo(M.r,+val("sMr"))};
+    if(m.on&&!mj.length){toast("اختر الأجزاء التي تحفظها لورد السماع والقراءة");return}
+    if(m.on&&!m.s.per&&!m.r.per){toast("اختر مقدار ورد السماع أو القراءة");return}
+    WRD={h,rv:{per:+val("sRv")},known:[...$("#sKn").querySelectorAll(".on")].map(b=>+b.dataset.j),k,m};
+    if(!h.on&&!k.on&&!WRD.known.length&&!m.on){toast("اختر شيئاً واحداً على الأقل");return}wrdSave();toast("حُفظت الخطة");viewWird()};
   if($("#sDel"))$("#sDel").onclick=()=>{if(!confirm("حذف الخطة؟ لن تُحذف سجلات التسميع"))return;WRD=null;ls.set("wrd",null);go("home")}}
 
 function viewHome(){setHead("الجامع لعلوم القرآن",false);
@@ -2126,6 +2164,7 @@ function viewMore(){setHead("الإعدادات",true);stack=[()=>go("home")];se
 function confirmBox(){openSheet(`<h3>مسح نتائج الاختبار؟</h3><div class="muted">سيتم حذف الأيام المتتالية والأخطاء المحفوظة.</div><div class="row" style="margin-top:12px"><button class="btn" id="yes" style="background:var(--bad)">نعم، امسح</button><button class="btn light" id="no">إلغاء</button></div>`);
   $("#yes").onclick=()=>{Object.assign(QS,{mist:[],days:[],best:0,total:0,right:0});saveQS();closeSheet();toast("تم المسح")};$("#no").onclick=closeSheet}
 function sources(){openSheet(`<h3>المصادر</h3><ul class="src">
+ <li><b>أرباع الأحزاب (لورد السماع والقراءة):</b> بيانات مشروع تنزيل (Tanzil.net) لبدايات الأرباع الـ٢٤٠ في مصحف المدينة.</li>
  <li><b>نص المصحف:</b> الرسم العثماني برواية حفص عن عاصم — مشروع تنزيل (Tanzil.net)، منقول كما هو دون تعديل.</li>
  <li><b>مواضع المتشابهات:</b> بيانات «Quran Mutashabihat Data» المبنية على عمل الشيخ القارئ إدريس العاصم رحمه الله — مفتوحة المصدر (CC0). تركّز على المواضع التي يشتبه فيها الحفّاظ عادةً، وليست حصراً لكل تشابه.</li>
  <li><b>طريقة العرض:</b> على فكرة «مصحف الزهراوان في متشابهات القرآن» (رموز للمكرر والمتشابه، ومنظومة السخاوي) دون نقل شيء من محتواه.</li>

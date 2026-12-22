@@ -466,6 +466,30 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
  #printArea .sub{text-align:center;font:400 10pt "Plex";margin-bottom:4mm}
  header,nav,main,#player,.sheet,.dim,.toast{display:none!important}
 }
+.mpw{direction:rtl}
+.mpc{background:#fff;border:1.5px solid #d6e3df;border-radius:12px;overflow:hidden;margin:0 0 14px;break-inside:avoid;page-break-inside:avoid;color:#2a2a2a}
+.mph{background:#0f5c52;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 14px}
+.mpn{background:#f2cd6b;color:#0f5c52;border-radius:50%;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font:700 14px "Plex"}
+.mpt{font:700 21px/1.6 "Amiri",serif;flex:1}.mpk{background:#e9f2ef;color:#0f5c52;border-radius:12px;padding:1px 11px;font:400 12px "Plex";white-space:nowrap}
+.mpr{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid #edf1ef}.mpr:first-of-type{border-top:0}
+.mpx{flex:1;font:400 20px/2 "Amiri",serif;text-align:right}.mpx .cm{color:#6d7371}.mpx b{font-weight:700}.mpx .an{color:#b8913a;font-size:15px}
+.mps{width:92px;flex:none;border:1.2px solid;border-radius:8px;text-align:center;padding:4px 2px;line-height:1.5}.mps b{display:block;font:700 12px "Plex"}.mps small{font:400 11px "Plex"}
+.mpi{font:400 12.5px "Plex";color:#666;margin-top:2px}.mpch{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.mpch span{font:500 11.5px "Plex";border:1px solid;border-radius:7px;padding:1px 7px}
+.mpcov,.mpsec{display:none}
+#printArea .mpsec{display:block}
+@media print{
+ @page{margin:12mm 10mm}
+ html:has(body.mpPrinting),body.mpPrinting{background:#fff!important;background-image:none!important}
+ body.mpPrinting #printArea{padding:0 2mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.mpPrinting #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .mpcov{height:255mm;border:3px double #b8913a;border-radius:4mm;background:#fdf8ec;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;page-break-after:always;break-after:page;padding:0 14mm}
+ .mpcov img{width:26mm;margin-bottom:6mm}.mpbs{font:400 20pt "AmiriQuran",serif;color:#0f5c52}.mpcov h1{font:700 32pt "Amiri",serif!important;color:#0f5c52!important;margin:2mm 0!important}
+ .mpst{font:400 15pt "Amiri",serif;color:#9a7a30;margin-bottom:10mm}.mpleg{border:1.5px solid #0f5c52;border-radius:3mm;background:#fff;padding:5mm 8mm;text-align:right;font:400 11pt/2.1 "Plex";width:140mm}
+ .mpcn{margin-top:8mm;font:400 11pt/1.8 "Plex";color:#6b6b6b}.mpft{margin-top:8mm;font:400 8.5pt/1.7 "Plex";color:#8a8a8a}
+ .mpsec{font:700 16pt/1.8 "Kufi",serif;color:#9a7a30;text-align:center;margin:0 0 5mm;padding-top:2mm;border-bottom:1.5px solid #d9c08a;padding-bottom:2mm;break-after:avoid;page-break-after:avoid}
+ .mpsec.brk{break-before:page;page-break-before:always}
+ .mpc{margin:0 0 5mm}.mpx{font-size:16pt}.mpt{font-size:17pt}.mps{width:30mm}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -494,7 +518,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.22.0";
+const VERSION="3.23.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -870,6 +894,7 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
     if(v==="map"){setTab("home");viewMap();return true}
     if(v==="wird"){setTab("home");viewWird();return true}
     if(v==="faw"){setTab("index");viewFaw();return true}
+    if(v==="mpdf"){setTab("index");viewMPdf();return true}
     if(v==="mid"){setTab("index");viewMid();return true}
     if(v==="offline"){setTab("home");viewOffline();return true}
     if(v==="nsk"){setTab("lessons");viewNsk();return true}
@@ -1085,8 +1110,10 @@ function genFaw(n,fi,cur){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.21";
+const NEWS_ID="3.23";
 const NEWS=[
+ {ic:"index",t:"تطبع متشابهات أجزائك في ملف PDF",d:"اختر الأجزاء التي تحفظها، فيجمع لك التطبيق كل الآيات التي تتشابه في أولها أو في آخرها بين هذه الأجزاء فقط، في بطاقات واضحة: الجزء المشترك بالرمادي، والمختلف بلون السورة، وبجانب كل آية اسم سورتها ورقمها. ثم تطبعه أو تحفظه PDF وترسله لحلقتك.",w:"الفهرس ← «اطبع متشابهات أجزائك (PDF)».",go:()=>{setTab("index");viewMPdf()}},
+ {ic:"cal",t:"تضع ورد سماع وورد قراءة من محفوظك",d:"في «وِردي اليومي» اختر الأجزاء التي تحفظها ومقدار ما تسمعه وما تقرؤه كل يوم: ربع حزب أو نصف حزب أو حزب أو جزء. فيظهر لك ورد اليوم في الرئيسية، وزر «استمع» يشغّله ويتوقف عند نهايته، وإذا أتممت أجزاءك بدأت دورة جديدة.",w:"الرئيسية ← «وِردي اليومي» ← «تعديل الخطة».",go:()=>{setTab("home");viewWird()}},
  {ic:"cap",t:"تشارك أي درس",d:"زر «شارك الدرس» تحت عنوان كل درس: يرسل عنوان الدرس وأوله ورابطاً يفتح الدرس نفسه مباشرة في التطبيق، بأمثلته من المصحف واختباره، عبر واتساب أو تيليجرام أو غيرهما.",w:"الدروس ← افتح أي درس ← «شارك الدرس».",go:()=>go("lessons")},
  {ic:"mushaf",t:"ترجع إلى حيث وقفت",d:"إذا خرجت من التطبيق أثناء القراءة أو الاستماع، أو جاءتك مكالمة، ثم رجعت: تجد نفس السورة أو الصفحة بنفس شكل المصحف، عند الآية التي وقفت عليها، والتلاوة متوقفة عندها، فتضغط ▶ وتكمل. ويمكنك أيضاً إيقاف التلاوة وتشغيلها من شاشة القفل.",w:"تلقائياً، لا تحتاج إلى فعل شيء.",go:()=>{const o=ls.get("ses",null);setTab("mushaf");openAt(o&&o.pl?o.pl.i:ls.get("last",0)||0)}},
  {ic:"cap",t:"تتدرّب على أسئلة اختبار التجويد",d:"أضفنا ٢٢ سؤالاً جديداً في اختبار التجويد على نمط امتحانات الدار، على الآية الثانية من سورة الحشر: أحكام النون والميم الساكنتين ومراتب الغنّة والإخفاء، واللامات، وهمزة الوصل، واللحن الجلي والخفي، والبسملة والاستعاذة، وآداب طالب العلم.",w:"الاختبار ← التجويد ← المستويات الأول والرابع والخامس.",go:()=>go("quiz")},
@@ -1461,7 +1488,7 @@ async function shareImage(g){
 
 /* ---------- الفهرس ---------- */
 let BYN={},LASTR=[];const GPLAIN=G.map(g=>{const a=[...g.s,...g.m.flat()];return plain(a.map(i=>TEXT[i]).join(" "))+" | "+plain(a.map(i=>Q.plain[i]).join(" "))});
-function viewIndex(){setHead("فهرس المتشابهات",false);setTimeout(()=>{if($("#gl")&&!$("#khwB")){$("#gl").insertAdjacentHTML("beforebegin",`<button class="card chan khb" id="khwB"><span class="wi" style="background:var(--gold)">﴿﴾</span><span><b>خواتيم الآيات بالأسماء الحسنى</b><small>«غفور رحيم» و«عزيز حكيم» و«عليم حكيم»… مجموعة ومُصنّفة</small></span><span class="ar">←</span></button>`);$("#khwB").onclick=()=>viewKhw();$("#khwB").insertAdjacentHTML("afterend",`<button class="card chan khb" id="fawB"><span class="wi" style="background:var(--em)">≈</span><span><b>أواخر الآيات وأوساطها المتشابهة</b><small>«ولكن أكثر الناس لا يعلمون» أم «ولكن أكثرهم لا يعلمون»؟ كل الأواخر المتكررة بمواضعها</small></span><span class="ar">←</span></button>`);$("#fawB").onclick=viewFaw}},0);setShare(`فهرس ${AR(G.length)} موضع تشابه في القرآن الكريم، تبحث فيه برقم الموضع أو بكلمة من الآية، وتختار أجزاءك.`,"#v=index");loadJS("karmani.js","KRM");
+function viewIndex(){setHead("فهرس المتشابهات",false);setTimeout(()=>{if($("#gl")&&!$("#khwB")){$("#gl").insertAdjacentHTML("beforebegin",`<button class="card chan khb" id="khwB"><span class="wi" style="background:var(--gold)">﴿﴾</span><span><b>خواتيم الآيات بالأسماء الحسنى</b><small>«غفور رحيم» و«عزيز حكيم» و«عليم حكيم»… مجموعة ومُصنّفة</small></span><span class="ar">←</span></button>`);$("#khwB").onclick=()=>viewKhw();$("#khwB").insertAdjacentHTML("afterend",`<button class="card chan khb" id="fawB"><span class="wi" style="background:var(--em)">≈</span><span><b>أواخر الآيات وأوساطها المتشابهة</b><small>«ولكن أكثر الناس لا يعلمون» أم «ولكن أكثرهم لا يعلمون»؟ كل الأواخر المتكررة بمواضعها</small></span><span class="ar">←</span></button>`);$("#fawB").onclick=viewFaw;$("#fawB").insertAdjacentHTML("afterend",`<button class="card chan khb" id="mpB"><span class="wi" style="background:var(--em2)">🖨</span><span><b>اطبع متشابهات أجزائك (PDF)</b><small>اختر أجزاءك، فتُجمع لك متشابهات أوائل الآيات وأواخرها بينها فقط في ملف للطباعة</small></span><span class="ar">←</span></button>`);$("#mpB").onclick=viewMPdf}},0);setShare(`فهرس ${AR(G.length)} موضع تشابه في القرآن الكريم، تبحث فيه برقم الموضع أو بكلمة من الآية، وتختار أجزاءك.`,"#v=index");loadJS("karmani.js","KRM");
   main.innerHTML=scopeHTML(!jsActive())+`<div class="card"><input class="search" id="q" placeholder="ابحث برقم الموضع أو بكلمة من الآية…" inputmode="search">
   <div class="row" style="margin-top:8px"><select id="fs" style="flex:2"><option value="">كل السور</option>${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="${s}">${n} (${AR(SURA_GCOUNT[s])})</option>`:"").join("")}</select>
   <select id="ft" style="flex:1"><option value="">الكل</option><option value="f">بنفس اللفظ</option><option value="p">متشابهة</option><option value="k">لها توجيه</option><option value="m1">أتقنتها</option><option value="m2">تحتاج مراجعة</option><option value="m0">لم أحدّدها بعد</option><option value="nt">لها ملاحظة</option></select></div>
@@ -1505,6 +1532,65 @@ function bindScope(onChange){
   $("#jo").onclick=()=>{JONLY=!JONLY;upd()}}
 
 
+/* ---------- طباعة متشابهات أجزاء يختارها المستخدم (أوائل الآيات وأواخرها، بين هذه الأجزاء فقط) ---------- */
+const MP_PART=new Set("ان وما ثم واذا يايها كلا انا يوم ام لا ما ولا قل الم ولقد الا وانه في والذين وان الذي واما فاذا اذا هو ومن الذين بل انه فاما وانا فما من فلا قالوا ذلك هل فمن علي انما قال فان لقد قد او الي اذ والي وهو لهم وقال ولو لو كذلك فلما ولما وكان كان انهم اولئك فاولئك هم لكم لنا له به فيها منها عن انا اني لهو والله الله ربك ربكما فباي لم ولم لن وقد حتي ذو كل وكل فكان يومئذ عسي فذلك انها ليس اليس فقال وقالوا يقول يقولون كانهم وكنا".split(" "));
+const MP_PAL=[["#8e1f2b","#f8e1e3"],["#1e7a3c","#e2f5e7"],["#5b2a86","#eee3f7"],["#7a6a12","#f6f3dc"],["#11677a","#dff2f6"],["#a3361e","#fbe6df"],["#2b4f9e","#e4ebfa"],["#8a2a6b","#f7e2f0"],["#3f6b1d","#e8f3dc"],["#9a5a00","#fbeedb"],["#4a4a8a","#e8e8f6"],["#0f6b5c","#ddf3ee"]];
+let MPC=ls.get("mpc",null)||{j:[26,27,28,29],ss:true,o:true,e:true};
+const mpNz=w=>norm(w).replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+function mpRange(c){const js=[...new Set(c.j)].sort((a,b)=>a-b),ids=new Set();let k=0;
+  while(k<js.length){let e=k;while(e+1<js.length&&js[e+1]===js[e]+1)e++;let a=JUZ[js[k]];const b=js[e]+1<30?JUZ[js[e]+1]:6236;if(c.ss)a=STARTS[SURA_OF[a]];for(let i=a;i<b;i++)ids.add(i);k=e+1}
+  return [...ids].sort((a,b)=>a-b)}
+function mpBuild(c){const ids=mpRange(c),W={};ids.forEach(i=>W[i]=TEXT[i].split(" ").filter(isWord).map(mpNz));const out=[];
+  const win=(i,kind,n)=>{const tk=TEXT[i].split(" "),idx=[];tk.forEach((t,k)=>{if(isWord(t))idx.push(k)});
+    if(kind==="O"){const lim=n+7;if(idx.length<=lim+2)return {tk,pre:"",post:""};return {tk:tk.slice(0,idx[lim-1]+1),pre:"",post:" …"}}
+    const lim=n+6;if(idx.length<=lim+2)return {tk,pre:"",post:""};return {tk:tk.slice(idx[idx.length-lim]),pre:"… ",post:""}};
+  const mk=(kind,v)=>{const ws=v.map(i=>W[i]);let k=0,t;
+    if(kind==="O"){while(ws.every(w=>w[k]!==undefined&&w[k]===ws[0][k]))k++;t=TEXT[v[0]].split(" ").filter(isWord).slice(0,k).join(" ")}
+    else{while(ws.every(w=>w.length>k&&w[w.length-1-k]===ws[0][ws[0].length-1-k]))k++;const tw=TEXT[v[0]].split(" ").filter(isWord);t=k?(k<tw.length?"… ":"")+tw.slice(tw.length-k).join(" "):"… "+tw.slice(-3,-1).join(" ")+" …"}
+    const ident=ws.every(w=>w.join(" ")===ws[0].join(" "));const n=kind==="O"?Math.max(2,k):3;
+    const rows=v.map(i=>({i,...win(i,kind,n)}));const rw=rows.map(r=>r.tk.filter(isWord).map(mpNz)),all=new Array(rw[0].length).fill(true);
+    rows.forEach((r,j)=>{if(!j)return;const [ca,cb]=lcs(rw[0],rw[j]);ca.forEach((c,q)=>{if(!c)all[q]=false});r.c=cb});rows[0].c=all;
+    out.push({kind,t,rows,ident,first:v[0]})};
+  if(c.o){const m={};ids.forEach(i=>{const w=W[i];if(w.length<2)return;let k=MP_PART.has(w[0])?(MP_PART.has(w[1])?3:2):1;if(w.length<k)k=w.length;const key=w.slice(0,k).join(" ");(m[key]=m[key]||[]).push(i)});Object.values(m).filter(v=>v.length>1).forEach(v=>mk("O",v))}
+  if(c.e){const m={};ids.forEach(i=>{const w=W[i];if(w.length<4)return;const key=w.slice(-3,-1).join(" ");(m[key]=m[key]||[]).push(i)});Object.values(m).filter(v=>v.length>1).forEach(v=>mk("E",v))}
+  const O=out.filter(g=>g.kind==="O").sort((a,b)=>a.first-b.first),E=out.filter(g=>g.kind==="E").sort((a,b)=>a.first-b.first);
+  return {O,E,ids,rows:out.reduce((t,g)=>t+g.rows.length,0)}}
+function mpCard(g,n){const CM={},col=s=>{if(!(s in CM))CM[s]=MP_PAL[Object.keys(CM).length%MP_PAL.length];return CM[s]};
+  const cnt=x=>x===2?"موضعان":x<=10?`${AR(x)} مواضع`:`${AR(x)} موضعاً`;
+  const h=`<div class="mpc"><div class="mph"><span class="mpn">${AR(n)}</span><span class="mpt">${g.t}</span><span class="mpk">${cnt(g.rows.length)}</span></div>`;
+  if(g.ident){const r=g.rows[0];return h+`<div class="mpr"><div class="mpx"><span class="cm">${r.pre}${r.tk.join(" ")}${r.post}</span><div class="mpi">آية تتكرر بنفس اللفظ في:</div><div class="mpch">${g.rows.map(x=>{const [fg,bg]=col(SURA_OF[x.i]);return `<span style="color:${fg};background:${bg};border-color:${fg}">${NAMES[SURA_OF[x.i]]} ${AR(AYA_OF[x.i])}</span>`}).join("")}</div></div></div></div>`}
+  return h+g.rows.map(r=>{const [fg,bg]=col(SURA_OF[r.i]);let k=0;
+    const tx=r.pre+r.tk.map(t=>{if(!isWord(t))return `<span class="an">${t}</span>`;return r.c[k++]?`<span class="cm">${t}</span>`:`<b style="color:${fg}">${t}</b>`}).join(" ")+r.post;
+    return `<div class="mpr"><div class="mpx">${tx}</div><div class="mps" style="color:${fg};background:${bg};border-color:${fg}"><b>سورة ${NAMES[SURA_OF[r.i]]}</b><small>الآية ${AR(AYA_OF[r.i])}</small></div></div>`}).join("")+`</div>`}
+function mpJuzTxt(js){js=[...new Set(js)].sort((a,b)=>a-b);const parts=[];let k=0;while(k<js.length){let e=k;while(e+1<js.length&&js[e+1]===js[e]+1)e++;parts.push(e>k?`${AR(js[k]+1)}–${AR(js[e]+1)}`:AR(js[k]+1));k=e+1}return (js.length>1?"الأجزاء ":"الجزء ")+parts.join(" و")}
+function viewMPdf(){setHead("اطبع متشابهات أجزائك",true);setShare("اختر أجزاءك واطبع متشابهاتها في ملف PDF: أوائل الآيات وأواخرها، بين هذه الأجزاء فقط — من تطبيق الجامع لعلوم القرآن","#v=mpdf");stack=[()=>go("index")];window.scrollTo(0,0);
+  const C=MPC;main.innerHTML=`<div class="card"><div class="ctitle">ملف متشابهات لأجزائك</div><div class="muted">اختر الأجزاء التي تحفظها أو تدرسها، فيجمع لك التطبيق كل الآيات التي تتشابه في أولها أو في آخرها <b>بين هذه الأجزاء فقط</b>، ثم تطبعها أو تحفظها ملف PDF.</div></div>
+  <div class="card"><div class="ctitle">١. الأجزاء</div><div class="fwl" id="mpJ" style="margin-top:6px">${Array.from({length:30},(_,j)=>`<button data-j="${j}" class="${C.j.includes(j)?"on":""}">${AR(j+1)}</button>`).join("")}</div>
+   <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn light" data-q="29">جزء عمّ</button><button class="btn light" data-q="28,29">تبارك وعمّ</button><button class="btn light" data-q="26,27,28,29">آخر ٤ أجزاء</button><button class="btn light" data-q="">مسح</button></div>
+   <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="mpS" ${C.ss?"checked":""}> ابدأ من أول السورة إذا بدأ الجزء في وسطها</label><div class="muted" style="font-size:13px">مثلاً: الجزء ٢٧ يبدأ من الآية ٣١ من الذاريات، فتدخل سورة الذاريات كلها.</div></div>
+  <div class="card"><div class="ctitle">٢. نوع التشابه</div><label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="mpO" ${C.o?"checked":""}> أوائل الآيات</label><label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="mpE" ${C.e?"checked":""}> أواخر الآيات</label></div>
+  <div class="card" id="mpSum"></div><div id="mpPrev"></div>`+FOOT();
+  const save=()=>{MPC={j:[...$("#mpJ").querySelectorAll(".on")].map(b=>+b.dataset.j),ss:$("#mpS").checked,o:$("#mpO").checked,e:$("#mpE").checked};ls.set("mpc",MPC);upd()};
+  let R=null;const upd=()=>{const c=MPC;if(!c.j.length||(!c.o&&!c.e)){$("#mpSum").innerHTML=`<div class="muted">${c.j.length?"اختر نوع التشابه.":"اختر جزءاً واحداً على الأقل."}</div>`;$("#mpPrev").innerHTML="";R=null;return}
+    R=mpBuild(c);const ng=R.O.length+R.E.length,pages=Math.max(1,Math.round(R.rows/9.5));
+    $("#mpSum").innerHTML=`<div class="ctitle">٣. ملفك</div><div><b>${mpJuzTxt(c.j)}</b>${c.ss?" (من أول السور)":""}</div>
+     <div class="muted" style="margin:4px 0 8px">${c.o?`${AR(R.O.length)} مجموعة في أوائل الآيات`:""}${c.o&&c.e?" · ":""}${c.e?`${AR(R.E.length)} مجموعة في أواخر الآيات`:""} · ${AR(R.rows)} آية · نحو ${AR(pages)} صفحة</div>
+     ${ng?`<button class="btn gold" id="mpGo" style="width:100%">🖨 اطبع / احفظ PDF</button><div class="muted" style="font-size:12.5px;margin-top:6px">في نافذة الطباعة اختر «حفظ بصيغة PDF» أو الطابعة.${pages>150?" الملف كبير، وقد تتأخر نافذة الطباعة قليلاً.":""}</div>`:`<div class="muted">لا توجد آيات متشابهة في أولها أو آخرها بين هذه الأجزاء.</div>`}`;
+    $("#mpPrev").innerHTML=ng?`<div class="muted" style="margin:4px 4px 8px">معاينة أول المجموعات:</div><div class="mpw">${[...R.O,...R.E].slice(0,4).map((g,k)=>mpCard(g,k+1)).join("")}</div>`:"";
+    if($("#mpGo"))$("#mpGo").onclick=()=>mpPrint(R,c)};
+  $("#mpJ").querySelectorAll("button").forEach(b=>b.onclick=()=>{b.classList.toggle("on");save()});
+  main.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const q=b.dataset.q?b.dataset.q.split(",").map(Number):[];$("#mpJ").querySelectorAll("button").forEach(x=>x.classList.toggle("on",q.includes(+x.dataset.j)));save()});
+  ["#mpS","#mpO","#mpE"].forEach(s=>$(s).onchange=save);upd()}
+function mpPrint(R,c){let n=0;const sec=(t,L,brk)=>L.length?`<div class="mpsec${brk?" brk":""}">${t}</div>`+L.map(g=>mpCard(g,++n)).join(""):"";
+  $("#printArea").innerHTML=`<div class="mpcov"><img src="logo.svg" alt=""><div class="mpbs">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><h1>الآيات المتشابهات</h1><div class="mpst">في ${mpJuzTxt(c.j)}${c.ss?" (من أول السور)":""}</div>
+   <div class="mpleg"><b>كيف تقرأ الصفحات؟</b><br>١ - اللون الرمادي: الجزء المشترك بين المواضع.<br>٢ - <b style="color:#8e1f2b">اللون الغامق الملوّن</b>: الجزء المختلف، ولكل سورة لونها.<br>٣ - المربع الجانبي: اسم السورة ورقم الآية.<br>٤ - العنوان الأخضر: اللفظ المشترك الذي يجمع المواضع.<br>٥ - الآية التي تتكرر بحروفها تُكتب مرة واحدة، وتحتها مواضعها.</div>
+   <div class="mpcn">${c.o?`${AR(R.O.length)} مجموعة في أوائل الآيات`:""}${c.o&&c.e?" · ":""}${c.e?`${AR(R.E.length)} مجموعة في أواخر الآيات`:""}<br>كل الآيات التي تتشابه بداياتها أو خواتيمها بين هذه الأجزاء فقط</div>
+   <div class="mpft">من تطبيق «الجامع لعلوم القرآن» · الرسم العثماني برواية حفص عن عاصم<br>${location.origin+location.pathname}</div></div>
+   <div class="mpw">${sec("أوائل الآيات المتشابهة",R.O,false)}${sec("أواخر الآيات المتشابهة",R.E,R.O.length>0)}</div>`;
+  document.body.classList.add("mpPrinting");
+  window.onafterprint=()=>{$("#printArea").innerHTML="";document.body.classList.remove("mpPrinting");window.onafterprint=null};
+  if(navigator.standalone)toast("إذا لم تظهر نافذة الطباعة على آيفون، افتح الرابط في سفاري ثم اطبع من هناك");else toast("اختر «حفظ بصيغة PDF» أو الطابعة");
+  setTimeout(()=>{try{window.print()}catch(e){toast("الطباعة غير متاحة هنا")}},300)}
 function printGroups(list){if(!list||!list.length){toast("لا توجد نتائج للطباعة");return}
   const items=list.slice(0,400).map(g=>{const src=tok(g.s),sw=src.filter(isWord).map(norm),all=new Array(sw.length).fill(true);
     const ms=g.m.map(m=>{const t=tok(m),[ca,cb]=lcs(sw,t.filter(isWord).map(norm));ca.forEach((c,k)=>{if(!c)all[k]=false});return {m,t,cb}});

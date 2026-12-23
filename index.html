@@ -122,6 +122,7 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .pgrec{background:var(--srcbg);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:14.5px;line-height:1.8}
 .paper{background:var(--srcbg);border-radius:12px;padding:8px 12px;margin:8px 0}.paper .q{font-size:calc(var(--qsize) * .85);line-height:2}
 .qw{font-family:"AmiriQuran","Amiri",serif;font-size:1.18em;line-height:1.6;font-weight:400}
+.asbc .asbr{color:var(--em);font:700 15px "Plex"}.asbtag{font:600 11.5px "Plex";background:var(--em);color:#fff;border-radius:20px;padding:1px 10px}.asbq{font-size:21px;line-height:2.1;margin:8px 0;padding:8px 10px;background:#eef6f3;color:#1d2725;border-radius:10px}.asbh{font:700 14px "Plex";color:#9a7a30;margin-top:6px}.asbt{font:400 15.5px/1.95 "Plex";margin:4px 0}.asbsrc{font:400 12.5px/1.8 "Plex";color:var(--mut,#777);background:#faf6ea;border-radius:8px;padding:4px 10px}.asbbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
 .nskbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.nskl{display:inline-block;font:600 12.5px "Plex";padding:2px 10px;border-radius:20px;margin-left:6px;color:#fff}.nskl.m{background:var(--em)}.nskl.n{background:#b5651d}.nskl.q{background:#6b5b95}.nskt{font:400 15px/1.9 "Plex";margin:6px 0}
 .fw{border-radius:6px;transition:background .12s}.fw.cw{background:var(--em);color:#fff;box-shadow:0 0 0 2px var(--em)}#player button#pFlw{font:700 12px "Plex";width:48px}#player button#pFlw.on{background:var(--gold);color:#3b2a06}.fwl button.on{background:var(--em);color:#fff}.fwl button.wdone{background:rgba(19,120,107,.18)}
 .lshb{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:6px 14px;font-size:14px}.lshb svg{width:18px;height:18px}
@@ -777,6 +778,32 @@ const NSK_L={m:"محكمة عند ابن الجوزي",n:"ذكر ابن الجو
 const NSK_SRC=`من كتاب «المصفّى بأكفّ أهل الرسوخ من علم الناسخ والمنسوخ» لابن الجوزي (ت ٥٩٧هـ).`;
 let NSK_AT=null;
 async function nskLoad(){if(!window.NSK)await loadJS("nasikh.js","NSK");if(!window.NSK)return false;if(!NSK_AT){NSK_AT={};NSK.forEach(([i,v,t])=>(NSK_AT[i]=NSK_AT[i]||[]).push([v,t]))}return true}
+/* ---------- أسباب النزول (معاينة — عينة من «الصحيح المسند من أسباب النزول» للوادعي) ---------- */
+const ASB_SRC="المصدر: «الصحيح المسند من أسباب النزول» للشيخ مقبل بن هادي الوادعي، وقد اقتصر فيه على ما صحّ سنده من أسباب النزول.";
+const ASB=[
+ {s:80,a:1,b:2,sum:"جاء الصحابي الأعمى عبد الله ابن أم مكتوم إلى النبي ﷺ يقول: أرشدني. وكان عند النبي ﷺ رجل من كبار المشركين يدعوه ويرجو إسلامه، فأعرض عن ابن أم مكتوم وأقبل على الآخر، فنزلت.",src:"رواه الترمذي عن عائشة رضي الله عنها وقال: حسن غريب، ورواه ابن حبان والحاكم وصححه على شرط الشيخين."},
+ {s:93,a:1,b:3,sum:"مرض النبي ﷺ فلم يقم للتهجد ليلة أو ليلتين، فقالت امرأة من المشركين: ما أرى صاحبك إلا قد تركك، فأنزل الله: ﴿وَالضُّحَى ۝ وَاللَّيْلِ إِذَا سَجَى ۝ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَى﴾.",src:"رواه البخاري ومسلم عن جندب بن عبد الله البجلي رضي الله عنه."},
+ {s:111,a:1,b:5,sum:"لما نزل ﴿وَأَنذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ﴾ صعد النبي ﷺ على جبل الصفا ونادى بطون قريش، فلما اجتمعوا قال: أرأيتم لو أخبرتكم أن خيلاً بالوادي تريد أن تغير عليكم أكنتم مصدّقيّ؟ قالوا: ما جربنا عليك إلا صدقاً. قال: فإني نذير لكم بين يدي عذاب شديد. فقال أبو لهب: تباً لك، ألهذا جمعتنا؟ فنزلت السورة.",src:"رواه البخاري ومسلم عن ابن عباس رضي الله عنهما."}
+];
+const ASB_AT={};ASB.forEach((e,k)=>{for(let x=e.a;x<=e.b;x++)(ASB_AT[STARTS[e.s-1]+x-1]=ASB_AT[STARTS[e.s-1]+x-1]||[]).push(k)});
+const asbRef=e=>`${NAMES[e.s-1]} ${e.a===e.b?AR(e.a):AR(e.a)+"–"+AR(e.b)}`;
+const asbCard=(e,k)=>`<div class="card asbc"><div class="row" style="justify-content:space-between;align-items:center"><b class="asbr">سورة ${asbRef(e)}</b><span class="asbtag">صحيح</span></div>
+  <div class="q asbq">${Array.from({length:e.b-e.a+1},(_,x)=>STARTS[e.s-1]+e.a-1+x).map(i=>TEXT[i]+` <span class="ano">﴿${AR(AYA_OF[i])}﴾</span>`).join(" ")}</div>
+  <div class="asbh">سبب النزول</div><div class="asbt">${e.sum}</div><div class="asbsrc">📚 ${e.src}</div>
+  <button class="btn light" data-ao="${STARTS[e.s-1]+e.a-1}" style="margin-top:8px">افتحها في المصحف</button></div>`;
+function viewAsb(){setHead("أسباب النزول",true);setShare("أسباب نزول الآيات، مما صحّ سنده فقط — من تطبيق الجامع لعلوم القرآن","#v=asb");stack=[()=>go("lessons")];window.scrollTo(0,0);
+  main.innerHTML=`<div class="card"><div class="ctitle">أسباب النزول</div>
+  <div class="tfsbox"><b>سبب النزول:</b> ما نزلت الآية أو الآيات بسببه، من حادثة وقعت أو سؤال وُجّه إلى النبي ﷺ، أيامَ وقوعه.</div>
+  <div class="muted" style="line-height:1.9"><b>فائدته:</b> يعين على فهم الآية، ويدفع ما قد يُتوهَّم فيها. <b>وأكثر القرآن نزل ابتداءً</b> بلا سبب.<br><b>والعبرة بعموم اللفظ لا بخصوص السبب:</b> فالآية حكمها عام وإن نزلت في رجل بعينه.</div>
+  <div class="muted" style="font-size:12.5px;margin-top:8px">${ASB_SRC}</div></div>
+  <input class="search" id="asbS" placeholder="ابحث باسم السورة أو بكلمة…" inputmode="search"><div id="asbL" style="margin-top:8px"></div>`+FOOT();
+  const draw=()=>{const q=($("#asbS").value||"").trim();$("#asbL").innerHTML=ASB.map((e,k)=>(!q||(NAMES[e.s-1]+e.sum).includes(q))?asbCard(e,k):"").join("")||`<div class="card muted">لا نتائج.</div>`;
+    main.querySelectorAll("[data-ao]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ao;setTab("mushaf");openPage(pageOf(i),i)})};
+  $("#asbS").oninput=draw;draw()}
+function asbAppend(i){const L=ASB_AT[i];if(!L)return;const sh=$("#sheet");if(!sh||sh.classList.contains("hidden")||sh.querySelector(".asbbox"))return;
+  const box=document.createElement("div");box.className="asbbox";box.innerHTML=`<div class="simh"><b>سبب النزول</b></div>`+L.map(k=>`<div class="asbt">${ASB[k].sum}</div><div class="asbsrc">📚 ${ASB[k].src}</div>`).join("")+`<button class="btn light" id="asbAll" style="margin-top:6px">كل أسباب النزول</button>`;
+  const rows=sh.querySelectorAll(":scope > .row");const last=rows[rows.length-1];if(last)sh.insertBefore(box,last);else sh.appendChild(box);
+  $("#asbAll").onclick=()=>{closeSheet();setTab("lessons");viewAsb()}}
 async function nskAppend(i){if(!await nskLoad())return;const L=NSK_AT[i];if(!L)return;const sh=$("#sheet");if(!sh||sh.classList.contains("hidden")||sh.querySelector(".nskbox"))return;
   const box=document.createElement("div");box.className="nskbox";box.innerHTML=`<div class="simh"><b>الناسخ والمنسوخ</b></div>`+L.map(([v,t])=>`<span class="nskl ${v}">${NSK_L[v]}</span><div class="nskt">${qwrap(t)}</div>`).join("")+`<div class="muted" style="font-size:12.5px">${NSK_SRC}</div><button class="btn light" id="nskAll" style="margin-top:6px">كل الآيات التي قيل بنسخها</button>`;
   const rows=sh.querySelectorAll(":scope > .row");const last=rows[rows.length-1];if(last)sh.insertBefore(box,last);else sh.appendChild(box);
@@ -812,7 +839,7 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   ${QRA.riw.map((R,k)=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${AR(k+1)}</span><span><b>رواية ${R.n}</b><small>${R.id==="hafs"?"الرواية المعروضة في المصحف · للمقارنة":AR(R.usul.length)+" أصلاً · "+AR(R.farsh.length)+" أمثلة من الفرش · استماع"}</small></span></button>`).join("")}
   <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`:""}
   <div class="lsec">علوم القرآن</div>
-  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button>
+  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button><button class="litem" id="toAsb"><span class="ln">٢</span><span><b>أسباب النزول</b><small>ما نزلت الآية بسببه، مما صحّ سنده فقط</small></span></button>
   <div class="lsec">المتون</div>
   <button class="litem" id="toPoem"><span class="ln">١</span><span><b>منظومة السخاوي «هداية المرتاب»</b><small>في متشابه القرآن · ${AR(PO.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toTuhfa"><span class="ln">٢</span><span><b>متن «تحفة الأطفال» للجمزوري</b><small>في التجويد · ${AR(LES.tuhfa.verses.length)} بيتاً</small></span></button>
@@ -820,7 +847,7 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   ${FOOT()}`;
   main.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.l.split(":");openLesson(k,id)});
   main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));if($("#toCmp"))$("#toCmp").onclick=viewQCmp;
-  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht();$("#toNsk").onclick=viewNsk}
+  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht();$("#toNsk").onclick=viewNsk;$("#toAsb").onclick=viewAsb}
 function tuhfaHTML(from,to){const T=LES.tuhfa;let h="",hi=0;for(let i=from;i<to;i++){
     T.heads.forEach(([p,t])=>{if(p===i&&to-from>12)h+=`<div class="bab">${t}</div>`});
     const v=T.verses[i];h+=`<div class="bayt"><span class="n">${AR(i+1)}</span><span>${v.a}</span><span class="h2">${v.b}</span></div>`}
@@ -898,6 +925,7 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
     if(v==="mid"){setTab("index");viewMid();return true}
     if(v==="offline"){setTab("home");viewOffline();return true}
     if(v==="nsk"){setTab("lessons");viewNsk();return true}
+    if(v==="asb"){setTab("lessons");viewAsb();return true}
     if(v==="sht"){setTab("lessons");loadJS("lessons.js","LES").then(()=>viewSht());return true}
     if(v==="qcmp"){setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA)viewQCmp();else go("lessons")});return true}
     if(v==="quiz"){const sc=p.get("sec");if(SECN[sc]){QCFG.sec=sc;const l=n("lv");if(l>=1&&l<=LVN[sc].length)QCFG.lv[sc]=l;ls.set("qcfg",QCFG)}go("quiz");return true}
@@ -2211,7 +2239,7 @@ async function toggleTf(b){const i=+b.dataset.tf,c=b.closest(".cmp");if(c){const
 async function showTafsir(i){await loadJS("tafsir.js","TFS");if(!window.TFS){toast("تعذّر تحميل التفسير، تأكد من الاتصال بالإنترنت أول مرة");return}
   SHEET_SHR={t:`﴿${TEXT[i]}﴾ [${ref(i)}]\n\nالمعنى: ${TFS[i]}\n(التفسير الميسّر)`,h:`#a=${i+1}`};openSheet(`<h3>${ref(i)}</h3><div class="q">${TEXT[i]}</div><div class="tfsbox"><b>المعنى:</b> ${TFS[i]}</div><div class="muted" style="font-size:12.5px">من «التفسير الميسّر» — مجمع الملك فهد لطباعة المصحف الشريف.</div>
   <div class="row" style="margin-top:10px"><button class="btn" id="tpl">▶ استمع</button><button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
-  $("#tpl").onclick=()=>playFrom(i,true);simAppend(i);nskAppend(i)}
+  $("#tpl").onclick=()=>playFrom(i,true);simAppend(i);asbAppend(i);nskAppend(i)}
 
 
 /* ---------- المنظومة ---------- */

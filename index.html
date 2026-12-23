@@ -518,7 +518,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.23.0";
+const VERSION="3.23.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -1569,18 +1569,97 @@ function viewMPdf(){setHead("اطبع متشابهات أجزائك",true);setSh
    <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn light" data-q="29">جزء عمّ</button><button class="btn light" data-q="28,29">تبارك وعمّ</button><button class="btn light" data-q="26,27,28,29">آخر ٤ أجزاء</button><button class="btn light" data-q="">مسح</button></div>
    <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="mpS" ${C.ss?"checked":""}> ابدأ من أول السورة إذا بدأ الجزء في وسطها</label><div class="muted" style="font-size:13px">مثلاً: الجزء ٢٧ يبدأ من الآية ٣١ من الذاريات، فتدخل سورة الذاريات كلها.</div></div>
   <div class="card"><div class="ctitle">٢. نوع التشابه</div><label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="mpO" ${C.o?"checked":""}> أوائل الآيات</label><label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="mpE" ${C.e?"checked":""}> أواخر الآيات</label></div>
-  <div class="card" id="mpSum"></div><div id="mpPrev"></div>`+FOOT();
+  <div class="card" id="mpSum"></div><div id="mpOut"></div><div id="mpPrev"></div>`+FOOT();
   const save=()=>{MPC={j:[...$("#mpJ").querySelectorAll(".on")].map(b=>+b.dataset.j),ss:$("#mpS").checked,o:$("#mpO").checked,e:$("#mpE").checked};ls.set("mpc",MPC);upd()};
   let R=null;const upd=()=>{const c=MPC;if(!c.j.length||(!c.o&&!c.e)){$("#mpSum").innerHTML=`<div class="muted">${c.j.length?"اختر نوع التشابه.":"اختر جزءاً واحداً على الأقل."}</div>`;$("#mpPrev").innerHTML="";R=null;return}
     R=mpBuild(c);const ng=R.O.length+R.E.length,pages=Math.max(1,Math.round(R.rows/9.5));
     $("#mpSum").innerHTML=`<div class="ctitle">٣. ملفك</div><div><b>${mpJuzTxt(c.j)}</b>${c.ss?" (من أول السور)":""}</div>
      <div class="muted" style="margin:4px 0 8px">${c.o?`${AR(R.O.length)} مجموعة في أوائل الآيات`:""}${c.o&&c.e?" · ":""}${c.e?`${AR(R.E.length)} مجموعة في أواخر الآيات`:""} · ${AR(R.rows)} آية · نحو ${AR(pages)} صفحة</div>
-     ${ng?`<button class="btn gold" id="mpGo" style="width:100%">🖨 اطبع / احفظ PDF</button><div class="muted" style="font-size:12.5px;margin-top:6px">في نافذة الطباعة اختر «حفظ بصيغة PDF» أو الطابعة.${pages>150?" الملف كبير، وقد تتأخر نافذة الطباعة قليلاً.":""}</div>`:`<div class="muted">لا توجد آيات متشابهة في أولها أو آخرها بين هذه الأجزاء.</div>`}`;
+     ${ng?`<button class="btn gold" id="mpGo" style="width:100%">🖨 أنشئ ملف PDF</button><div class="muted" style="font-size:12.5px;margin-top:6px">يُنشأ الملف داخل التطبيق، ثم تحفظه أو ترسله أو تطبعه.${pages>150?" الملف كبير، وقد يستغرق إنشاؤه دقيقة أو أكثر.":""}</div>`:`<div class="muted">لا توجد آيات متشابهة في أولها أو آخرها بين هذه الأجزاء.</div>`}`;
     $("#mpPrev").innerHTML=ng?`<div class="muted" style="margin:4px 4px 8px">معاينة أول المجموعات:</div><div class="mpw">${[...R.O,...R.E].slice(0,4).map((g,k)=>mpCard(g,k+1)).join("")}</div>`:"";
-    if($("#mpGo"))$("#mpGo").onclick=()=>mpPrint(R,c)};
+    $("#mpOut").innerHTML="";if($("#mpGo"))$("#mpGo").onclick=()=>mpPdfFlow(R,c)};
   $("#mpJ").querySelectorAll("button").forEach(b=>b.onclick=()=>{b.classList.toggle("on");save()});
   main.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const q=b.dataset.q?b.dataset.q.split(",").map(Number):[];$("#mpJ").querySelectorAll("button").forEach(x=>x.classList.toggle("on",q.includes(+x.dataset.j)));save()});
   ["#mpS","#mpO","#mpE"].forEach(s=>$(s).onchange=save);upd()}
+/* ملف PDF يُبنى داخل التطبيق (يعمل على آيفون بلا سفاري): كل صفحة تُرسم على لوحة ثم تُجمع الصفحات في ملف PDF */
+async function mpMakePdf(R,c,prog){
+  const W=1190,H=1684,M=56,IW=W-2*M,pages=[];
+  await Promise.all(["400 30px Amiri","700 30px Amiri","400 24px AmiriQuran","700 30px Kufi","400 20px Plex","500 20px Plex","700 20px Plex"].map(f=>document.fonts.load(f,"بسم").catch(()=>{})));
+  const logo=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src="logo.svg"});
+  let cv,x,y,pn=0;
+  const page=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");try{x.direction="rtl"}catch(e){}x.textAlign="left";x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="alphabetic";pn++;y=M};
+  const foot=()=>{if(pn>1){x.font="400 17px Plex";x.fillStyle="#9a9a9a";x.textAlign="center";x.fillText(AR(pn),W/2,H-24);x.textAlign="left"}pages.push(cv)};
+  const rr=(X,Y,w,h,r,fill,stroke,lw)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke()}};
+  // تخطيط كلمات من اليمين إلى اليسار: كل كلمة تُرسم وحدها
+  const lay=(words,maxW)=>{const lines=[[]];let w=0;words.forEach(o=>{x.font=o.f;const ww=x.measureText(o.t).width,sp=x.measureText(" ").width;if(w&&w+ww>maxW){lines.push([]);w=0}lines[lines.length-1].push({...o,w:ww});w+=ww+sp});return lines};
+  const drawLines=(lines,xr,y0,lh,center)=>{lines.forEach((L,i)=>{let tw=0;L.forEach(o=>{x.font=o.f;tw+=o.w+x.measureText(" ").width});let cx=center?xr-(center-tw)/2:xr;L.forEach(o=>{x.font=o.f;x.fillStyle=o.c;x.fillText(o.t,cx-o.w,y0+i*lh);cx-=o.w+x.measureText(" ").width})})};
+  const txt=(s,f,c)=>s.split(" ").filter(Boolean).map(t=>({t,f,c}));
+  // الغلاف
+  page();rr(M-20,M-20,IW+40,H-2*M+40,22,"#fdf8ec","#b8913a",5);rr(M-8,M-8,IW+16,H-2*M+16,16,null,"#d9c08a",1.5);
+  let cy=330;if(logo){x.drawImage(logo,W/2-80,cy-140,160,160)}cy+=90;
+  const cl=(s,f,c,lh,mw)=>{const L=lay(txt(s,f,c),mw||IW-120);drawLines(L,W-M-60,cy,lh,IW-120);cy+=L.length*lh};
+  cl("بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","400 40px AmiriQuran","#0f5c52",70);cy+=30;
+  cl("الآيات المتشابهات","700 72px Amiri","#0f5c52",100);
+  cl("في "+mpJuzTxt(c.j)+(c.ss?" — من أول السور":""),"400 34px Amiri","#9a7a30",56);cy+=40;
+  const legH=360;rr(M+110,cy,IW-220,legH,18,"#fff","#0f5c52",2.5);let ly=cy+58;
+  const legL=[["كيف تقرأ الصفحات؟","700 26px Plex","#0f5c52"],["١ - اللون الرمادي: الجزء المشترك بين المواضع.","400 23px Plex","#333"],["٢ - اللون الغامق الملوّن: الجزء المختلف، ولكل سورة لونها.","400 23px Plex","#8e1f2b"],["٣ - المربع الجانبي: اسم السورة ورقم الآية.","400 23px Plex","#333"],["٤ - العنوان الأخضر: اللفظ المشترك الذي يجمع المواضع.","400 23px Plex","#333"],["٥ - الآية التي تتكرر بحروفها تُكتب مرة واحدة، وتحتها مواضعها.","400 23px Plex","#333"]];
+  legL.forEach(([s,f,c2],i)=>{const L=lay(txt(s,f,c2),IW-300);drawLines(L,W-M-150,ly,48,i?0:IW-300);ly+=L.length*52});cy+=legH+70;
+  cl([c.o?AR(R.O.length)+" مجموعة في أوائل الآيات":"",c.e?AR(R.E.length)+" مجموعة في أواخر الآيات":""].filter(Boolean).join(" · "),"400 24px Plex","#666",40);
+  cl("كل الآيات التي تتشابه بداياتها أو خواتيمها بين هذه الأجزاء فقط","400 22px Plex","#777",40);cy+=40;
+  cl("من تطبيق «الجامع لعلوم القرآن» · الرسم العثماني برواية حفص عن عاصم","400 19px Plex","#999",34);
+  x.font="400 19px Plex";x.fillStyle="#999";x.textAlign="center";try{x.direction="ltr"}catch(e){}x.fillText(location.host+location.pathname,W/2,cy+6);try{x.direction="rtl"}catch(e){}x.textAlign="left";foot();
+  // المحتوى
+  page();let n=0;const LH=58,TF="400 33px Amiri",BF="700 33px Amiri",SBW=170;
+  const cnt=k=>k===2?"موضعان":k<=10?`${AR(k)} مواضع`:`${AR(k)} موضعاً`;
+  const sect=(t,brk)=>{if(brk&&y>M){foot();page()}x.font="700 34px Kufi";x.fillStyle="#9a7a30";x.textAlign="center";x.fillText(t,W/2,y+40);x.textAlign="left";x.fillStyle="#d9c08a";x.fillRect(M+40,y+62,IW-80,2.5);y+=92};
+  const head=(g,num,cont)=>{const hh=78;rr(M,y,IW,hh,0,"#0f5c52");x.beginPath();x.arc(W-M-44,y+hh/2,24,0,7);x.fillStyle="#f2cd6b";x.fill();x.font="700 22px Plex";x.fillStyle="#0f5c52";x.textAlign="center";x.fillText(AR(num),W-M-44,y+hh/2+8);x.textAlign="left";
+    const ct=cnt(g.rows.length)+(cont?" — تابع":"");x.font="400 19px Plex";const cw=x.measureText(ct).width+32;rr(M+20,y+hh/2-17,cw,34,17,"#e9f2ef");x.fillStyle="#0f5c52";x.fillText(ct,M+36,y+hh/2+7);
+    const L=lay(txt(g.t,"700 36px Amiri","#fff"),IW-cw-140);drawLines([L[0]],W-M-84,y+hh/2+13,0);y+=hh};
+  const card=(g)=>{n++;const CM={},col=s=>{if(!(s in CM))CM[s]=MP_PAL[Object.keys(CM).length%MP_PAL.length];return CM[s]};
+    const rows=[];
+    if(g.ident){const r=g.rows[0];const L=lay(txt(r.pre+r.tk.join(" ")+r.post,TF,"#6d7371"),IW-60);
+      const chips=g.rows.map(q=>{const [fg,bg]=col(SURA_OF[q.i]);return {t:NAMES[SURA_OF[q.i]]+" "+AR(AYA_OF[q.i]),fg,bg}});
+      x.font="500 19px Plex";let cx=0,cl2=1;chips.forEach(ch=>{ch.w=x.measureText(ch.t).width+24;if(cx+ch.w>IW-60){cl2++;cx=0}cx+=ch.w+10});
+      rows.push({h:L.length*LH+40+cl2*44+16,draw:(y0)=>{drawLines(L,W-M-30,y0+46,LH);let yy=y0+46+(L.length-1)*LH+40;x.font="400 19px Plex";x.fillStyle="#666";const lb=lay(txt("آية تتكرر بنفس اللفظ في:","400 19px Plex","#666"),IW);drawLines(lb,W-M-30,yy,0);yy+=16;
+        let cx2=W-M-30;chips.forEach(ch=>{if(cx2-ch.w<M+30){cx2=W-M-30;yy+=44}rr(cx2-ch.w,yy,ch.w,34,9,ch.bg,ch.fg,1.5);x.font="500 19px Plex";x.fillStyle=ch.fg;const L2=lay(txt(ch.t,"500 19px Plex",ch.fg),999);drawLines(L2,cx2-12,yy+24,0);cx2-=ch.w+10})}})}
+    else g.rows.forEach(r=>{const [fg,bg]=col(SURA_OF[r.i]);let k=0;const ws=[];if(r.pre)ws.push({t:"…",f:TF,c:"#6d7371"});
+      r.tk.forEach(t=>{if(!isWord(t)){ws.push({t,f:"400 24px AmiriQuran",c:"#b8913a"});return}ws.push(r.c[k++]?{t,f:TF,c:"#6d7371"}:{t,f:BF,c:fg})});if(r.post)ws.push({t:"…",f:TF,c:"#6d7371"});
+      const L=lay(ws,IW-SBW-60);const h=Math.max(L.length*LH+26,96);
+      rows.push({h,draw:(y0)=>{drawLines(L,W-M-24,y0+(h-L.length*LH)/2+LH*0.72,LH);rr(M+18,y0+h/2-38,SBW-10,76,10,bg,fg,2);
+        const a=lay(txt("سورة "+NAMES[SURA_OF[r.i]],"700 20px Plex",fg),SBW-20);drawLines([a[0]],M+8+SBW,y0+h/2-6,0,SBW-10);
+        const b2=lay(txt("الآية "+AR(AYA_OF[r.i]),"400 18px Plex",fg),SBW);drawLines(b2,M+8+SBW,y0+h/2+26,0,SBW-10)}})});
+    const total=78+rows.reduce((t,r)=>t+r.h,0)+14;if(y+Math.min(total,78+rows[0].h+14)>H-M-20||(total<H-2*M&&y+total>H-M-20)){foot();page()}
+    let top=y;head(g,n,false);
+    rows.forEach((r,i)=>{if(y+r.h>H-M-20){rr(M,top,IW,y-top,0,null,"#d6e3df",2);foot();page();top=y;head(g,n,true)}x.fillStyle="#fff";x.fillRect(M,y,IW,r.h);if(i){x.fillStyle="#edf1ef";x.fillRect(M+10,y,IW-20,1.5)}r.draw(y);y+=r.h});
+    rr(M,top,IW,y-top,0,null,"#d6e3df",2);y+=22};
+  if(R.O.length){sect("أوائل الآيات المتشابهة",false);for(let i=0;i<R.O.length;i++){card(R.O[i]);if(i%20===19){prog&&prog(i,R.O.length+R.E.length);await new Promise(r=>setTimeout(r,0))}}}
+  if(R.E.length){sect("أواخر الآيات المتشابهة",true);for(let i=0;i<R.E.length;i++){card(R.E[i]);if(i%20===19){prog&&prog(R.O.length+i,R.O.length+R.E.length);await new Promise(r=>setTimeout(r,0))}}}
+  foot();
+  // تجميع ملف PDF من صور الصفحات
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
+  const objs=[];const N=pages.length;put("%PDF-1.4\n");put(new Uint8Array([37,226,227,207,211,10]));
+  const obj=(id,body,stream)=>{offs[id]=len;put(`${id} 0 obj\n`);if(stream){put(body);put(stream);put("\nendstream\nendobj\n")}else put(body+"\nendobj\n")};
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Count ${N} /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(" ")}] >>`);
+  for(let i=0;i<N;i++){const blob=await new Promise(r=>pages[i].toBlob(r,"image/jpeg",0.76));const jb=new Uint8Array(await blob.arrayBuffer());pages[i].width=1;pages[i].height=1;
+    const p=3+i*3,cs=`q 595.28 0 0 841.89 0 0 cm /Im0 Do Q`;
+    obj(p,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${p+1} 0 R >> >> /Contents ${p+2} 0 R >>`);
+    obj(p+1,`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jb.length} >>\nstream\n`,jb);
+    obj(p+2,`<< /Length ${cs.length} >>\nstream\n`,enc.encode(cs));
+    if(i%10===9){prog&&prog(-1,i/N);await new Promise(r=>setTimeout(r,0))}}
+  const xref=len,tot=3+N*3;put(`xref\n0 ${tot}\n0000000000 65535 f \n`+Array.from({length:tot-1},(_,k)=>String(offs[k+1]).padStart(10,"0")+" 00000 n \n").join(""));
+  put(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return {blob:new Blob(parts,{type:"application/pdf"}),pages:N}}
+async function mpPdfFlow(R,c){const box=$("#mpSum");const btn=$("#mpGo");if(btn){btn.disabled=true;btn.textContent="⏳ جارٍ إنشاء الملف…"}
+  try{const {blob,pages}=await mpMakePdf(R,c,(i,t)=>{if(btn)btn.textContent=i<0?`⏳ تجميع الصفحات ${AR(Math.round(t*100))}٪`:`⏳ جارٍ رسم الصفحات ${AR(Math.round(i*100/t))}٪`});
+    const name=`المتشابهات - ${mpJuzTxt(c.j)}.pdf`.replace(/[\\/:*?"<>|]/g,"-");const file=new File([blob],name,{type:"application/pdf"});const url=URL.createObjectURL(blob);
+    const can=navigator.canShare&&navigator.canShare({files:[file]});
+    $("#mpOut").innerHTML=`<div class="card"><div class="ctitle">✓ ملفك جاهز</div><div class="muted">${AR(pages)} صفحة · ${AR(Math.max(1,Math.round(blob.size/1048576)))} ميجابايت</div>
+      ${can?`<button class="btn gold" id="mpShare" style="width:100%;margin-top:8px">📤 احفظه أو أرسله أو اطبعه</button><div class="muted" style="font-size:12.5px;margin-top:4px">من القائمة اختر «حفظ في الملفات» أو واتساب أو «طباعة».</div>`:""}
+      <a class="btn ${can?"light":"gold"}" id="mpDl" href="${url}" download="${name}" style="width:100%;margin-top:8px;display:block;text-align:center;text-decoration:none">⬇ تنزيل الملف</a></div>`;
+    if(can)$("#mpShare").onclick=()=>navigator.share({files:[file],title:name}).catch(()=>{});
+    $("#mpOut").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){toast("تعذّر إنشاء الملف على هذا الجهاز");console.error(e)}
+  if(btn){btn.disabled=false;btn.textContent="🖨 أنشئ ملف PDF"}}
 function mpPrint(R,c){let n=0;const sec=(t,L,brk)=>L.length?`<div class="mpsec${brk?" brk":""}">${t}</div>`+L.map(g=>mpCard(g,++n)).join(""):"";
   $("#printArea").innerHTML=`<div class="mpcov"><img src="logo.svg" alt=""><div class="mpbs">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><h1>الآيات المتشابهات</h1><div class="mpst">في ${mpJuzTxt(c.j)}${c.ss?" (من أول السور)":""}</div>
    <div class="mpleg"><b>كيف تقرأ الصفحات؟</b><br>١ - اللون الرمادي: الجزء المشترك بين المواضع.<br>٢ - <b style="color:#8e1f2b">اللون الغامق الملوّن</b>: الجزء المختلف، ولكل سورة لونها.<br>٣ - المربع الجانبي: اسم السورة ورقم الآية.<br>٤ - العنوان الأخضر: اللفظ المشترك الذي يجمع المواضع.<br>٥ - الآية التي تتكرر بحروفها تُكتب مرة واحدة، وتحتها مواضعها.</div>

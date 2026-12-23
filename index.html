@@ -122,7 +122,7 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .pgrec{background:var(--srcbg);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:14.5px;line-height:1.8}
 .paper{background:var(--srcbg);border-radius:12px;padding:8px 12px;margin:8px 0}.paper .q{font-size:calc(var(--qsize) * .85);line-height:2}
 .qw{font-family:"AmiriQuran","Amiri",serif;font-size:1.18em;line-height:1.6;font-weight:400}
-.asbc .asbr{color:var(--em);font:700 15px "Plex"}.asbtag{font:600 11.5px "Plex";background:var(--em);color:#fff;border-radius:20px;padding:1px 10px}.asbq{font-size:21px;line-height:2.1;margin:8px 0;padding:8px 10px;background:#eef6f3;color:#1d2725;border-radius:10px}.asbh{font:700 14px "Plex";color:#9a7a30;margin-top:6px}.asbt{font:400 15.5px/1.95 "Plex";margin:4px 0}.asbsrc{font:400 12.5px/1.8 "Plex";color:var(--mut,#777);background:#faf6ea;border-radius:8px;padding:4px 10px}.asbbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.asbc .asbr{color:var(--em);font:700 14.5px "Plex"}.asbtag{font:600 11.5px "Plex";background:var(--em);color:#fff;border-radius:20px;padding:1px 10px;white-space:nowrap}.asbq{font-size:21px;line-height:2.1;margin:8px 0;padding:8px 10px;background:#eef6f3;color:#1d2725;border-radius:10px}.asbh{font:700 14px "Plex";color:#9a7a30;margin-top:6px}.asbt{font:400 15px/1.95 "Plex";margin:4px 0}.asbt.sm{font-size:13.5px;color:#555}.asbv{font-family:"AmiriQuran",serif;color:var(--em);font-size:1.08em}.asbp{color:#7a4b12}.asbd{margin-top:6px;background:#faf6ea;border-radius:8px;padding:4px 10px}.asbd summary{font:600 13px "Plex";color:#8a6a24;cursor:pointer;padding:4px 0}.asbbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.asbhr{border:0;border-top:1px dashed var(--line);margin:8px 0}.shead[data-sn]{cursor:pointer}.shi{font-style:normal;font-size:13px;opacity:.75;margin-right:6px;vertical-align:middle}.snmk{font:500 13px "Plex";color:#9a7a30;margin-bottom:6px}.snrow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:#fffdf7}.snn{font:700 16px "Plex";color:var(--em);display:flex;justify-content:space-between;align-items:center;gap:8px}.sntag{font:600 11px "Plex";border-radius:20px;padding:1px 9px;color:#fff;white-space:nowrap}.sntag.t{background:var(--em)}.sntag.j{background:#9a7a30}.snw{font:400 14.5px/1.9 "Plex";margin-top:4px}.snc summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.snc summary small{margin-right:auto;color:#888;font:400 12px "Plex"}.snc summary .ln{min-width:30px}
 .nskbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.nskl{display:inline-block;font:600 12.5px "Plex";padding:2px 10px;border-radius:20px;margin-left:6px;color:#fff}.nskl.m{background:var(--em)}.nskl.n{background:#b5651d}.nskl.q{background:#6b5b95}.nskt{font:400 15px/1.9 "Plex";margin:6px 0}
 .fw{border-radius:6px;transition:background .12s}.fw.cw{background:var(--em);color:#fff;box-shadow:0 0 0 2px var(--em)}#player button#pFlw{font:700 12px "Plex";width:48px}#player button#pFlw.on{background:var(--gold);color:#3b2a06}.fwl button.on{background:var(--em);color:#fff}.fwl button.wdone{background:rgba(19,120,107,.18)}
 .lshb{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:6px 14px;font-size:14px}.lshb svg{width:18px;height:18px}
@@ -519,7 +519,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.23.1";
+const VERSION="3.24.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -778,32 +778,53 @@ const NSK_L={m:"محكمة عند ابن الجوزي",n:"ذكر ابن الجو
 const NSK_SRC=`من كتاب «المصفّى بأكفّ أهل الرسوخ من علم الناسخ والمنسوخ» لابن الجوزي (ت ٥٩٧هـ).`;
 let NSK_AT=null;
 async function nskLoad(){if(!window.NSK)await loadJS("nasikh.js","NSK");if(!window.NSK)return false;if(!NSK_AT){NSK_AT={};NSK.forEach(([i,v,t])=>(NSK_AT[i]=NSK_AT[i]||[]).push([v,t]))}return true}
-/* ---------- أسباب النزول (معاينة — عينة من «الصحيح المسند من أسباب النزول» للوادعي) ---------- */
-const ASB_SRC="المصدر: «الصحيح المسند من أسباب النزول» للشيخ مقبل بن هادي الوادعي، وقد اقتصر فيه على ما صحّ سنده من أسباب النزول.";
-const ASB=[
- {s:80,a:1,b:2,sum:"جاء الصحابي الأعمى عبد الله ابن أم مكتوم إلى النبي ﷺ يقول: أرشدني. وكان عند النبي ﷺ رجل من كبار المشركين يدعوه ويرجو إسلامه، فأعرض عن ابن أم مكتوم وأقبل على الآخر، فنزلت.",src:"رواه الترمذي عن عائشة رضي الله عنها وقال: حسن غريب، ورواه ابن حبان والحاكم وصححه على شرط الشيخين."},
- {s:93,a:1,b:3,sum:"مرض النبي ﷺ فلم يقم للتهجد ليلة أو ليلتين، فقالت امرأة من المشركين: ما أرى صاحبك إلا قد تركك، فأنزل الله: ﴿وَالضُّحَى ۝ وَاللَّيْلِ إِذَا سَجَى ۝ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَى﴾.",src:"رواه البخاري ومسلم عن جندب بن عبد الله البجلي رضي الله عنه."},
- {s:111,a:1,b:5,sum:"لما نزل ﴿وَأَنذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ﴾ صعد النبي ﷺ على جبل الصفا ونادى بطون قريش، فلما اجتمعوا قال: أرأيتم لو أخبرتكم أن خيلاً بالوادي تريد أن تغير عليكم أكنتم مصدّقيّ؟ قالوا: ما جربنا عليك إلا صدقاً. قال: فإني نذير لكم بين يدي عذاب شديد. فقال أبو لهب: تباً لك، ألهذا جمعتنا؟ فنزلت السورة.",src:"رواه البخاري ومسلم عن ابن عباس رضي الله عنهما."}
-];
-const ASB_AT={};ASB.forEach((e,k)=>{for(let x=e.a;x<=e.b;x++)(ASB_AT[STARTS[e.s-1]+x-1]=ASB_AT[STARTS[e.s-1]+x-1]||[]).push(k)});
-const asbRef=e=>`${NAMES[e.s-1]} ${e.a===e.b?AR(e.a):AR(e.a)+"–"+AR(e.b)}`;
-const asbCard=(e,k)=>`<div class="card asbc"><div class="row" style="justify-content:space-between;align-items:center"><b class="asbr">سورة ${asbRef(e)}</b><span class="asbtag">صحيح</span></div>
-  <div class="q asbq">${Array.from({length:e.b-e.a+1},(_,x)=>STARTS[e.s-1]+e.a-1+x).map(i=>TEXT[i]+` <span class="ano">﴿${AR(AYA_OF[i])}﴾</span>`).join(" ")}</div>
-  <div class="asbh">سبب النزول</div><div class="asbt">${e.sum}</div><div class="asbsrc">📚 ${e.src}</div>
-  <button class="btn light" data-ao="${STARTS[e.s-1]+e.a-1}" style="margin-top:8px">افتحها في المصحف</button></div>`;
-function viewAsb(){setHead("أسباب النزول",true);setShare("أسباب نزول الآيات، مما صحّ سنده فقط — من تطبيق الجامع لعلوم القرآن","#v=asb");stack=[()=>go("lessons")];window.scrollTo(0,0);
+/* ---------- أسباب النزول (الصحيح المسند للوادعي) وأسماء السور (معالم السور / الدوسري) ---------- */
+const ASB_SRC="المصدر: «الصحيح المسند من أسباب النزول» للشيخ مقبل بن هادي الوادعي — اقتصر فيه على ما صحّ سنده من أسباب النزول، ونقلنا كلامه بنصّه.";
+let ASB_AT=null;
+async function asbLoad(){if(!window.ASBD)await loadJS("asbab.js","ASBD");if(!window.ASBD)return false;
+  if(!ASB_AT){ASB_AT={};ASBD.forEach((e,k)=>{if(!e[1])return;for(let x=e[1];x<=e[2];x++)(ASB_AT[STARTS[e[0]-1]+x-1]=ASB_AT[STARTS[e[0]-1]+x-1]||[]).push(k)})}return true}
+const asbRef=e=>!e[1]?`سورة ${NAMES[e[0]-1]} — السورة كلها`:`سورة ${NAMES[e[0]-1]} — ${e[1]===e[2]?"الآية "+AR(e[1]):"الآيات "+AR(e[1])+"–"+AR(e[2])}`;
+const asbHi=t=>t.replace(/"([^"]{2,400})"/g,'\u0001$1\u0002').replace(/\{([^}]+)\}/g,'<span class="asbv">﴿$1﴾</span>').replace(/\u0001/g,'<span class="asbp">«').replace(/\u0002/g,'»</span>');
+function asbAyat(e,max){if(!e[1])return"";const a=STARTS[e[0]-1]+e[1]-1,b=STARTS[e[0]-1]+e[2]-1,L=[];for(let i=a;i<=Math.min(b,a+max-1);i++)L.push(TEXT[i]+` <span class="ano">﴿${AR(AYA_OF[i])}﴾</span>`);return `<div class="q asbq">${L.join(" ")}${b>a+max-1?` <span class="muted" style="font-size:14px">… إلى الآية ${AR(e[2])}</span>`:""}</div>`}
+function asbBody(e,k){return `<div class="asbh">الرواية</div>${e[4].map(p=>`<div class="asbt">${asbHi(p)}</div>`).join("")}
+  ${e[5].length?`<details class="asbd"><summary>تخريج الحديث والحكم عليه (${AR(e[5].length)})</summary>${e[5].map(p=>`<div class="asbt sm">${asbHi(p)}</div>`).join("")}</details>`:""}`}
+const asbCard=(e,k)=>`<div class="card asbc" id="asb${k}"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b class="asbr">${asbRef(e)}</b><span class="asbtag">صحيح</span></div>
+  ${asbAyat(e,3)}${asbBody(e,k)}${e[1]?`<button class="btn light" data-ao="${STARTS[e[0]-1]+e[1]-1}" style="margin-top:8px">افتحها في المصحف</button>`:""}</div>`;
+async function viewAsb(focus){setHead("أسباب النزول",true);setShare("أسباب نزول الآيات، مما صحّ سنده فقط — من تطبيق الجامع لعلوم القرآن","#v=asb");stack=[()=>go("lessons")];window.scrollTo(0,0);
+  main.innerHTML=`<div class="card"><div class="muted">جارٍ التحميل…</div></div>`;if(!await asbLoad()){main.innerHTML=`<div class="card"><div class="muted">تعذّر التحميل — تأكد من الاتصال بالإنترنت.</div></div>`;return}
+  const ss=[...new Set(ASBD.map(e=>e[0]))];
   main.innerHTML=`<div class="card"><div class="ctitle">أسباب النزول</div>
-  <div class="tfsbox"><b>سبب النزول:</b> ما نزلت الآية أو الآيات بسببه، من حادثة وقعت أو سؤال وُجّه إلى النبي ﷺ، أيامَ وقوعه.</div>
+  <div class="tfsbox"><b>سبب النزول:</b> ما نزلت الآية أو الآيات بسببه أيامَ وقوعه، من حادثة وقعت أو سؤال وُجّه إلى النبي ﷺ.</div>
   <div class="muted" style="line-height:1.9"><b>فائدته:</b> يعين على فهم الآية، ويدفع ما قد يُتوهَّم فيها. <b>وأكثر القرآن نزل ابتداءً</b> بلا سبب.<br><b>والعبرة بعموم اللفظ لا بخصوص السبب:</b> فالآية حكمها عام وإن نزلت في رجل بعينه.</div>
-  <div class="muted" style="font-size:12.5px;margin-top:8px">${ASB_SRC}</div></div>
-  <input class="search" id="asbS" placeholder="ابحث باسم السورة أو بكلمة…" inputmode="search"><div id="asbL" style="margin-top:8px"></div>`+FOOT();
-  const draw=()=>{const q=($("#asbS").value||"").trim();$("#asbL").innerHTML=ASB.map((e,k)=>(!q||(NAMES[e.s-1]+e.sum).includes(q))?asbCard(e,k):"").join("")||`<div class="card muted">لا نتائج.</div>`;
+  <div class="muted" style="font-size:12.5px;margin-top:8px">${ASB_SRC} في الكتاب ${AR(ASBD.length)} موضعاً في ${AR(ss.length)} سورة.</div></div>
+  <select class="search" id="asbF"><option value="">كل السور (${AR(ASBD.length)})</option>${ss.map(s=>`<option value="${s}">سورة ${NAMES[s-1]} (${AR(ASBD.filter(e=>e[0]===s).length)})</option>`).join("")}</select>
+  <input class="search" id="asbS" placeholder="ابحث بكلمة من الآية أو الرواية…" inputmode="search" style="margin-top:8px"><div id="asbL" style="margin-top:8px"></div>`+FOOT();
+  const nz=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+  const draw=()=>{const f=+$("#asbF").value,q=nz(($("#asbS").value||"").trim());let n=0;
+    $("#asbL").innerHTML=ASBD.map((e,k)=>{if(f&&e[0]!==f)return"";if(q&&!nz(NAMES[e[0]-1]+" "+e[3]+" "+e[4].join(" ")).includes(q))return"";if(++n>60&&!f&&!q)return"";return asbCard(e,k)}).join("")+(n>60&&!f&&!q?`<div class="card muted">اختر سورة من القائمة أو ابحث لعرض الباقي (${AR(n-60)} موضعاً).</div>`:"")||`<div class="card muted">لا نتائج.</div>`;
     main.querySelectorAll("[data-ao]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ao;setTab("mushaf");openPage(pageOf(i),i)})};
-  $("#asbS").oninput=draw;draw()}
-function asbAppend(i){const L=ASB_AT[i];if(!L)return;const sh=$("#sheet");if(!sh||sh.classList.contains("hidden")||sh.querySelector(".asbbox"))return;
-  const box=document.createElement("div");box.className="asbbox";box.innerHTML=`<div class="simh"><b>سبب النزول</b></div>`+L.map(k=>`<div class="asbt">${ASB[k].sum}</div><div class="asbsrc">📚 ${ASB[k].src}</div>`).join("")+`<button class="btn light" id="asbAll" style="margin-top:6px">كل أسباب النزول</button>`;
+  $("#asbF").onchange=draw;$("#asbS").oninput=draw;
+  if(focus!=null&&ASBD[focus]){$("#asbF").value=ASBD[focus][0]}draw();
+  if(focus!=null){const el=$("#asb"+focus);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),60)}}
+async function asbAppend(i){if(!await asbLoad())return;const L=ASB_AT[i];if(!L)return;const sh=$("#sheet");if(!sh||sh.classList.contains("hidden")||sh.querySelector(".asbbox"))return;
+  const box=document.createElement("div");box.className="asbbox";box.innerHTML=`<div class="simh"><b>سبب النزول</b> <span class="asbtag">صحيح</span></div>`+L.map(k=>`<div class="muted" style="font-size:12.5px">${asbRef(ASBD[k])}</div>${asbBody(ASBD[k],k)}`).join(`<hr class="asbhr">`)+`<div class="muted" style="font-size:12px;margin-top:4px">${ASB_SRC}</div><button class="btn light" id="asbAll" style="margin-top:6px">كل أسباب النزول</button>`;
   const rows=sh.querySelectorAll(":scope > .row");const last=rows[rows.length-1];if(last)sh.insertBefore(box,last);else sh.appendChild(box);
-  $("#asbAll").onclick=()=>{closeSheet();setTab("lessons");viewAsb()}}
+  $("#asbAll").onclick=()=>{closeSheet();setTab("lessons");viewAsb(L[0])}}
+/* أسماء السور */
+const SNM_SRC="المصدر: «معالم السور» لفايز السريح، ومرجعه في الأسماء: «أسماء سور القرآن وفضائلها» للدكتورة منيرة الدوسري.";
+async function snLoad(){if(!window.SNMD)await loadJS("surnames.js","SNMD");return !!window.SNMD}
+function snHTML(s){const d=SNMD[s];return `<div class="snmk">${d[0]} · ${AR(COUNTS[s])} آية</div>`+d[1].map(([n,t,w])=>`<div class="snrow"><div class="snn">${n.map(x=>"سورة "+x).join("<br>")}<span class="sntag ${t?"t":"j"}">${t?"توقيفية":"اجتهادية"}</span></div><div class="snw"><b>وجه التسمية:</b> ${w.replace(/﴿([^﴾]+)﴾/g,'<span class="asbv">﴿$1﴾</span>')}</div></div>`).join("")}
+async function snShow(s){if(!await snLoad()){toast("تعذّر التحميل");return}
+  openSheet(`<h3 style="margin:0 0 4px">أسماء سورة ${NAMES[s]}</h3>${snHTML(s)}<div class="muted" style="font-size:12px;margin-top:8px"><b>توقيفية:</b> ثبتت بنص عن النبي ﷺ أو الصحابة. <b>اجتهادية:</b> سمّاها بها العلماء.<br>${SNM_SRC}</div><div class="row" style="margin-top:8px"><button class="btn light" id="snAll">أسماء كل السور</button><button class="btn light" onclick="closeSheet()">إغلاق</button></div>`);
+  $("#snAll").onclick=()=>{closeSheet();setTab("lessons");viewSn(s)}}
+async function viewSn(focus){setHead("أسماء السور",true);setShare("لماذا سُمّيت كل سورة باسمها؟ أسماء السور ووجه تسميتها — من تطبيق الجامع لعلوم القرآن","#v=sn");stack=[()=>go("lessons")];window.scrollTo(0,0);
+  main.innerHTML=`<div class="card"><div class="muted">جارٍ التحميل…</div></div>`;if(!await snLoad()){main.innerHTML=`<div class="card"><div class="muted">تعذّر التحميل — تأكد من الاتصال بالإنترنت.</div></div>`;return}
+  main.innerHTML=`<div class="card"><div class="ctitle">أسماء السور</div><div class="muted" style="line-height:1.9">لكل سورة اسم أو أكثر، ومع كل اسم <b>وجه التسمية</b>: لماذا سُمّيت به.<br><span class="sntag t">توقيفية</span> ثبتت بنص عن النبي ﷺ أو الصحابة. <span class="sntag j">اجتهادية</span> سمّاها بها العلماء لمعنى فيها.</div><div class="muted" style="font-size:12.5px;margin-top:8px">${SNM_SRC}</div></div>
+  <input class="search" id="snS" placeholder="ابحث باسم السورة…" inputmode="search"><div id="snL" style="margin-top:8px"></div>`+FOOT();
+  const draw=()=>{const q=($("#snS").value||"").trim();$("#snL").innerHTML=SNMD.map((d,s)=>(!q||NAMES[s].includes(q)||d[1].some(e=>e[0].join(" ").includes(q)))?`<details class="card snc" id="sn${s}" ${focus===s?"open":""}><summary><span class="ln">${AR(s+1)}</span><b>سورة ${NAMES[s]}</b><small>${d[1].length>1?AR(d[1].length)+" أسماء":"اسم واحد"}</small></summary>${snHTML(s)}<button class="btn light" data-so="${s}" style="margin-top:6px">افتح السورة</button></details>`:"").join("")||`<div class="card muted">لا نتائج.</div>`;
+    main.querySelectorAll("[data-so]").forEach(b=>b.onclick=()=>{setTab("mushaf");openSura(+b.dataset.so)})};
+  $("#snS").oninput=draw;draw();if(focus!=null){const el=$("#sn"+focus);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),60)}}
+document.addEventListener("click",ev=>{const h=ev.target.closest&&ev.target.closest(".shead[data-sn]");if(h)snShow(+h.dataset.sn)});
 async function nskAppend(i){if(!await nskLoad())return;const L=NSK_AT[i];if(!L)return;const sh=$("#sheet");if(!sh||sh.classList.contains("hidden")||sh.querySelector(".nskbox"))return;
   const box=document.createElement("div");box.className="nskbox";box.innerHTML=`<div class="simh"><b>الناسخ والمنسوخ</b></div>`+L.map(([v,t])=>`<span class="nskl ${v}">${NSK_L[v]}</span><div class="nskt">${qwrap(t)}</div>`).join("")+`<div class="muted" style="font-size:12.5px">${NSK_SRC}</div><button class="btn light" id="nskAll" style="margin-top:6px">كل الآيات التي قيل بنسخها</button>`;
   const rows=sh.querySelectorAll(":scope > .row");const last=rows[rows.length-1];if(last)sh.insertBefore(box,last);else sh.appendChild(box);
@@ -839,7 +860,7 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   ${QRA.riw.map((R,k)=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${AR(k+1)}</span><span><b>رواية ${R.n}</b><small>${R.id==="hafs"?"الرواية المعروضة في المصحف · للمقارنة":AR(R.usul.length)+" أصلاً · "+AR(R.farsh.length)+" أمثلة من الفرش · استماع"}</small></span></button>`).join("")}
   <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`:""}
   <div class="lsec">علوم القرآن</div>
-  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button><button class="litem" id="toAsb"><span class="ln">٢</span><span><b>أسباب النزول</b><small>ما نزلت الآية بسببه، مما صحّ سنده فقط</small></span></button>
+  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button><button class="litem" id="toAsb"><span class="ln">٢</span><span><b>أسباب النزول</b><small>ما نزلت الآية بسببه، مما صحّ سنده فقط · ١٨٨ موضعاً</small></span></button><button class="litem" id="toSn"><span class="ln">٣</span><span><b>أسماء السور</b><small>لماذا سُمّيت كل سورة باسمها؟ · ١١٤ سورة</small></span></button>
   <div class="lsec">المتون</div>
   <button class="litem" id="toPoem"><span class="ln">١</span><span><b>منظومة السخاوي «هداية المرتاب»</b><small>في متشابه القرآن · ${AR(PO.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toTuhfa"><span class="ln">٢</span><span><b>متن «تحفة الأطفال» للجمزوري</b><small>في التجويد · ${AR(LES.tuhfa.verses.length)} بيتاً</small></span></button>
@@ -847,7 +868,7 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   ${FOOT()}`;
   main.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.l.split(":");openLesson(k,id)});
   main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));if($("#toCmp"))$("#toCmp").onclick=viewQCmp;
-  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht();$("#toNsk").onclick=viewNsk;$("#toAsb").onclick=viewAsb}
+  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht();$("#toNsk").onclick=viewNsk;$("#toAsb").onclick=()=>viewAsb();$("#toSn").onclick=()=>viewSn()}
 function tuhfaHTML(from,to){const T=LES.tuhfa;let h="",hi=0;for(let i=from;i<to;i++){
     T.heads.forEach(([p,t])=>{if(p===i&&to-from>12)h+=`<div class="bab">${t}</div>`});
     const v=T.verses[i];h+=`<div class="bayt"><span class="n">${AR(i+1)}</span><span>${v.a}</span><span class="h2">${v.b}</span></div>`}
@@ -926,6 +947,7 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
     if(v==="offline"){setTab("home");viewOffline();return true}
     if(v==="nsk"){setTab("lessons");viewNsk();return true}
     if(v==="asb"){setTab("lessons");viewAsb();return true}
+    if(v==="sn"){setTab("lessons");viewSn();return true}
     if(v==="sht"){setTab("lessons");loadJS("lessons.js","LES").then(()=>viewSht());return true}
     if(v==="qcmp"){setTab("lessons");loadJS("qiraat.js","QRA").then(()=>{if(window.QRA)viewQCmp();else go("lessons")});return true}
     if(v==="quiz"){const sc=p.get("sec");if(SECN[sc]){QCFG.sec=sc;const l=n("lv");if(l>=1&&l<=LVN[sc].length)QCFG.lv[sc]=l;ls.set("qcfg",QCFG)}go("quiz");return true}
@@ -1138,8 +1160,10 @@ function genFaw(n,fi,cur){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.23";
+const NEWS_ID="3.24";
 const NEWS=[
+ {ic:"cap",t:"تعرف أسباب نزول الآيات",d:"أضفنا أسباب النزول من كتاب «الصحيح المسند من أسباب النزول» للشيخ مقبل الوادعي، الذي اقتصر فيه على ما صحّ سنده: ١٨٨ موضعاً، مع كل موضع الآية ونص الرواية وتخريجها. وعند الضغط على أي آية لها سبب نزول في المصحف يظهر لك تحت التفسير.",w:"الدروس ← «علوم القرآن» ← «أسباب النزول».",go:()=>{setTab("lessons");viewAsb()}},
+ {ic:"mushaf",t:"تعرف لماذا سُمّيت كل سورة باسمها",d:"لكل سورة أسماؤها ووجه تسميتها، وهل الاسم توقيفي أم اجتهادي. اضغط على اسم السورة في أعلاها داخل المصحف، أو افتح القائمة الكاملة للسور الـ١١٤.",w:"المصحف ← اضغط اسم السورة، أو الدروس ← «أسماء السور».",go:()=>{setTab("lessons");viewSn()}},
  {ic:"index",t:"تطبع متشابهات أجزائك في ملف PDF",d:"اختر الأجزاء التي تحفظها، فيجمع لك التطبيق كل الآيات التي تتشابه في أولها أو في آخرها بين هذه الأجزاء فقط، في بطاقات واضحة: الجزء المشترك بالرمادي، والمختلف بلون السورة، وبجانب كل آية اسم سورتها ورقمها. ثم تطبعه أو تحفظه PDF وترسله لحلقتك.",w:"الفهرس ← «اطبع متشابهات أجزائك (PDF)».",go:()=>{setTab("index");viewMPdf()}},
  {ic:"cal",t:"تضع ورد سماع وورد قراءة من محفوظك",d:"في «وِردي اليومي» اختر الأجزاء التي تحفظها ومقدار ما تسمعه وما تقرؤه كل يوم: ربع حزب أو نصف حزب أو حزب أو جزء. فيظهر لك ورد اليوم في الرئيسية، وزر «استمع» يشغّله ويتوقف عند نهايته، وإذا أتممت أجزاءك بدأت دورة جديدة.",w:"الرئيسية ← «وِردي اليومي» ← «تعديل الخطة».",go:()=>{setTab("home");viewWird()}},
  {ic:"cap",t:"تشارك أي درس",d:"زر «شارك الدرس» تحت عنوان كل درس: يرسل عنوان الدرس وأوله ورابطاً يفتح الدرس نفسه مباشرة في التطبيق، بأمثلته من المصحف واختباره، عبر واتساب أو تيليجرام أو غيرهما.",w:"الدروس ← افتح أي درس ← «شارك الدرس».",go:()=>go("lessons")},
@@ -1396,7 +1420,7 @@ function openPage(p,focus){if(ls.get("mpg",false))return openMPage(p,focus);retC
   <div class="rtools"><button id="lis">${svgI("play")}استمع للصفحة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="srB">${svgI("mushaf")}عرض بالسور</button><button id="mpOn">${svgI("mushaf")}شكل المصحف</button></div>`;
   let open=false;
   for(let i=a0;i<a1;i++){const s=SURA_OF[i],a=AYA_OF[i],gs=GROUP_OF[i];
-    if(a===1){if(open)h+=`</div>`;h+=`<div class="shead">سورة ${NAMES[s]}</div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}`;open=false}
+    if(a===1){if(open)h+=`</div>`;h+=`<div class="shead" data-sn="${s}">سورة ${NAMES[s]}<i class="shi">ⓘ</i></div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}`;open=false}
     if(!open){h+=`<div class="q${S.taj?" tj":""}">`;open=true}
     let mk="";if(gs){const f=gs.some(g=>g.f);mk=`<span class="mk ${f?"f":"p"}">${f?"●":"◐"}</span>`}
     h+=`<span class="ay${gs?" has"+(gs.some(g=>g.f)?" full":""):""}" id="a${i}" data-i="${i}">${S.test&&HIDE[i]?hiddenAyah(i):ayahHTML(i)} <span class="ano pl" data-p="${i}">﴿${AR(a)}﴾</span>${mk}</span> `}
@@ -1415,7 +1439,7 @@ function openPage(p,focus){if(ls.get("mpg",false))return openMPage(p,focus);retC
   if(focus!=null){const e=$("#a"+focus);if(e)setTimeout(()=>{e.scrollIntoView({block:"center"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1600)},60)}}
 
 function openSura(s,focus){if(ls.get("mpg",false))return openMPage(pageOf(focus!=null?focus:STARTS[s]),focus);retCapture();SES.k="s";SES.a=s;SES.f=focus;stack=[RET?retBack:viewSuras];setHead("سورة "+NAMES[s],true);setShare(`سورة ${NAMES[s]}${SURA_GCOUNT[s]?` — فيها ${AR(SURA_GCOUNT[s])} موضع تشابه معلَّم، وبلمس أي موضع تظهر الآيات التي تشبهه والفرق بينها`:""}`,`#s=${s+1}`);window.scrollTo(0,0);
-  let h=`<div class="reader"><div class="shead">سورة ${NAMES[s]}<small>${AR(COUNTS[s])} آية · صفحة ${AR(pageOf(STARTS[s])+1)} · ${SURA_GCOUNT[s]?AR(SURA_GCOUNT[s])+" موضع تشابه":"لا متشابهات"}</small></div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}<div class="rtools"><button id="lis">${svgI("play")}استمع للسورة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="pgB">${svgI("mushaf")}عرض بالصفحات</button><button id="mpOn2">${svgI("mushaf")}شكل المصحف</button>${S.taj?`<button id="tjL">${svgI("info")}دليل الألوان</button>`:""}</div>${S.test?`<div class="note" style="margin-bottom:8px">وضع «اختبر نفسك»: الكلمات المختلفة في الآيات المتشابهة مخفية بالذهبي. تذكّرها ثم اضغطها لتظهر.</div>`:""}<div class="q${S.taj?" tj":""}">`;
+  let h=`<div class="reader"><div class="shead" data-sn="${s}">سورة ${NAMES[s]}<i class="shi">ⓘ</i><small>${AR(COUNTS[s])} آية · صفحة ${AR(pageOf(STARTS[s])+1)} · ${SURA_GCOUNT[s]?AR(SURA_GCOUNT[s])+" موضع تشابه":"لا متشابهات"}</small></div>${s!==0&&s!==8?`<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`:""}<div class="rtools"><button id="lis">${svgI("play")}استمع للسورة</button><button id="tjB" class="${S.taj?"on":""}">${svgI("palette")}ملوّن بالتجويد</button><button id="stB" class="${S.test?"on":""}">${svgI("quiz")}اختبر نفسك</button><button id="tsB">${svgI("mic")}سمّع</button><button id="pgB">${svgI("mushaf")}عرض بالصفحات</button><button id="mpOn2">${svgI("mushaf")}شكل المصحف</button>${S.taj?`<button id="tjL">${svgI("info")}دليل الألوان</button>`:""}</div>${S.test?`<div class="note" style="margin-bottom:8px">وضع «اختبر نفسك»: الكلمات المختلفة في الآيات المتشابهة مخفية بالذهبي. تذكّرها ثم اضغطها لتظهر.</div>`:""}<div class="q${S.taj?" tj":""}">`;
   if(S.test&&!HIDE)buildHide();
   for(let a=0;a<COUNTS[s];a++){const i=STARTS[s]+a,gs=GROUP_OF[i];
     if(a>0&&PAGESET.has(i))h+=`<span class="pgdiv">صفحة ${AR(pageOf(i)+1)}</span>`;

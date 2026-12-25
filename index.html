@@ -125,7 +125,7 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 #lv{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 20%,#1a7466 0%,#0f5c52 45%,#0a3f38 100%);color:#fff;direction:rtl;overflow:hidden;user-select:none}
 #lv:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 34px)}
 .lvfr{position:absolute;inset:12px;border:2px solid rgba(214,177,98,.7);border-radius:22px;pointer-events:none}.lvfr:after{content:"";position:absolute;inset:6px;border:1px solid rgba(214,177,98,.3);border-radius:16px}
-.lvst{position:absolute;inset:72px 26px 90px;display:flex;align-items:center;justify-content:center}
+.lvst{position:absolute;inset:72px 26px 128px;display:flex;align-items:center;justify-content:center}
 .lvs{--sc:1;width:100%;text-align:center;opacity:0;transform:translateY(18px) scale(var(--sc));transition:opacity .7s ease,transform .7s ease}.lvs.in{opacity:1;transform:scale(var(--sc))}.lvtx.li{text-align:right}.lvtx.li:before{text-align:center}
 .lvk{font:500 17px "Plex";color:#e8dcc0;margin-bottom:10px}.lvbig{font:700 54px/1.35 "Kufi",serif;color:#f2cd6b}.lvbig.sm{font-size:38px}.lvsub{font:500 18px "Plex";color:#e8dcc0;margin-top:14px}
 .lvtx{font:400 23px/1.9 "Plex";padding:0 6px}.lvtx.sm{font-size:19.5px}.lvtx .qw{font-family:"AmiriQuran",serif;color:#f2cd6b}
@@ -134,12 +134,15 @@ input.search:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px
 .lvq{color:#1f5fa8;background:#dde9f8;border-radius:8px;padding:0 4px}.lvd{color:#b3261e;font-weight:700}.lvn{color:#b8913a;font-size:.7em}
 .lvref{font:500 17px "Plex";color:#e8dcc0}.lvref2{font:500 13px "Plex";color:#777;margin-top:2px}.lvrec{font:400 13.5px "Plex";color:#cfc3a6;margin-top:14px}
 .lvbtns{display:flex;flex-direction:column;gap:10px;margin:26px auto 0;max-width:320px}
-.lvbar{position:absolute;left:22px;right:22px;bottom:26px;display:flex;align-items:center;gap:8px;direction:ltr}.lvbar button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px}
-.lvpr{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;direction:rtl}.lvpr i{display:block;height:100%;width:0;background:#f2cd6b;transition:width .25s linear}
+.lvbar{position:absolute;left:24px;right:24px;bottom:24px;direction:rtl}.lvbtn{display:flex;gap:6px;margin-top:12px}
+.lvbtn button{flex:1;min-width:0;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:"Plex"}
+.lvbtn button b{font-size:17px;line-height:24px;height:24px;display:flex;align-items:center}.lvbtn button b svg{width:22px;height:22px}.lvbtn button span{font-size:12px;font-weight:500;white-space:nowrap}
+.lvbtn .lvsh{flex:1.5;background:#f2cd6b;color:#0f5c52}.lvbtn .lvsh span{font-weight:700}
+.lvpr{height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;direction:rtl}.lvpr i{display:block;height:100%;width:0;background:#f2cd6b;transition:width .25s linear}
 .lvhd{position:absolute;top:32px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;font:500 14px "Plex";color:#e8dcc0;border-bottom:1px solid rgba(214,177,98,.35);padding-bottom:8px}.lvhd b{color:#f2cd6b;font-weight:700}.lvtx{position:relative}.lvtx:before{content:"۞";display:block;color:#d6b162;font-size:26px;margin-bottom:10px;opacity:.8}
 #lvr{position:fixed;inset:0;z-index:10000;background:rgba(5,30,27,.92);display:flex;align-items:center;justify-content:center;direction:rtl;color:#fff}
 .lvrb{width:min(92vw,420px);text-align:center}.lvrt{font:700 22px "Plex";color:#f2cd6b;margin-bottom:10px}.lvrv canvas,.lvrv video{height:min(56vh,560px);aspect-ratio:9/16;border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,.4);background:#0a3f38;max-width:100%}
-.lvrm{font:500 15px "Plex";color:#e8dcc0;margin:12px 0 8px}#lvr .lvpr{margin:0 10px 14px}.lvrbt{display:flex;flex-direction:column;gap:9px;max-width:320px;margin:0 auto}.lvrbt a.btn{text-decoration:none;display:block}.lvbar .lvsh{background:rgba(242,205,107,.25)}
+.lvrm{font:500 15px "Plex";color:#e8dcc0;margin:12px 0 8px}#lvr .lvpr{margin:0 10px 14px}.lvrbt{display:flex;flex-direction:column;gap:9px;max-width:320px;margin:0 auto}.lvrbt a.btn{text-decoration:none;display:block}
 body.lvon{overflow:hidden}.lvb{margin-inline-start:6px}
 .stabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px}.stabs button{flex:none;border:1px solid var(--line);background:var(--card,#fff);border-radius:20px;padding:5px 13px;font:600 13.5px "Plex";color:var(--em)}.stabs button.on{background:var(--em);color:#fff;border-color:var(--em)}.stabs.one{display:none}
 .sacts{flex-wrap:wrap;gap:6px}.sacts .btn.on{background:#fdf1d8;border-color:#e2c27a}
@@ -547,7 +550,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script><script src="search1.js"></script><script src="search2.js"></script><script src="search3.js"></script>
 <script>
 "use strict";
-const VERSION="3.26.0";
+const VERSION="3.26.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -2324,7 +2327,9 @@ function lvPair(i,j){const a=TEXT[i].split(" "),b=TEXT[j].split(" "),wa=a.filter
 function openLV(kind,id){const arr=LES[kind],n=arr.findIndex(l=>l.id===id),L=arr[n];if(!L)return;
   const S=lvSlides(kind,L,n);closeLV(true);
   const ov=document.createElement("div");ov.id="lv";ov.innerHTML=`<div class="lvfr"></div><div class="lvhd"><b>${L.t}</b><span id="lvC"></span></div><div class="lvst" id="lvSt"></div>
-   <div class="lvbar"><button id="lvX" aria-label="إغلاق">✕</button><button id="lvP" aria-label="السابق">→</button><button id="lvT" aria-label="إيقاف">⏸</button><button id="lvN" aria-label="التالي">←</button><button id="lvS" aria-label="أرسل كفيديو" class="lvsh">📤</button><div class="lvpr"><i id="lvPr"></i></div></div>`;
+   <div class="lvbar"><div class="lvpr"><i id="lvPr"></i></div><div class="lvbtn">
+<button id="lvP"><b>→</b><span>السابق</span></button><button id="lvT"><b>❚❚</b><span>إيقاف</span></button><button id="lvN"><b>←</b><span>التالي</span></button>
+<button id="lvS" class="lvsh"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></b><span>أرسله فيديو</span></button><button id="lvX"><b>✕</b><span>إغلاق</span></button></div></div>`;
   document.body.appendChild(ov);document.body.classList.add("lvon");
   LV={kind,id,L,S,i:-1,t0:0,dur:0,paused:false,el:0,raf:0,au:new Audio()};try{LV.au.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";LV.au.play().catch(()=>{})}catch(e){}
   $("#lvX").onclick=()=>closeLV();$("#lvS").onclick=lvRecord;$("#lvT").onclick=lvToggle;$("#lvN").onclick=()=>lvGo(LV.i+1);$("#lvP").onclick=()=>lvGo(Math.max(0,LV.i-1));
@@ -2332,7 +2337,7 @@ function openLV(kind,id){const arr=LES[kind],n=arr.findIndex(l=>l.id===id),L=arr
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>LV&&(LV.wl=w)).catch(()=>{})}catch(e){}
   history.pushState({lv:1},"");lvGo(0)}
 function closeLV(silent){if(!LV)return;cancelAnimationFrame(LV.raf);try{LV.au.pause()}catch(e){}try{LV.wl&&LV.wl.release()}catch(e){}const o=$("#lv");if(o)o.remove();document.body.classList.remove("lvon");LV=null;try{if(history.state&&history.state.lv)history.back()}catch(e){}}
-function lvToggle(){if(!LV)return;LV.paused=!LV.paused;$("#lvT").textContent=LV.paused?"▶":"⏸";
+function lvToggle(){if(!LV)return;LV.paused=!LV.paused;{const t=$("#lvT");t.querySelector("b").textContent=LV.paused?"▶":"❚❚";t.querySelector("span").textContent=LV.paused?"تشغيل":"إيقاف"}
   if(LV.paused){LV.el+=performance.now()-LV.t0;try{LV.au.pause()}catch(e){}}else{LV.t0=performance.now();if(LV.au.src&&!LV.au.ended&&LV.au.currentTime>0)LV.au.play().catch(()=>{});lvTick()}}
 function lvGo(k){if(!LV)return;cancelAnimationFrame(LV.raf);try{LV.au.pause()}catch(e){}
   if(k>=LV.S.length){LV.i=LV.S.length-1;return}LV.i=k;const s=LV.S[k],st=$("#lvSt");const arr=LES[LV.kind];

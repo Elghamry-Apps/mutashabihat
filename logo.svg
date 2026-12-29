@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="1024" height="1024"><defs>
-<radialGradient id="bgL" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#13786b"/><stop offset=".6" stop-color="#0a443d"/><stop offset="1" stop-color="#04221f"/></radialGradient>
+<radialGradient id="bgL" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#a0703f"/><stop offset=".6" stop-color="#5e3a1a"/><stop offset="1" stop-color="#2c1a0a"/></radialGradient>
 <radialGradient id="glL" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d2" stop-opacity=".9"/><stop offset=".45" stop-color="#f6dc93" stop-opacity=".45"/><stop offset="1" stop-color="#e0b552" stop-opacity="0"/></radialGradient>
-<linearGradient id="wdL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8723c"/><stop offset="1" stop-color="#5e3a1a"/></linearGradient>
+<linearGradient id="wdL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b46a"/><stop offset="1" stop-color="#a86d2c"/></linearGradient>
 <linearGradient id="pgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#f4e8c8"/></linearGradient>
 <linearGradient id="cvL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2e1f"/><stop offset="1" stop-color="#4e1c12"/></linearGradient></defs>
 <rect width="200" height="200" rx="44" fill="url(#bgL)"/>
@@ -13,7 +13,7 @@
 <path d="M100 54 Q60 42 19 47 L21 146 Q60 141 100 153 Q140 141 179 146 L181 47 Q140 42 100 54Z" fill="none" stroke="#c9952f" stroke-width="1.6"/>
 <path d="M100 50 Q62 40 24 44 L25 142 Q62 138 100 148 Z" fill="url(#pgL)"/>
 <path d="M94 57 Q62 48 32 51 L33 134 Q62 131 94 139 Z" fill="none" stroke="#c9952f" stroke-width="2.4"/>
-<path d="M91 60 Q62 52 35 54.5 L36 131 Q62 128 91 135.5 Z" fill="none" stroke="#1f7a6c" stroke-width="1.3"/>
+<path d="M91 60 Q62 52 35 54.5 L36 131 Q62 128 91 135.5 Z" fill="none" stroke="#8a5a2e" stroke-width="1.3"/>
 <circle cx="94.0" cy="57" r="2.6" fill="#c9952f"/>
 <circle cx="32.0" cy="51" r="2.6" fill="#c9952f"/>
 <circle cx="33.0" cy="134" r="2.6" fill="#c9952f"/>
@@ -30,12 +30,12 @@
 <path d="M87 125.4 Q62 120.6 39 123.6" stroke="#2b2b2b" stroke-width="2.0" fill="none" stroke-linecap="round" opacity="0.8"/>
 <path d="M100 50 Q138 40 176 44 L175 142 Q138 138 100 148 Z" fill="url(#pgL)"/>
 <path d="M106 57 Q138 48 168 51 L167 134 Q138 131 106 139 Z" fill="none" stroke="#c9952f" stroke-width="2.4"/>
-<path d="M109 60 Q138 52 165 54.5 L164 131 Q138 128 109 135.5 Z" fill="none" stroke="#1f7a6c" stroke-width="1.3"/>
+<path d="M109 60 Q138 52 165 54.5 L164 131 Q138 128 109 135.5 Z" fill="none" stroke="#8a5a2e" stroke-width="1.3"/>
 <circle cx="106.0" cy="57" r="2.6" fill="#c9952f"/>
 <circle cx="168.0" cy="51" r="2.6" fill="#c9952f"/>
 <circle cx="167.0" cy="134" r="2.6" fill="#c9952f"/>
 <circle cx="106.0" cy="139" r="2.6" fill="#c9952f"/>
-<path d="M114 62 Q138 56 160 58.5 L160 70 Q138 67.5 114 73 Z" fill="#1f7a6c" stroke="#c9952f" stroke-width="1.4"/>
+<path d="M114 62 Q138 56 160 58.5 L160 70 Q138 67.5 114 73 Z" fill="#8a5a2e" stroke="#c9952f" stroke-width="1.4"/>
 <circle cx="114.0" cy="67.5" r="3.6" fill="#c9952f"/><circle cx="160.0" cy="64.3" r="3.6" fill="#c9952f"/>
 <path d="M126 66.5 Q138 63.5 150 64.5" stroke="#fdf3d6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <path d="M113 84.0 Q138 77.2 161 80.2" stroke="#2b2b2b" stroke-width="2.0" fill="none" stroke-linecap="round" opacity="0.8"/>

@@ -550,7 +550,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script>
 <script>
 "use strict";
-const VERSION="3.27.1";
+const VERSION="3.27.2";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -973,6 +973,7 @@ function routeHash(h){if(!h||h.length<3||h.startsWith("#ch?"))return false;const
   if(p.has("p")){const x=n("p")-1;if(!(x>=0&&x<604))return false;setTab("mushaf");openPage(x);return true}
   if(p.has("g")){const ns=p.get("g").split(",").map(Number).filter(x=>x>=1&&x<=G.length);if(!ns.length)return false;showGroups(ns.map(x=>G[x-1]));return true}
   if(p.has("a")){const i=n("a")-1;if(!(i>=0&&i<6236))return false;setTab("mushaf");openAt(i);showTafsir(i);return true}
+  if(p.has("bt")){const vi=n("bt")-1;if(!(vi>=0&&vi<PO.verses.length&&Q.sakh[vi]))return false;setTab("lessons");viewPoem();sakhSheet(vi);return true}
   if(p.has("ts")){const [a,b]=p.get("ts").split("-").map(x=>parseInt(x,10)-1);if(!(a>=0&&b>=a&&b<6236&&(SURA_OF[a]===SURA_OF[b]||b-a<60)))return false;setTab("mushaf");openTasmee(a,b,()=>openSura(SURA_OF[a]));return true}
   if(p.has("l")){const [k,id]=(p.get("l")||"").split(".");setTab("lessons");Promise.all([loadJS("lessons.js","LES"),loadJS("qiraat.js","QRA")]).then(()=>loadTaj()).then(()=>{if(window.LES&&LES[k]&&LES[k].some(x=>x.id===id))openLesson(k,id);else go("lessons")});return true}
   if(p.has("f")){const fi=n("f");setTab("index");fawLoad().then(ok=>{if(ok&&FAW[fi])viewFawFam(fi);else if(ok)viewFaw()});return true}
@@ -2558,10 +2559,12 @@ function bindGoal(){main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()
 /* ---------- المنظومة ---------- */
 const PO=Q.poem;
 function sakhSheet(vi){const v=PO.verses[vi],arr=Q.sakh[vi];
+  SHEET_SHR={t:`📜 من منظومة السخاوي «هداية المرتاب» في متشابه القرآن — البيت ${AR(vi+1)}:\n${v.a}\n${v.b}\n\nالآيات التي يقصدها:\n${arr.map(i=>`﴿${TEXT[i]}﴾ [${refp(i).replace(/<[^>]+>/g,"")}]`).join("\n")}\n\n(الربط بين البيت والآيات آلي من التطبيق، فتأكد من الآية قبل الاعتماد عليها)`,h:`#bt=${vi+1}`};
   openSheet(`<h3>البيت ${AR(vi+1)}</h3><div class="baytday" style="font-size:19px"><span>${v.a}</span><span>${v.b}</span></div>
   ${arr.map(i=>`<div class="cmp"><div class="ref"><b>${refp(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-go="${i}">افتحها</button>${GROUP_OF[i]?`<button class="linkbtn" data-gp="${i}">قارن</button>`:""}</span></div><div class="q">${TEXT[i]}</div></div>`).join("")}
   <div class="note">ربط آلي: بحث التطبيق عن كلمات البيت في السورة التي يذكرها، ولا يظهر هنا إلا ما تطابق بدرجة عالية. راجعتُ عيّنة منه فكانت صحيحة، لكن تأكد من الآية قبل الاعتماد عليها.</div>
-  <button class="btn light" style="margin-top:10px" onclick="closeSheet()">إغلاق</button>`);
+  <button class="btn gold" id="bsh" style="margin-top:10px;width:100%">📤 أرسل البيت وآياته</button><button class="btn light" style="margin-top:8px;width:100%" onclick="closeSheet()">إغلاق</button>`);
+  $("#bsh").onclick=shareCurrent;
   $("#sheet").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
   $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();setTab("mushaf");openAt(+b.dataset.go)});
   $("#sheet").querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>showGroups(GROUP_OF[+b.dataset.gp]))}

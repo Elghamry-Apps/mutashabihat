@@ -2556,15 +2556,53 @@ function bindGoal(){main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()
   if($("#tjQ"))$("#tjQ").onclick=()=>{QCFG.sec="t";ls.set("qcfg",QCFG);go("quiz")};
   if($("#hsQ")){$("#hsQ").oninput=e=>uSearch(e.target.value);$("#hsQ").onfocus=uSearchPrep}}
 
+/* ---------- بطاقة صورة لبيت السخاوي وآياته (للإرسال) ---------- */
+async function sakhCard(vi){const v=PO.verses[vi],arr=Q.sakh[vi];
+  try{await Promise.all(['700 40px "Amiri"','400 40px "AmiriQuran"','700 40px "Plex"','500 30px "Plex"','700 50px "Kufi"'].map(f=>document.fonts.load(f,"بسم")))}catch(e){}
+  const W=1080,P=70,IW=W-2*P;const m=document.createElement("canvas").getContext("2d");m.direction="rtl";
+  const words=t=>t.split(/\s+/).filter(Boolean).map(t=>({t}));
+  const fB='700 50px "Amiri"',fQ='400 46px "AmiriQuran"',lhB=88,lhQ=92;
+  const bA=lrWrap(m,words(v.a),IW-80,()=>fB),bB=lrWrap(m,words(v.b),IW-80,()=>fB);
+  const ay=arr.map(i=>{const ws=words(TEXT[i]);ws.push({t:`﴿${AR(AYA_OF[i])}﴾`,n:1});const fo=w=>w.n?'400 34px "AmiriQuran"':fQ;return {i,fo,ls:lrWrap(m,ws,IW-70,fo)}});
+  let H=250;const bayH=(bA.length+bB.length)*lhB+70;H+=bayH+60;H+=64;ay.forEach(a=>H+=a.ls.length*lhQ+120+28);H+=190;
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.direction="rtl";
+  // الخلفية
+  x.fillStyle="#f7f1e3";x.fillRect(0,0,W,H);x.strokeStyle="rgba(184,145,58,.10)";x.lineWidth=2;for(let k=-H;k<W+H;k+=70){x.beginPath();x.moveTo(k,0);x.lineTo(k+H,H);x.stroke();x.beginPath();x.moveTo(k,0);x.lineTo(k-H,H);x.stroke()}
+  const g=x.createLinearGradient(0,0,0,210);g.addColorStop(0,"#13695d");g.addColorStop(1,"#0c4a42");x.fillStyle=g;x.fillRect(0,0,W,210);
+  x.fillStyle="#d6b162";x.fillRect(0,210,W,6);
+  x.textAlign="center";x.textBaseline="middle";x.fillStyle="#f2cd6b";x.font='700 50px "Kufi"';x.fillText("منظومة السخاوي",W/2,78);
+  x.fillStyle="#e8dcc0";x.font='500 30px "Plex"';x.fillText("هداية المرتاب في متشابه القرآن",W/2,148);
+  // البيت
+  let y=250;x.fillStyle="#fffdf7";lrRR(x,P,y,IW,bayH,30);x.fill();x.strokeStyle="#d6b162";x.lineWidth=3;x.stroke();
+  const tag=`البيت ${AR(vi+1)}`;x.font='700 30px "Plex"';const tw=x.measureText(tag).width+50;x.fillStyle="#0f5c52";lrRR(x,W/2-tw/2,y-24,tw,48,24);x.fill();x.fillStyle="#f2cd6b";x.textAlign="center";x.fillText(tag,W/2,y+1);
+  lrDraw(x,bA,W/2,y+40,lhB,()=>fB,()=>"#3b2f17");lrDraw(x,bB,W/2,y+40+bA.length*lhB,lhB,()=>fB,()=>"#3b2f17");
+  y+=bayH+60;x.textAlign="center";x.fillStyle="#0f5c52";x.font='700 34px "Plex"';x.fillText(arr.length>1?"الآيات التي يقصدها":"الآية التي يقصدها",W/2,y);y+=64;
+  ay.forEach(a=>{const h=a.ls.length*lhQ+120;x.fillStyle="#ffffff";lrRR(x,P,y,IW,h,26);x.fill();x.strokeStyle="rgba(15,92,82,.25)";x.lineWidth=2;x.stroke();
+    x.fillStyle="#d6b162";x.fillRect(W-P-8,y+20,8,h-40);
+    lrDraw(x,a.ls,W/2,y+26,lhQ,a.fo,w=>w.n?"#b8913a":"#1d2725");
+    x.textAlign="center";x.textBaseline="middle";x.fillStyle="#0f5c52";x.font='600 30px "Plex"';x.fillText(`سورة ${NAMES[SURA_OF[a.i]]} · الآية ${AR(AYA_OF[a.i])}`,W/2,y+h-38);y+=h+28});
+  // التذييل
+  y=H-150;x.fillStyle="#0c4a42";x.fillRect(0,y,W,150);x.fillStyle="#d6b162";x.fillRect(0,y,W,5);
+  x.textAlign="center";x.fillStyle="#f2cd6b";x.font='700 38px "Kufi"';x.fillText("الجامع لعلوم القرآن",W/2,y+50);
+  x.fillStyle="#e8dcc0";x.font='400 22px "Plex"';x.fillText("ربط البيت بالآيات آلي من التطبيق — تأكد من الآية قبل الاعتماد عليها",W/2,y+96);
+  x.direction="ltr";x.font='500 22px "Plex"';x.fillStyle="#cfc3a6";x.fillText("elghamry-apps.github.io/mutashabihat",W/2,y+128);
+  return c}
+async function sakhSend(vi){const b=$("#bsh");if(b){b.disabled=true;b.textContent="جارٍ تجهيز الصورة…"}
+  try{const c=await sakhCard(vi);const blob=await new Promise(r=>c.toBlob(r,"image/png"));const name=`السخاوي - البيت ${vi+1}.png`;const file=new File([blob],name,{type:"image/png"});
+    const url=location.origin+location.pathname+`#bt=${vi+1}`;const text=`📜 منظومة السخاوي — البيت ${AR(vi+1)} والآيات التي يقصدها\n${url}`;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(e){if(e&&e.name!=="AbortError"){try{await navigator.share({files:[file]})}catch(_){}}}}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("حُفظت الصورة على جهازك")}}
+  catch(e){toast("تعذّر تجهيز الصورة")}
+  if(b){b.disabled=false;b.textContent="📤 أرسل البيت وآياته (صورة)"}}
+
 /* ---------- المنظومة ---------- */
 const PO=Q.poem;
 function sakhSheet(vi){const v=PO.verses[vi],arr=Q.sakh[vi];
-  SHEET_SHR={t:`📜 من منظومة السخاوي «هداية المرتاب» في متشابه القرآن — البيت ${AR(vi+1)}:\n${v.a}\n${v.b}\n\nالآيات التي يقصدها:\n${arr.map(i=>`﴿${TEXT[i]}﴾ [${refp(i).replace(/<[^>]+>/g,"")}]`).join("\n")}\n\n(الربط بين البيت والآيات آلي من التطبيق، فتأكد من الآية قبل الاعتماد عليها)`,h:`#bt=${vi+1}`};
   openSheet(`<h3>البيت ${AR(vi+1)}</h3><div class="baytday" style="font-size:19px"><span>${v.a}</span><span>${v.b}</span></div>
   ${arr.map(i=>`<div class="cmp"><div class="ref"><b>${refp(i)}</b><span class="row" style="gap:12px"><button class="linkbtn" data-pl="${i}">▶ استمع</button><button class="linkbtn" data-go="${i}">افتحها</button>${GROUP_OF[i]?`<button class="linkbtn" data-gp="${i}">قارن</button>`:""}</span></div><div class="q">${TEXT[i]}</div></div>`).join("")}
   <div class="note">ربط آلي: بحث التطبيق عن كلمات البيت في السورة التي يذكرها، ولا يظهر هنا إلا ما تطابق بدرجة عالية. راجعتُ عيّنة منه فكانت صحيحة، لكن تأكد من الآية قبل الاعتماد عليها.</div>
-  <button class="btn gold" id="bsh" style="margin-top:10px;width:100%">📤 أرسل البيت وآياته</button><button class="btn light" style="margin-top:8px;width:100%" onclick="closeSheet()">إغلاق</button>`);
-  $("#bsh").onclick=shareCurrent;
+  <button class="btn gold" id="bsh" style="margin-top:10px;width:100%">📤 أرسل البيت وآياته (صورة)</button><button class="btn light" style="margin-top:8px;width:100%" onclick="closeSheet()">إغلاق</button>`);
+  $("#bsh").onclick=()=>sakhSend(vi);
   $("#sheet").querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>playFrom(+b.dataset.pl,true));
   $("#sheet").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{closeSheet();setTab("mushaf");openAt(+b.dataset.go)});
   $("#sheet").querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>showGroups(GROUP_OF[+b.dataset.gp]))}

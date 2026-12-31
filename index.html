@@ -96,6 +96,12 @@ nav.tabs button.on svg{filter:drop-shadow(0 2px 3px rgba(214,169,72,.5))}
 .hmore .c{width:46px;height:46px;border-radius:14px;background:var(--srcbg);color:var(--em2);display:flex;align-items:center;justify-content:center;flex:none}.hmore .c svg{width:26px;height:26px}
 .hmore .t{flex:1}.hmore b{display:block;font-size:18px}.hmore small{color:var(--muted);font-size:13.5px}.hmore .ar{font-size:22px;color:var(--gold3)}
 [data-theme=dark] .door b,[data-theme=dark] .hmore{color:var(--ink)}[data-theme=dark] .door .c,[data-theme=dark] .hmore .c{color:var(--gold2)}
+.lcats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.lcat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:"Plex";color:var(--ink);cursor:pointer}
+.lcat .c{width:42px;height:42px;border-radius:13px;background:var(--srcbg);color:var(--em2);display:flex;align-items:center;justify-content:center}.lcat .c svg{width:24px;height:24px}
+.lcat b{font-size:15.5px;line-height:1.3}.lcat small{font-size:11.5px;color:var(--muted)}
+.lcat.on{background:var(--em2);border-color:var(--em2);color:#fff}.lcat.on .c{background:rgba(255,255,255,.16);color:var(--gold2)}.lcat.on small{color:#f1e3cc}
+.lsd{margin:-2px 4px 8px;font-size:13.5px}
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh1);position:relative}
 .ctitle{font:700 18px/1.4 "Kufi",serif;color:var(--em2);margin:0 0 8px;display:flex;align-items:center;gap:8px}
@@ -563,7 +569,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script>
 <script>
 "use strict";
-const VERSION="3.28.0";
+const VERSION="3.28.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -904,23 +910,29 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   if(!window.LES){main.innerHTML=`<div class="card"><div class="muted">تعذّر تحميل الدروس — تأكد من الاتصال بالإنترنت.</div><button class="btn" id="rtry" style="margin-top:8px">إعادة المحاولة</button></div>`;$("#rtry").onclick=viewLessons;return}
   const li=(L,n,kind)=>`<button class="litem ${LDONE.has(L.id)?"done":""}" data-l="${kind}:${L.id}"><span class="ln">${LDONE.has(L.id)?"✓":AR(n)}</span><span><b>${L.t}</b><small>${kind=="taj"?(L.ex.length?AR(L.ex.length)+" أمثلة · ":"")+AR(L.quiz.length)+" أسئلة":(L.pairs.length?AR(L.pairs.length)+" أمثلة · ":"")+AR(L.quiz.length)+" أسئلة"}</small></span></button>`;
   const dt=LES.taj.filter(l=>LDONE.has(l.id)).length,dm=LES.mut.filter(l=>LDONE.has(l.id)).length;
-  main.innerHTML=`<div class="card"><div class="ctitle">دروس مبسّطة بأمثلة من المصحف</div><div class="muted">كل درس فيه شرح، وأمثلة ملوّنة بألوان التجويد تسمعها بصوت الحصري، وأسئلة قصيرة في آخره.</div>
-   <div class="stats" style="margin-top:10px"><div><b>${AR(dt)}/${AR(LES.taj.length)}</b><span>دروس التجويد</span></div><div><b>${AR(dm)}/${AR(LES.mut.length)}</b><span>دروس المتشابهات</span></div><div><b>${AR(LDONE.size)}</b><span>درساً أتممتها</span></div></div></div>
-  <div class="lsec">دروس المتشابهات</div>${LES.mut.map((L,n)=>li(L,n+1,"mut")).join("")}
-  <div class="lsec">دروس التجويد</div>${LES.taj.map((L,n)=>li(L,n+1,"taj")).join("")}
-  ${window.QRA?`<div class="lsec">القراءات</div><div class="muted" style="margin:-2px 4px 6px;font-size:13px">أصول كل رواية والفرق بينها وبين حفص، مع الاستماع لها.</div>
+  const dc=(d,n)=>d?`أتممت ${AR(d)} من ${AR(n)}`:`${AR(n)} ${n>=3&&n<=10?"دروس":"درساً"}`;
+  const SEC=[
+   {k:"mut",t:"المتشابهات",ic:"twin",d:dc(dm,LES.mut.length),h:`<div class="lsec">دروس المتشابهات</div><div class="muted lsd">كيف تفرّق بين الآيات المتقاربة في ألفاظها، مع أمثلة واختبار بعد كل درس.</div>${LES.mut.map((L,n)=>li(L,n+1,"mut")).join("")}`},
+   {k:"taj",t:"التجويد",ic:"cap",d:dc(dt,LES.taj.length),h:`<div class="lsec">دروس التجويد</div><div class="muted lsd">كل درس فيه شرح، وأمثلة ملوّنة بألوان التجويد تسمعها بصوت الحصري، وأسئلة قصيرة في آخره.</div>${LES.taj.map((L,n)=>li(L,n+1,"taj")).join("")}`},
+   ...(window.QRA?[{k:"qra",t:"القراءات",ic:"ear",d:`${AR(QRA.riw.length)} روايات`,h:`<div class="lsec">القراءات</div><div class="muted lsd">أصول كل رواية والفرق بينها وبين حفص، مع الاستماع لها.</div>
   ${QRA.riw.map((R,k)=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${AR(k+1)}</span><span><b>رواية ${R.n}</b><small>${R.id==="hafs"?"الرواية المعروضة في المصحف · للمقارنة":AR(R.usul.length)+" أصلاً · "+AR(R.farsh.length)+" أمثلة من الفرش · استماع"}</small></span></button>`).join("")}
-  <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`:""}
-  <div class="lsec">علوم القرآن</div>
-  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button><button class="litem" id="toAsb"><span class="ln">٢</span><span><b>أسباب النزول</b><small>ما نزلت الآية بسببه، مما صحّ سنده فقط · ١٨٨ موضعاً</small></span></button><button class="litem" id="toSn"><span class="ln">٣</span><span><b>أسماء السور</b><small>لماذا سُمّيت كل سورة باسمها؟ · ١١٤ سورة</small></span></button>
-  <div class="lsec">المتون</div>
+  <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`}]:[]),
+   {k:"ulum",t:"علوم القرآن",ic:"book",d:"٣ أبواب",h:`<div class="lsec">علوم القرآن</div>
+  <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button><button class="litem" id="toAsb"><span class="ln">٢</span><span><b>أسباب النزول</b><small>ما نزلت الآية بسببه، مما صحّ سنده فقط · ١٨٨ موضعاً</small></span></button><button class="litem" id="toSn"><span class="ln">٣</span><span><b>أسماء السور</b><small>لماذا سُمّيت كل سورة باسمها؟ · ١١٤ سورة</small></span></button>`},
+   {k:"mutun",t:"المتون",ic:"scroll",d:"٣ متون",h:`<div class="lsec">المتون</div>
   <button class="litem" id="toPoem"><span class="ln">١</span><span><b>منظومة السخاوي «هداية المرتاب»</b><small>في متشابه القرآن · ${AR(PO.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toTuhfa"><span class="ln">٢</span><span><b>متن «تحفة الأطفال» للجمزوري</b><small>في التجويد · ${AR(LES.tuhfa.verses.length)} بيتاً</small></span></button>
-  <button class="litem" id="toSht"><span class="ln">٣</span><span><b>متن الشاطبية «حرز الأماني ووجه التهاني»</b><small>في القراءات السبع · ١١٧٣ بيتاً</small></span></button>
-  ${FOOT()}`;
-  main.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.l.split(":");openLesson(k,id)});
-  main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));if($("#toCmp"))$("#toCmp").onclick=viewQCmp;
-  $("#toPoem").onclick=()=>{viewPoem()};$("#toTuhfa").onclick=viewTuhfa;$("#toSht").onclick=()=>viewSht();$("#toNsk").onclick=viewNsk;$("#toAsb").onclick=()=>viewAsb();$("#toSn").onclick=()=>viewSn()}
+  <button class="litem" id="toSht"><span class="ln">٣</span><span><b>متن الشاطبية «حرز الأماني ووجه التهاني»</b><small>في القراءات السبع · ١١٧٣ بيتاً</small></span></button>`}];
+  let cur=ls.get("ltab","mut");if(!SEC.some(x=>x.k===cur))cur="mut";
+  main.innerHTML=`<div class="muted" style="margin:0 4px 10px;font-size:15px">اختر نوع الدروس، فتظهر لك دروسه تحتها:</div>
+  <div class="lcats">${SEC.map(x=>`<button class="lcat" data-c="${x.k}"><span class="c">${dIc(x.ic)}</span><b>${x.t}</b><small>${x.d}</small></button>`).join("")}</div>
+  <div id="lbody"></div>${FOOT()}`;
+  const show=k=>{cur=k;ls.set("ltab",k);main.querySelectorAll(".lcat").forEach(b=>b.classList.toggle("on",b.dataset.c===k));$("#lbody").innerHTML=SEC.find(x=>x.k===k).h;
+    main.querySelectorAll("#lbody [data-l]").forEach(b=>b.onclick=()=>{const [k2,id]=b.dataset.l.split(":");openLesson(k2,id)});
+    main.querySelectorAll("#lbody [data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));const on=(id,f)=>{if($("#"+id))$("#"+id).onclick=f};
+    on("toCmp",viewQCmp);on("toPoem",()=>viewPoem());on("toTuhfa",viewTuhfa);on("toSht",()=>viewSht());on("toNsk",viewNsk);on("toAsb",()=>viewAsb());on("toSn",()=>viewSn())};
+  main.querySelectorAll(".lcat").forEach(b=>b.onclick=()=>{show(b.dataset.c);const y=$("#lbody").getBoundingClientRect().top+window.scrollY-90;if(window.scrollY>y)window.scrollTo({top:y,behavior:"smooth"})});
+  show(cur)}
 function tuhfaHTML(from,to){const T=LES.tuhfa;let h="",hi=0;for(let i=from;i<to;i++){
     T.heads.forEach(([p,t])=>{if(p===i&&to-from>12)h+=`<div class="bab">${t}</div>`});
     const v=T.verses[i];h+=`<div class="bayt"><span class="n">${AR(i+1)}</span><span>${v.a}</span><span class="h2">${v.b}</span></div>`}
@@ -1442,7 +1454,7 @@ function viewTools(){setHead("كل الأدوات",true);stack=[()=>go("home")];
 
 /* ---------- الرئيسية المبسّطة (٣.٢٨): ستة أبواب كبيرة ---------- */
 const DOORS=[["mushaf","المصحف","book"],["mut","المتشابهات","twin"],["les","الدروس","cap"],["quiz","اختبر نفسك","check"],["wird","وِردي اليومي","cal"],["listen","استمع","ear"]];
-const DI={book:'<path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',twin:'<rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/><path d="M6 9h2M6 13h2M16 9h2M16 13h2"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',ear:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="13" width="5" height="7" rx="2"/><rect x="16.5" y="13" width="5" height="7" rx="2"/>',tools:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'};
+const DI={book:'<path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',twin:'<rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/><path d="M6 9h2M6 13h2M16 9h2M16 13h2"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',ear:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="13" width="5" height="7" rx="2"/><rect x="16.5" y="13" width="5" height="7" rx="2"/>',scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v1H9"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7"/><path d="M9 11h7M9 15h5"/>',tools:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'};
 const dIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${DI[k]}</svg>`;
 /* ما يُفتح من «كل الأدوات» يرجع إليها لا إلى الرئيسية */
 let TOOLS_HOOK=false;function toolsHook(){if(TOOLS_HOOK)return;TOOLS_HOOK=true;

@@ -571,7 +571,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script>
 <script>
 "use strict";
-const VERSION="3.30.0";
+const VERSION="3.30.1";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -1113,12 +1113,17 @@ const exAy=(a,b)=>{let h="";for(let k=a;k<=b;k++)h+=`${TEXT[k]} <span class="ano
 function genExam(n){const pool=exPool(),P=new Set(pool),qs=[];let g=0;const used=new Set();const rnd=()=>pool[Math.floor(Math.random()*pool.length)];
   const sameS=(a,b)=>SURA_OF[a]===SURA_OF[b]&&P.has(b);const words=i=>TEXT[i].split(" ").length;
   const groups=shuffle(scopeGroups().filter(x=>x.s.every(i=>P.has(i))&&x.m.some(m=>m.every(i=>P.has(i)))));let gi=0;
-  while(qs.length<n&&g++<3000){const t=qs.length%3;
+  while(qs.length<n&&g++<3000){const t=qs.length%4;
     if(t===0){const i=rnd();let j=i+3+Math.floor(Math.random()*4);while(j>i+2&&!sameS(i,j))j--;if(j<=i+2||used.has(i)||words(i)<4)continue;const pre=exPrefix(i,pool);if(!pre)continue;used.add(i);
       const tail=TEXT[j].split(" ").slice(-2).join(" ");
       qs.push({kind:"self",prompt:"أكمل الآيات من قوله إلى قوله:",body:`<div class="q exq">${pre} … ← … ${tail}</div>`,answer:`<div class="muted">سورة ${NAMES[SURA_OF[i]]}، الآيات ${AR(AYA_OF[i])}–${AR(AYA_OF[j])}:</div>${exAy(i,j)}`,ex:""})}
     else if(t===1){const i=rnd();if(used.has(i)||words(i)<3)continue;const pre=exPrefix(i,pool);if(!pre)continue;let j=i+4;while(j>i&&!sameS(i,j))j--;used.add(i);
       qs.push({kind:"self",prompt:"أكمل الآية وبعدها ٤ آيات، واذكر اسم السورة:",body:`<div class="q exq">${pre} …</div>`,answer:`<div class="muted">سورة ${NAMES[SURA_OF[i]]}، الآيات ${AR(AYA_OF[i])}–${AR(AYA_OF[j])}:</div>${exAy(i,j)}`,ex:""})}
+    else if(t===3){const i=rnd();if(used.has(i)||words(i)<3)continue;const pw=k=>plain(TEXT[k]).split(" ");const nw=1+Math.floor(Math.random()*2);const key=pw(i).slice(0,nw).join(" ");
+      if(key.length<3)continue;const occ=pool.filter(k=>pw(k).slice(0,nw).join(" ")===key);if(occ.length>4||occ.length<2&&Math.random()<0.8)continue;occ.forEach(k=>used.add(k));
+      const pre=TEXT[i].split(" ").slice(0,nw).join(" ");const blk=k=>{let j=k+2;while(j>k&&!sameS(k,j))j--;return `<div class="muted">سورة ${NAMES[SURA_OF[k]]} ${AR(AYA_OF[k])}:</div>${exAy(k,j)}`};
+      qs.push({kind:"self",prompt:"أكمل الآية وبعدها آيتان، واذكر المتشابه إن وجد واسم السورة:",body:`<div class="q exq">${pre} …</div>`,
+        answer:(occ.length>1?`<div class="note" style="margin-bottom:6px">تبدأ بها ${occ.length==2?"آيتان":AR(occ.length)+" آيات"} في الأجزاء المختارة:</div>`:`<div class="note" style="margin-bottom:6px">لا متشابه لها في الأجزاء المختارة.</div>`)+occ.map(blk).join(""),ex:""})}
     else{if(gi>=groups.length){qs.push(null);continue}const G0=groups[gi++];const i=G0.s[0];if(used.has(i))continue;used.add(i);
       const pre=TEXT[i].split(" ").slice(0,Math.min(3,words(i))).join(" ");const nx=sameS(i,G0.s[G0.s.length-1]+1)?G0.s[G0.s.length-1]+1:null;
       const ms=G0.m.filter(m=>m.every(k=>P.has(k)));
@@ -1293,7 +1298,7 @@ function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>
 /* ---------- ما الجديد ---------- */
 const NEWS_ID="3.30";
 const NEWS=[
- {ic:"quiz",t:"اختبار الحلقة: مثل ورقة امتحان المعهد",d:"اختر أجزاءك (مثلاً الذاريات وتبارك) فيصنع لك التطبيق ورقة أسئلة: «أكمل من قوله إلى قوله»، و«أكمل الآية وبعدها ٤ آيات واذكر السورة»، و«أكمل الآية وبعدها آية واذكر متشابهها». تجيب من حفظك ثم ترى الإجابة وتقيّم نفسك.",w:"الاختبار ← المتشابهات ← «اختبار الحلقة».",go:()=>go("quiz")},
+ {ic:"quiz",t:"اختبار الحلقة: مثل ورقة امتحان المعهد",d:"اختر أجزاءك (مثلاً الذاريات وتبارك) فيصنع لك التطبيق ورقة أسئلة: «أكمل من قوله إلى قوله»، و«أكمل الآية وبعدها ٤ آيات واذكر السورة»، و«أكمل الآية وبعدها آية واذكر متشابهها»، و«أكمل وبعدها آيتان والمتشابه إن وجد». تجيب من حفظك ثم ترى الإجابة وتقيّم نفسك.",w:"الاختبار ← المتشابهات ← «اختبار الحلقة».",go:()=>go("quiz")},
  {ic:"quiz",t:"اختبارات جديدة: علوم القرآن والمتون",d:"في صفحة الاختبار قسمان جديدان: «علوم القرآن» (لماذا سُمّيت السورة؟ وأسماؤها الأخرى، وأسباب النزول) و«المتون» (أكمل البيت وأبواب تحفة الأطفال ومنظومة السخاوي والشاطبية). وفي آخر كل قسم من الدروس زر «اختبر نفسك».",w:"الاختبار ← «علوم القرآن» أو «المتون».",go:()=>go("quiz")},
  {ic:"home",t:"شكل جديد أهدأ وأسهل",d:"ألوان دافئة مريحة للعين، والرئيسية صارت ستة أبواب كبيرة: المصحف، المتشابهات، الدروس، اختبر نفسك، وِردي اليومي، استمع. وكل باقي الأدوات (مراجعة اليوم، التسميع، دفتر أخطائي، الإحصاءات…) في زر «كل الأدوات» أسفل الرئيسية. بياناتك وخططك كما هي.",w:"الرئيسية ← «كل الأدوات».",go:()=>go("home")},
  {ic:"cap",t:"شاهد الدرس بشكل فيديو",d:"في أعلى كل درس من دروس التجويد والمتشابهات زر «▶ شاهد الدرس»: يعرض الدرس جملة جملة، ثم الأمثلة من المصحف بتلاوة الشيخ الحصري، والكلمات المقصودة ملوّنة.",w:"الدروس ← افتح أي درس ← «▶ شاهد الدرس».",go:()=>go("lessons")},
@@ -2160,7 +2165,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <div class="card">${sec=="m"?`<div class="row"><span>المجال:</span><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>`:""}
   <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq">${[10,20,30].map(v=>`<button data-v="${v}" class="${QCFG.n==v?"on":""}">${AR(v)}</button>`).join("")}</div></div>
   <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ المستوى ${AR(cur)}</button></div>
-  ${sec=="m"?`<div class="card"><div class="ctitle">اختبار الحلقة (مثل ورقة امتحان المعهد)</div><div class="muted">على الأجزاء التي اخترتها في النطاق: «أكمل من قوله إلى قوله»، و«أكمل الآية وبعدها ٤ آيات واذكر السورة»، و«أكمل الآية وبعدها آية واذكر متشابهها». تجيب من حفظك ثم ترى الإجابة وتقيّم نفسك.</div><button class="btn" id="exQ" style="margin-top:8px">ابدأ اختبار الحلقة</button></div>`:""}
+  ${sec=="m"?`<div class="card"><div class="ctitle">اختبار الحلقة (مثل ورقة امتحان المعهد)</div><div class="muted">على الأجزاء التي اخترتها في النطاق: «أكمل من قوله إلى قوله»، و«أكمل الآية وبعدها ٤ آيات واذكر السورة»، و«أكمل الآية وبعدها آية واذكر متشابهها»، و«أكمل وبعدها آيتان والمتشابه إن وجد». تجيب من حفظك ثم ترى الإجابة وتقيّم نفسك.</div><button class="btn" id="exQ" style="margin-top:8px">ابدأ اختبار الحلقة</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: أكمل الفاصلة</div><div class="muted">صيغ متقاربة في أواخر الآيات مثل «ذلك الفوز العظيم» و«ذلك هو الفوز العظيم»، تختار الصحيحة منها.</div><button class="btn" id="fawQ" style="margin-top:8px">ابدأ التمرين</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: أكمل خاتمة الآية</div><div class="muted">آيات تُختم باسمين من الأسماء الحسنى، تظهر بلا خاتمتها فتختار الصحيحة من خواتيم متقاربة.</div><button class="btn" id="khwQ" style="margin-top:8px">ابدأ التمرين</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: استخرج الفروق بنفسك</div><div class="muted">تظهر لك آيتان متشابهتان، فتلمس كل كلمة مختلفة بينهما، ثم ترى التصحيح.</div><button class="btn" id="spot" style="margin-top:8px">ابدأ التمرين</button></div>

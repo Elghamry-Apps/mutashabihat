@@ -102,6 +102,7 @@ nav.tabs button.on svg{filter:drop-shadow(0 2px 3px rgba(214,169,72,.5))}
 .lcat b{font-size:15.5px;line-height:1.3}.lcat small{font-size:11.5px;color:var(--muted)}
 .lcat.on{background:var(--em2);border-color:var(--em2);color:#fff}.lcat.on .c{background:rgba(255,255,255,.16);color:var(--gold2)}.lcat.on small{color:#f1e3cc}
 .lsd{margin:-2px 4px 8px;font-size:13.5px}
+#sec.seg{display:grid;grid-template-columns:repeat(3,1fr)}#sec.seg button{white-space:nowrap}
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh1);position:relative}
 .ctitle{font:700 18px/1.4 "Kufi",serif;color:var(--em2);margin:0 0 8px;display:flex;align-items:center;gap:8px}
@@ -569,7 +570,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script>
 <script>
 "use strict";
-const VERSION="3.28.1";
+const VERSION="3.29.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -912,14 +913,14 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   const dt=LES.taj.filter(l=>LDONE.has(l.id)).length,dm=LES.mut.filter(l=>LDONE.has(l.id)).length;
   const dc=(d,n)=>d?`أتممت ${AR(d)} من ${AR(n)}`:`${AR(n)} ${n>=3&&n<=10?"دروس":"درساً"}`;
   const SEC=[
-   {k:"mut",t:"المتشابهات",ic:"twin",d:dc(dm,LES.mut.length),h:`<div class="lsec">دروس المتشابهات</div><div class="muted lsd">كيف تفرّق بين الآيات المتقاربة في ألفاظها، مع أمثلة واختبار بعد كل درس.</div>${LES.mut.map((L,n)=>li(L,n+1,"mut")).join("")}`},
-   {k:"taj",t:"التجويد",ic:"cap",d:dc(dt,LES.taj.length),h:`<div class="lsec">دروس التجويد</div><div class="muted lsd">كل درس فيه شرح، وأمثلة ملوّنة بألوان التجويد تسمعها بصوت الحصري، وأسئلة قصيرة في آخره.</div>${LES.taj.map((L,n)=>li(L,n+1,"taj")).join("")}`},
-   ...(window.QRA?[{k:"qra",t:"القراءات",ic:"ear",d:`${AR(QRA.riw.length)} روايات`,h:`<div class="lsec">القراءات</div><div class="muted lsd">أصول كل رواية والفرق بينها وبين حفص، مع الاستماع لها.</div>
+   {k:"mut",q:"m",t:"المتشابهات",ic:"twin",d:dc(dm,LES.mut.length),h:`<div class="lsec">دروس المتشابهات</div><div class="muted lsd">كيف تفرّق بين الآيات المتقاربة في ألفاظها، مع أمثلة واختبار بعد كل درس.</div>${LES.mut.map((L,n)=>li(L,n+1,"mut")).join("")}`},
+   {k:"taj",q:"t",t:"التجويد",ic:"cap",d:dc(dt,LES.taj.length),h:`<div class="lsec">دروس التجويد</div><div class="muted lsd">كل درس فيه شرح، وأمثلة ملوّنة بألوان التجويد تسمعها بصوت الحصري، وأسئلة قصيرة في آخره.</div>${LES.taj.map((L,n)=>li(L,n+1,"taj")).join("")}`},
+   ...(window.QRA?[{k:"qra",q:"q",t:"القراءات",ic:"ear",d:`${AR(QRA.riw.length)} روايات`,h:`<div class="lsec">القراءات</div><div class="muted lsd">أصول كل رواية والفرق بينها وبين حفص، مع الاستماع لها.</div>
   ${QRA.riw.map((R,k)=>`<button class="litem" data-r="${R.id}"><span class="ln" style="background:${R.color}">${AR(k+1)}</span><span><b>رواية ${R.n}</b><small>${R.id==="hafs"?"الرواية المعروضة في المصحف · للمقارنة":AR(R.usul.length)+" أصلاً · "+AR(R.farsh.length)+" أمثلة من الفرش · استماع"}</small></span></button>`).join("")}
   <button class="litem" id="toCmp"><span class="ln">⇄</span><span><b>مقارنة سريعة بين الروايات</b><small>جدول بأهم الفروق في الأصول</small></span></button>`}]:[]),
-   {k:"ulum",t:"علوم القرآن",ic:"book",d:"٣ أبواب",h:`<div class="lsec">علوم القرآن</div>
+   {k:"ulum",q:"u",t:"علوم القرآن",ic:"book",d:"٣ أبواب",h:`<div class="lsec">علوم القرآن</div>
   <button class="litem" id="toNsk"><span class="ln">١</span><span><b>الناسخ والمنسوخ</b><small>الآيات التي قيل بنسخها مع ترجيح ابن الجوزي · ١٤٧ موضعاً</small></span></button><button class="litem" id="toAsb"><span class="ln">٢</span><span><b>أسباب النزول</b><small>ما نزلت الآية بسببه، مما صحّ سنده فقط · ١٨٨ موضعاً</small></span></button><button class="litem" id="toSn"><span class="ln">٣</span><span><b>أسماء السور</b><small>لماذا سُمّيت كل سورة باسمها؟ · ١١٤ سورة</small></span></button>`},
-   {k:"mutun",t:"المتون",ic:"scroll",d:"٣ متون",h:`<div class="lsec">المتون</div>
+   {k:"mutun",q:"p",t:"المتون",ic:"scroll",d:"٣ متون",h:`<div class="lsec">المتون</div>
   <button class="litem" id="toPoem"><span class="ln">١</span><span><b>منظومة السخاوي «هداية المرتاب»</b><small>في متشابه القرآن · ${AR(PO.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toTuhfa"><span class="ln">٢</span><span><b>متن «تحفة الأطفال» للجمزوري</b><small>في التجويد · ${AR(LES.tuhfa.verses.length)} بيتاً</small></span></button>
   <button class="litem" id="toSht"><span class="ln">٣</span><span><b>متن الشاطبية «حرز الأماني ووجه التهاني»</b><small>في القراءات السبع · ١١٧٣ بيتاً</small></span></button>`}];
@@ -927,7 +928,8 @@ async function viewLessons(){setHead("الدروس",false);setShare("دروس ا
   main.innerHTML=`<div class="muted" style="margin:0 4px 10px;font-size:15px">اختر نوع الدروس، فتظهر لك دروسه تحتها:</div>
   <div class="lcats">${SEC.map(x=>`<button class="lcat" data-c="${x.k}"><span class="c">${dIc(x.ic)}</span><b>${x.t}</b><small>${x.d}</small></button>`).join("")}</div>
   <div id="lbody"></div>${FOOT()}`;
-  const show=k=>{cur=k;ls.set("ltab",k);main.querySelectorAll(".lcat").forEach(b=>b.classList.toggle("on",b.dataset.c===k));$("#lbody").innerHTML=SEC.find(x=>x.k===k).h;
+  const show=k=>{cur=k;ls.set("ltab",k);main.querySelectorAll(".lcat").forEach(b=>b.classList.toggle("on",b.dataset.c===k));const S0=SEC.find(x=>x.k===k);$("#lbody").innerHTML=S0.h+`<button class="btn gold" id="lqz" style="width:100%;margin-top:12px">📝 اختبر نفسك في ${S0.t}</button>`;
+    $("#lqz").onclick=()=>{QCFG.sec=S0.q;ls.set("qcfg",QCFG);go("quiz");setHead("الاختبار",true);stack=[()=>go("lessons")]};
     main.querySelectorAll("#lbody [data-l]").forEach(b=>b.onclick=()=>{const [k2,id]=b.dataset.l.split(":");openLesson(k2,id)});
     main.querySelectorAll("#lbody [data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r));const on=(id,f)=>{if($("#"+id))$("#"+id).onclick=f};
     on("toCmp",viewQCmp);on("toPoem",()=>viewPoem());on("toTuhfa",viewTuhfa);on("toSht",()=>viewSht());on("toNsk",viewNsk);on("toAsb",()=>viewAsb());on("toSn",()=>viewSn())};
@@ -1063,6 +1065,44 @@ function viewQCmp(){setHead("مقارنة الروايات",true);setShare("جد
   main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>viewRiwaya(b.dataset.r))}
 function genQR(lv,n){if(lv>=5)return window.SHATB?genSht(lv,n):[];const b=(QRA.q[lv]||[]).slice();return shuffle(b).slice(0,n).map(it=>{const q=bankQ(it);q.sec="q";q.lv=lv;return q})}
 async function startQR(lv,n){await Promise.all([loadJS("qiraat.js","QRA"),lv>=5?loadJS("shatibiya.js","SHATB"):null]);if(lv>=5&&!window.SHATB){toast("تعذّر تحميل الشاطبية — تأكد من الاتصال بالإنترنت");return}if(!window.QRA){toast("تعذّر تحميل أسئلة القراءات — تأكد من الاتصال بالإنترنت");return}runQZ(genQR(lv,n),"القراءات · المستوى "+AR(lv))}
+
+/* ---------- اختبارات علوم القرآن والمتون (٣.٢٩) ---------- */
+function poemQ(V,H,name,kind,i,doubt){if(doubt&&doubt.includes(i))return null;const v=V[i];if(!v||!v.a||!v.b)return null;
+  const babOf=j=>{let k=0;H.forEach((h,x)=>{if(j>=h[0])k=x});return k};const k=babOf(i);
+  if(kind==="tail"){const near=[];for(let j=Math.max(0,i-10);j<Math.min(V.length,i+11);j++)if(j!==i&&V[j].b&&plain(V[j].b)!==plain(v.b))near.push(j);
+    const others=shuffle(near).slice(0,3).map(j=>({label:V[j].b,k:plain(V[j].b)}));if(others.length<3)return null;
+    return {kind:"mcq",prompt:`أكمل البيت من ${name}:`,body:`<div class="bayq">${v.a}<span>…</span></div>`,opts:mkOpts({label:v.b,k:plain(v.b)},others),ans:"0",verse:true,ex:`البيت ${AR(i+1)} — ${H[k][1]}.`}}
+  const titles=[...new Set(H.map(h=>h[1]))].filter(t=>t!==H[k][1]);if(titles.length<3)return null;
+  return {kind:"mcq",prompt:`في أي باب من ${name} ورد هذا البيت؟`,body:`<div class="bayq">${v.a}<br>${v.b}</div>`,opts:mkOpts({label:H[k][1],k:H[k][1]},shuffle(titles).slice(0,3).map(t=>({label:t,k:t}))),ans:"0",ex:`البيت ${AR(i+1)} من ${H[k][1]}.`}}
+function genP(lv,n){const qs=[];let g=0;const used=new Set();
+  const src=lv<=2?{V:LES.tuhfa.verses,H:LES.tuhfa.heads,nm:"«تحفة الأطفال»"}:lv<=4?{V:PO.verses,H:PO.heads,nm:"منظومة السخاوي",d:PO.doubt}:null;
+  if(src){const lo=src.H[1]?src.H[1][0]:0,hi=src.H[src.H.length-1][0]>lo?src.H[src.H.length-1][0]:src.V.length;
+    while(qs.length<n&&g++<600){const i=lo+Math.floor(Math.random()*(hi-lo));if(used.has(i))continue;used.add(i);const q=poemQ(src.V,src.H,src.nm,lv%2?"tail":"bab",i,src.d);if(q)qs.push(q)}}
+  else{const V=SHATB.v;while(qs.length<n&&g++<600){const i=Math.floor(Math.random()*V.length);if(used.has(i))continue;used.add(i);const q=shtVQ(i,lv==5?"tail":"bab");if(q)qs.push(q)}}
+  return qs.map(q=>{q.sec="p";q.lv=lv;q.ex=q.ex||"";return q})}
+async function startP(lv,n){await Promise.all([loadJS("lessons.js","LES"),lv>=5?loadJS("shatibiya.js","SHATB"):null]);
+  if(!window.LES||lv>=5&&!window.SHATB){toast("تعذّر تحميل المتون — تأكد من الاتصال بالإنترنت");return}runQZ(genP(lv,n),"المتون · المستوى "+AR(lv))}
+const snMask=(t,s)=>{let r=t;SNMD[s][1].forEach(([ns])=>ns.forEach(x=>{if(x.length>2)r=r.split(x).join("…")}));return r};
+function genU(lv,n){const qs=[];let g=0;const used=new Set();
+  if(lv==1){while(qs.length<n&&g++<600){const s=Math.floor(Math.random()*114);if(used.has(s))continue;used.add(s);const m=SNMD[s][1][0];if(!m||!m[1]||!m[2]||m[2].length<18)continue;
+      const why=snMask(m[2],s);if(why.length<14)continue;const others=shuffle([...Array(114).keys()].filter(x=>x!==s)).slice(0,3).map(x=>({label:"سورة "+NAMES[x],k:"s"+x}));
+      qs.push({kind:"mcq",prompt:"هذا سبب تسمية أي سورة؟",body:`<div class="note" style="font-size:17px">${why}</div>`,opts:mkOpts({label:"سورة "+NAMES[s],k:"s"+s},others),ans:"0",ex:`سُمّيت «${m[0][0]}» ${m[2]}.`})}}
+  else if(lv==2){while(qs.length<n&&g++<800){const s=Math.floor(Math.random()*114);const L=SNMD[s][1];if(L.length<2)continue;const j=1+Math.floor(Math.random()*(L.length-1)),[ns,t,w]=L[j],nm=ns[0];
+      if(used.has(nm))continue;used.add(nm);const own=new Set(L.flatMap(x=>x[0]));const pool=[];for(let x=0;x<114;x++)if(x!==s)SNMD[x][1].forEach(y=>{if(!own.has(y[0][0]))pool.push(y[0][0])});
+      const others=shuffle([...new Set(pool)]).slice(0,3).map(x=>({label:x,k:x}));
+      qs.push({kind:"mcq",prompt:`أيّ هذه من أسماء سورة ${NAMES[s]}؟`,body:"",opts:mkOpts({label:nm,k:nm},others),ans:"0",ex:`من أسمائها «${nm}»${w?" "+w:""} — ${t?"اسم توقيفي (ورد في السنة أو عن الصحابة)":"اسم اجتهادي من العلماء"}.`})}}
+  else{const E=ASBD.map((e,k)=>k).filter(k=>ASBD[k][1]&&ASBD[k][4].length);
+    while(qs.length<n&&g++<800){const k=E[Math.floor(Math.random()*E.length)];if(used.has(k))continue;used.add(k);const e=ASBD[k];
+      const tv=(e[3].match(/\{([^}]*)\}/)||[])[1];if(!tv)continue;const tk=plain(tv).split(" ").slice(0,3).join(" ");let p=null,bi=-1;
+      for(const x of e[4]){const re=/\{([^}]*)\}/g;let mm;while((mm=re.exec(x))){if(plain(mm[1]).startsWith(tk)){p=x;bi=mm.index;break}}if(p)break}if(!p)continue;let st=Math.max(0,bi-320);if(st>0)st=p.indexOf(" ",st)+1;
+      let pre=p.slice(st,bi).replace(/\s+/g," ").trim();const ai2=pre.lastIndexOf(" عن ");if(ai2>=0){if(pre.length-ai2<=70)continue;pre=pre.slice(ai2+1);st=1}if(/حدثنا|أخبرنا/.test(pre.slice(-60)))continue;
+      if(pre.length<70)continue;let t=(st>0?"… ":"")+pre+" ﴿…﴾";t=t.replace(/\{[^}]*\}/g,"﴿…﴾");
+      const ai=e2i(e);const lab=i=>{const w=TEXT[i].split(" ");return (w.length>11?w.slice(0,11).join(" ")+" …":TEXT[i])+` <small class="muted">(${ref(i)})</small>`};
+      const oth=shuffle(E.filter(x=>x!==k&&ASBD[x][0]!==e[0])).slice(0,3).map(x=>{const i=e2i(ASBD[x]);return {label:lab(i),k:"a"+i}});
+      qs.push({kind:"mcq",prompt:"في أي آية نزل هذا السبب؟",body:`<div class="note" style="font-size:15.5px;line-height:1.9">${t}</div>`,opts:mkOpts({label:lab(ai),k:"a"+ai},oth),ans:"0",quran:true,small:true,ex:`${asbRef(e)} — من «الصحيح المسند من أسباب النزول» للوادعي.`})}}
+  return qs.map(q=>{q.sec="u";q.lv=lv;return q})}
+const e2i=e=>STARTS[e[0]-1]+e[1]-1;
+async function startU(lv,n){const ok=lv<=2?await snLoad():await asbLoad();if(!ok){toast("تعذّر تحميل البيانات — تأكد من الاتصال بالإنترنت");return}runQZ(genU(lv,n),"علوم القرآن · المستوى "+AR(lv))}
 
 /* ---------- خواتيم الآيات بالأسماء الحسنى ---------- */
 const KHW_HINT={"غفور رحيم":"تأتي غالباً بعد التوبة أو الرخصة أو الاستثناء.","عزيز حكيم":"تأتي غالباً بعد الأحكام والعقوبات، وبعد ذكر قدرة الله وتدبيره.","سميع عليم":"تأتي غالباً بعد الأقوال والدعاء والنيّات.","عليم حكيم":"تأتي غالباً بعد التشريع وبيان الأحكام.","عزيز رحيم":"في الشعراء بعد كل قصة: عزّة في إهلاك المكذّبين، ورحمة بإنجاء المؤمنين.","سميع بصير":"تأتي غالباً بعد ذكر الأقوال والأفعال.","تواب رحيم":"تأتي غالباً بعد ذكر التوبة.","غني حميد":"تأتي غالباً بعد الإنفاق أو الكفر والإعراض: الله غنيّ عن خلقه، محمود.","حكيم عليم":"أقل من «عليم حكيم»، وأكثر مواضعها في الأنعام.","رحيم غفور":"موضع واحد بهذا الترتيب: سبأ ٢."};
@@ -1228,8 +1268,9 @@ function genFaw(n,fi,cur){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.28";
+const NEWS_ID="3.29";
 const NEWS=[
+ {ic:"quiz",t:"اختبارات جديدة: علوم القرآن والمتون",d:"في صفحة الاختبار قسمان جديدان: «علوم القرآن» (لماذا سُمّيت السورة؟ وأسماؤها الأخرى، وأسباب النزول) و«المتون» (أكمل البيت وأبواب تحفة الأطفال ومنظومة السخاوي والشاطبية). وفي آخر كل قسم من الدروس زر «اختبر نفسك».",w:"الاختبار ← «علوم القرآن» أو «المتون».",go:()=>go("quiz")},
  {ic:"home",t:"شكل جديد أهدأ وأسهل",d:"ألوان دافئة مريحة للعين، والرئيسية صارت ستة أبواب كبيرة: المصحف، المتشابهات، الدروس، اختبر نفسك، وِردي اليومي، استمع. وكل باقي الأدوات (مراجعة اليوم، التسميع، دفتر أخطائي، الإحصاءات…) في زر «كل الأدوات» أسفل الرئيسية. بياناتك وخططك كما هي.",w:"الرئيسية ← «كل الأدوات».",go:()=>go("home")},
  {ic:"cap",t:"شاهد الدرس بشكل فيديو",d:"في أعلى كل درس من دروس التجويد والمتشابهات زر «▶ شاهد الدرس»: يعرض الدرس جملة جملة، ثم الأمثلة من المصحف بتلاوة الشيخ الحصري، والكلمات المقصودة ملوّنة.",w:"الدروس ← افتح أي درس ← «▶ شاهد الدرس».",go:()=>go("lessons")},
  {ic:"share",t:"أرسل الدرس كفيديو",d:"بعد مشاهدة الدرس اضغط «📤 أرسل الدرس كفيديو»، فيصنع التطبيق فيديو للدرس بالتلاوة ترسله على واتساب أو تحفظه. يستغرق التجهيز نفس طول الدرس، فاترك الشاشة مفتوحة.",w:"آخر عرض الدرس ← «📤 أرسل الدرس كفيديو».",go:()=>go("lessons")},
@@ -2006,14 +2047,14 @@ function bindBackup(){$("#bkE").onclick=exportBackup;$("#bkI").onclick=()=>$("#b
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function chLink(c){const p=new URLSearchParams({s:c.s,l:String(c.l),n:String(c.n),r:String(c.r),j:c.j.join(","),o:c.o?"1":"0"});if(c.f)p.set("f",c.f);return location.origin+location.pathname+"#ch?"+p.toString()}
 function chParse(h){if(!h.startsWith("#ch?"))return null;const p=new URLSearchParams(h.slice(4));const s=p.get("s"),l=p.get("l"),n=+p.get("n"),r=+p.get("r");
-  if(!["m","t","n","q"].includes(s)||!r||!(n>0&&n<=30))return null;const lv=l==="spot"||l==="khw"||l==="faw"?l:+l;if(lv!=="spot"&&lv!=="khw"&&lv!=="faw"&&!(lv>=1&&lv<=LVN[s].length))return null;
+  if(!["m","t","n","q","u","p"].includes(s)||!r||!(n>0&&n<=30))return null;const lv=l==="spot"||l==="khw"||l==="faw"?l:+l;if(lv!=="spot"&&lv!=="khw"&&lv!=="faw"&&!(lv>=1&&lv<=LVN[s].length))return null;
   return {s,l:lv,n,r,j:(p.get("j")||"").split(",").filter(Boolean).map(Number).filter(x=>x>=0&&x<30),o:p.get("o")!=="0",f:(p.get("f")||"").slice(0,60)}}
 const chDesc=c=>`${SECN[c.s]} · ${c.l==="spot"?"استخرج الفروق":c.l==="khw"?"أكمل خاتمة الآية":c.l==="faw"?"أكمل الفاصلة":"المستوى "+AR(c.l)} · ${AR(c.n)} أسئلة`;
 function chScope(c){if(!c.j.length||c.j.length>=30)return "كل المصحف";return "الأجزاء "+c.j.slice().sort((a,b)=>a-b).map(x=>AR(x+1)).join("، ")}
-async function chGen(c){await Promise.all([loadJS("karmani.js","KRM"),c.l==="khw"?loadJS("khawatim.js","KHW"):null,c.l==="faw"?fawLoad(true):null,c.s==="q"&&c.l>=5?loadJS("shatibiya.js","SHATB"):null,c.s=="t"?Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]):null,c.s=="n"?loadJS("tafsir.js","TFS"):null,c.s=="q"?loadJS("qiraat.js","QRA"):null]);
-  if(c.s=="t"&&(!window.LES||!window.LVL||((c.l==2||c.l==3)&&!window.TAJ))||c.s=="n"&&!window.TFS||c.s=="q"&&!window.QRA){toast("تعذّر تحميل بيانات التحدي — تأكد من الاتصال بالإنترنت");return null}
+async function chGen(c){await Promise.all([loadJS("karmani.js","KRM"),c.l==="khw"?loadJS("khawatim.js","KHW"):null,c.l==="faw"?fawLoad(true):null,c.s==="q"&&c.l>=5?loadJS("shatibiya.js","SHATB"):null,c.s=="t"?Promise.all([loadJS("lessons.js","LES"),loadJS("levels.js","LVL"),loadTaj()]):null,c.s=="n"?loadJS("tafsir.js","TFS"):null,c.s=="q"?loadJS("qiraat.js","QRA"):null,c.s=="u"?(c.l<=2?snLoad():asbLoad()):null,c.s=="p"?Promise.all([loadJS("lessons.js","LES"),c.l>=5?loadJS("shatibiya.js","SHATB"):null]):null]);
+  if(c.s=="t"&&(!window.LES||!window.LVL||((c.l==2||c.l==3)&&!window.TAJ))||c.s=="n"&&!window.TFS||c.s=="q"&&!window.QRA||c.s=="u"&&(c.l<=2?!window.SNMD:!window.ASBD)||c.s=="p"&&(!window.LES||c.l>=5&&!window.SHATB)){toast("تعذّر تحميل بيانات التحدي — تأكد من الاتصال بالإنترنت");return null}
   const sv=[...JS_],so=JONLY,rnd=Math.random;JS_.clear();c.j.forEach(x=>JS_.add(x));JONLY=c.o;Math.random=mulberry(c.r);
-  try{if(c.l==="khw"){if(!window.KHW)return null;khwPrep();return genKhw(c.n)}if(c.l==="faw"){if(!window.FAW)return null;fawPrep();return genFaw(c.n,null,true)}return c.s=="m"?genM(scopeGroups(),c.l,c.n,true):c.s=="t"?genT(c.l,c.n):c.s=="q"?genQR(c.l,c.n):genN(c.l,c.n)}
+  try{if(c.l==="khw"){if(!window.KHW)return null;khwPrep();return genKhw(c.n)}if(c.l==="faw"){if(!window.FAW)return null;fawPrep();return genFaw(c.n,null,true)}return c.s=="m"?genM(scopeGroups(),c.l,c.n,true):c.s=="t"?genT(c.l,c.n):c.s=="q"?genQR(c.l,c.n):c.s=="u"?genU(c.l,c.n):c.s=="p"?genP(c.l,c.n):genN(c.l,c.n)}
   finally{Math.random=rnd;JS_.clear();sv.forEach(x=>JS_.add(x));JONLY=so}}
 async function startChallenge(c){const qs=await chGen(c);if(!qs)return;if(!qs.length){toast("لم يمكن إنشاء أسئلة لهذا التحدي");return}
   tab="quiz";runQZ(qs,"تحدّي الحلقة");QZ.ch=c;QZ.t0=Date.now()}
@@ -2074,11 +2115,13 @@ function makeQ(g,type){
   return null}
 let QZ=null;
 QS.lv=QS.lv||{};
-const SECN_LV0={m:1,t:1,n:1,q:1};
+const SECN_LV0={m:1,t:1,n:1,q:1,u:1,p:1};
 const QCFG=Object.assign({sec:"m",lv:{m:1,t:1,n:1},n:10},ls.get("qcfg",{}));
 for(const k in SECN_LV0)if(!QCFG.lv[k])QCFG.lv[k]=1;
-const SECN={m:"المتشابهات",t:"التجويد",n:"المعاني",q:"القراءات"};
-const LVN={m:[["في أي سورة؟ وما الكلمة المختلفة؟","تمييز الموضع وكلمة الفرق"],["أكمل الآية من موضع الاختلاف","تظهر لك بداية الآية وتختار تكملتها الصحيحة"],["النص الصحيح والآية التالية","تختار نص الآية كما في سورتها، أو الآية التي تليها"],["الفراغات المتعددة والآية السابقة","كل كلمات الفرق محذوفة مرة واحدة، أو تختار الآية التي قبلها"],["اكتب من حفظك","تكتب بنفسك الجزء المختلف دون خيارات"]],
+const SECN={m:"المتشابهات",t:"التجويد",n:"المعاني",q:"القراءات",u:"علوم القرآن",p:"المتون"};
+const LVN={u:[["أسماء السور: لماذا سُمّيت؟","تقرأ سبب التسمية وتختار السورة"],["أسماء أخرى للسور","تختار الاسم الذي هو من أسماء السورة المذكورة"],["أسباب النزول","تقرأ سبب النزول وتختار الآية التي نزلت فيه"]],
+ p:[["تحفة الأطفال: أكمل البيت","تظهر بداية البيت وتختار تكملته"],["تحفة الأطفال: الأبواب","في أي باب من التحفة ورد البيت؟"],["منظومة السخاوي: أكمل البيت","تظهر بداية البيت وتختار تكملته"],["منظومة السخاوي: الأبواب","في أي باب من المنظومة ورد البيت؟"],["الشاطبية: أكمل البيت","تظهر بداية البيت وتختار تكملته"],["الشاطبية: الأبواب","في أي باب من الشاطبية ورد البيت؟"]],
+m:[["في أي سورة؟ وما الكلمة المختلفة؟","تمييز الموضع وكلمة الفرق"],["أكمل الآية من موضع الاختلاف","تظهر لك بداية الآية وتختار تكملتها الصحيحة"],["النص الصحيح والآية التالية","تختار نص الآية كما في سورتها، أو الآية التي تليها"],["الفراغات المتعددة والآية السابقة","كل كلمات الفرق محذوفة مرة واحدة، أو تختار الآية التي قبلها"],["اكتب من حفظك","تكتب بنفسك الجزء المختلف دون خيارات"]],
  t:[["التعريفات والحروف","أساسيات أحكام النون والميم والمدّ واللام"],["ما حكم الحرف المعلَّم؟","آية من نطاقك وتحت حرف منها خط، وتختار حكمه"],["استخرج من الآيات","تلمس كل كلمة فيها الحكم المطلوب"],["أكمل الفراغ وأبيات التحفة","أنواع المدود ومراتب الغنّة والتفخيم والترقيق"],["مستوى الجزرية","المخارج والصفات واللحن ومراتب القراءة والوقف والابتداء"],["اختبار على مقطع","مثل ورقة امتحان الحلقة: مقطع من أول سورة وأسئلة متنوعة عليه"]],
  q:[["القرّاء والرواة","من روى عن مَن، وأين تنتشر كل رواية"],["أصول الروايات","المدود والهمز وميم الجمع والإمالة والبسملة"],["كيف تُقرأ الكلمة؟","تطبيق الأصول والفرش على كلمات من المصحف"],["المقارنة بين الروايات","أيّ رواية تقرأ بكذا؟"],["الشاطبية: أكمل البيت","أبيات المقدمة والأصول: تختار الشطر الثاني"],["الشاطبية: الرموز والأبواب","رموز القرّاء في الشاطبية، وفي أي باب ورد البيت"],["الشاطبية: الفرش","أكمل البيت والبيت الذي يليه من فرش الحروف"]],
  n:[["معنى وآيات من سور مختلفة","تقرأ المعنى من التفسير الميسّر وتختار آيته"],["الخيارات من السورة نفسها","الآيات أقرب في الموضوع"],["آيات متجاورة","الخيارات آيات متتالية، فتحتاج دقة في الفهم"]]};
@@ -2089,7 +2132,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <div class="seg" id="sec">${Object.keys(SECN).map(k=>`<button data-v="${k}" class="${k==sec?"on":""}">${SECN[k]}</button>`).join("")}</div>
   <div class="card"><div class="ctitle">اختر المستوى</div><div class="muted" style="margin-bottom:6px">كل مستوى أعمق من الذي قبله. ابدأ من حيث يناسبك، والنسبة بجانب كل مستوى هي صوابك فيه.</div>
   ${LVN[sec].map(([t,d],k)=>{const a=lvAcc(sec+(k+1));return `<button class="lvb ${cur==k+1?"on":""}" data-l="${k+1}"><span class="ln">${AR(k+1)}</span><span class="lt"><b>${t}</b><small>${d}</small></span><span class="la">${a==null?"—":AR(a)+"٪"}</span></button>`}).join("")}</div>
-  ${sec=="q"||sec=="t"&&(cur==1||cur>=4)?"":scopeHTML(false)}
+  ${sec=="q"||sec=="u"||sec=="p"||sec=="t"&&(cur==1||cur>=4)?"":scopeHTML(false)}
   <div class="card">${sec=="m"?`<div class="row"><span>المجال:</span><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>`:""}
   <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq">${[10,20,30].map(v=>`<button data-v="${v}" class="${QCFG.n==v?"on":""}">${AR(v)}</button>`).join("")}</div></div>
   <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ المستوى ${AR(cur)}</button></div>
@@ -2101,6 +2144,8 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <button class="btn" id="rv" style="margin-top:8px" ${QS.mist.length?"":"disabled"}>راجع أخطائي</button></div>`:""}
   <div class="card"><div class="ctitle">${svgI("users")} تحدَّ حلقتك</div><div class="muted">أرسل رابطاً فيه أسئلة هذا المستوى نفسها لأصدقائك أو طلابك، وكل واحد يرسل نتيجته ووقته.</div><button class="btn" id="chB" style="margin-top:8px">أنشئ رابط تحدٍّ</button></div>
   ${sec=="q"?`<div class="note">أسئلة القراءات من طريق الشاطبية لروايات حفص وورش وقالون والدوري عن أبي عمرو، وتجد شرحها في «الدروس» ← القراءات. ${"والقراءات تُتلقّى بالمشافهة، فاعرض ما تتعلّمه على شيخ مُتقن."}</div>`:""}
+  ${sec=="u"?`<div class="note">أسماء السور من «معالم السور» لفايز السريح، وأسباب النزول مما صحّ سنده في «الصحيح المسند من أسباب النزول» للوادعي. ولم نضع أسئلة على الناسخ والمنسوخ لكثرة الخلاف فيه.</div>`:""}
+  ${sec=="p"?`<div class="note">أبيات «تحفة الأطفال» للجمزوري، ومنظومة السخاوي «هداية المرتاب»، والشاطبية «حرز الأماني». وتجد نصوصها كاملة في «الدروس» ← المتون.</div>`:""}
   ${sec=="n"?`<div class="note">المعاني من «التفسير الميسّر» (مجمع الملك فهد). يُحمَّل أول مرة من الإنترنت ثم يعمل بدونه.</div>`:""}
   ${sec=="t"&&cur>=4?`<div class="note">أسئلة هذا المستوى من متن «تحفة الأطفال» و«المقدمة الجزرية» وما تقرّر في كتب التجويد لرواية حفص من طريق الشاطبية، وبعد كل سؤال شرح قصير.</div>`:""}`;
   const save=()=>ls.set("qcfg",QCFG);
@@ -2109,7 +2154,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   $("#nq").querySelectorAll("button").forEach(b=>b.onclick=()=>{QCFG.n=+b.dataset.v;save();$("#nq").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
   if($("#jg"))bindScope(()=>{});
   $("#go").onclick=()=>{if(sec=="m"){const sc=$("#sc").value;let pool=scopeGroups();if(sc[0]=="s"){const s=+sc.slice(1);pool=pool.filter(g=>SURA_OF[g.s[0]]==s)}startM(pool,cur,QCFG.n)}
-    else if(sec=="t")startT(cur,QCFG.n);else if(sec=="q")startQR(cur,QCFG.n);else startN(cur,QCFG.n)};
+    else if(sec=="t")startT(cur,QCFG.n);else if(sec=="q")startQR(cur,QCFG.n);else if(sec=="u")startU(cur,QCFG.n);else if(sec=="p")startP(cur,QCFG.n);else startN(cur,QCFG.n)};
   $("#chB").onclick=newChallenge;
   if($("#khwQ"))$("#khwQ").onclick=()=>startKhw(QCFG.n);
   if($("#fawQ"))$("#fawQ").onclick=()=>startFaw(QCFG.n);

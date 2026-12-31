@@ -1096,7 +1096,7 @@ function genU(lv,n){const qs=[];let g=0;const used=new Set();
       const tv=(e[3].match(/\{([^}]*)\}/)||[])[1];if(!tv)continue;const tk=plain(tv).split(" ").slice(0,3).join(" ");let p=null,bi=-1;
       for(const x of e[4]){const re=/\{([^}]*)\}/g;let mm;while((mm=re.exec(x))){if(plain(mm[1]).startsWith(tk)){p=x;bi=mm.index;break}}if(p)break}if(!p)continue;let st=Math.max(0,bi-320);if(st>0)st=p.indexOf(" ",st)+1;
       let pre=p.slice(st,bi).replace(/\s+/g," ").trim();const ai2=pre.lastIndexOf(" عن ");if(ai2>=0){if(pre.length-ai2<=70)continue;pre=pre.slice(ai2+1);st=1}if(/حدثنا|أخبرنا/.test(pre.slice(-60)))continue;
-      if(pre.length<70)continue;let t=(st>0?"… ":"")+pre+" ﴿…﴾";t=t.replace(/\{[^}]*\}/g,"﴿…﴾");
+      if(pre.length<70)continue;let t=(st>0?"… ":"")+pre+" ﴿…﴾";t=t.replace(/\{[^}]*\}/g,"﴿…﴾");if(/\{/.test(pre))continue;
       const ai=e2i(e);const lab=i=>{const w=TEXT[i].split(" ");return (w.length>11?w.slice(0,11).join(" ")+" …":TEXT[i])+` <small class="muted">(${ref(i)})</small>`};
       const oth=shuffle(E.filter(x=>x!==k&&ASBD[x][0]!==e[0])).slice(0,3).map(x=>{const i=e2i(ASBD[x]);return {label:lab(i),k:"a"+i}});
       qs.push({kind:"mcq",prompt:"في أي آية نزل هذا السبب؟",body:`<div class="note" style="font-size:15.5px;line-height:1.9">${t}</div>`,opts:mkOpts({label:lab(ai),k:"a"+ai},oth),ans:"0",quran:true,small:true,ex:`${asbRef(e)} — من «الصحيح المسند من أسباب النزول» للوادعي.`})}}

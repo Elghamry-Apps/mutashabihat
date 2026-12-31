@@ -101,6 +101,7 @@ nav.tabs button.on svg{filter:drop-shadow(0 2px 3px rgba(214,169,72,.5))}
 .lcat .c{width:42px;height:42px;border-radius:13px;background:var(--srcbg);color:var(--em2);display:flex;align-items:center;justify-content:center}.lcat .c svg{width:24px;height:24px}
 .lcat b{font-size:15.5px;line-height:1.3}.lcat small{font-size:11.5px;color:var(--muted)}
 .lcat.on{background:var(--em2);border-color:var(--em2);color:#fff}.lcat.on .c{background:rgba(255,255,255,.16);color:var(--gold2)}.lcat.on small{color:#f1e3cc}
+.exq{font-size:calc(var(--qsize) * .95);text-align:center;background:var(--srcbg);border-radius:14px;padding:10px;margin:8px 0}
 .lsd{margin:-2px 4px 8px;font-size:13.5px}
 #sec.seg{display:grid;grid-template-columns:repeat(3,1fr)}#sec.seg button{white-space:nowrap}
 /* cards */
@@ -570,7 +571,7 @@ mark.exw{background:rgba(214,169,72,.3);border-radius:6px;padding:0 3px;color:in
 <script src="data.js"></script><script src="quran1.js"></script><script src="quran2.js"></script><script src="quran3.js"></script><script src="quran4.js"></script>
 <script>
 "use strict";
-const VERSION="3.29.0";
+const VERSION="3.30.0";
 const ICON={"home": "<path d=\"M4 20V11l8-7 8 7v9\"/><path d=\"M9.5 20v-5a2.5 2.5 0 0 1 5 0v5\"/>", "mushaf": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v13\"/>", "index": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/>", "quiz": "<path d=\"M9 11.5l2 2 4-4\"/><path d=\"M12 3l2.2 2.2H18v3.8l2.2 2.2-2.2 2.2V17h-3.8L12 19.2 9.8 17H6v-3.6L3.8 11.2 6 9V5.2h3.8z\"/>", "poem": "<path d=\"M5 5h14M5 10h9M5 15h14M5 20h9\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};ICON.cap='<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>';ICON.play='<path d="M8 5v14l11-7z"/>';ICON.palette='<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>';ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const Q=window.QDATA;
@@ -1104,6 +1105,28 @@ function genU(lv,n){const qs=[];let g=0;const used=new Set();
 const e2i=e=>STARTS[e[0]-1]+e[1]-1;
 async function startU(lv,n){const ok=lv<=2?await snLoad():await asbLoad();if(!ok){toast("تعذّر تحميل البيانات — تأكد من الاتصال بالإنترنت");return}runQZ(genU(lv,n),"علوم القرآن · المستوى "+AR(lv))}
 
+/* ---------- اختبار الحلقة: أسئلة مثل ورقة امتحان معاهد التحفيظ (تصحيح ذاتي) ---------- */
+function exPool(){const a=[];for(let i=0;i<TEXT.length;i++)if(!jsActive()||JS_.has(juzOf(i)))a.push(i);return a}
+function exPrefix(i,pool,min=2){const pw=k=>plain(TEXT[k]).split(" ");const w=pw(i);
+  for(let n=min;n<=Math.min(6,w.length-1);n++){const p=w.slice(0,n).join(" ");if(!pool.some(k=>k!==i&&pw(k).slice(0,n).join(" ")===p))return TEXT[i].split(" ").slice(0,n).join(" ")}return null}
+const exAy=(a,b)=>{let h="";for(let k=a;k<=b;k++)h+=`${TEXT[k]} <span class="ano">${AR(AYA_OF[k])}</span> `;return `<div class="q" style="font-size:calc(var(--qsize) * .85)">${h}</div>`};
+function genExam(n){const pool=exPool(),P=new Set(pool),qs=[];let g=0;const used=new Set();const rnd=()=>pool[Math.floor(Math.random()*pool.length)];
+  const sameS=(a,b)=>SURA_OF[a]===SURA_OF[b]&&P.has(b);const words=i=>TEXT[i].split(" ").length;
+  const groups=shuffle(scopeGroups().filter(x=>x.s.every(i=>P.has(i))&&x.m.some(m=>m.every(i=>P.has(i)))));let gi=0;
+  while(qs.length<n&&g++<3000){const t=qs.length%3;
+    if(t===0){const i=rnd();let j=i+3+Math.floor(Math.random()*4);while(j>i+2&&!sameS(i,j))j--;if(j<=i+2||used.has(i)||words(i)<4)continue;const pre=exPrefix(i,pool);if(!pre)continue;used.add(i);
+      const tail=TEXT[j].split(" ").slice(-2).join(" ");
+      qs.push({kind:"self",prompt:"أكمل الآيات من قوله إلى قوله:",body:`<div class="q exq">${pre} … ← … ${tail}</div>`,answer:`<div class="muted">سورة ${NAMES[SURA_OF[i]]}، الآيات ${AR(AYA_OF[i])}–${AR(AYA_OF[j])}:</div>${exAy(i,j)}`,ex:""})}
+    else if(t===1){const i=rnd();if(used.has(i)||words(i)<3)continue;const pre=exPrefix(i,pool);if(!pre)continue;let j=i+4;while(j>i&&!sameS(i,j))j--;used.add(i);
+      qs.push({kind:"self",prompt:"أكمل الآية وبعدها ٤ آيات، واذكر اسم السورة:",body:`<div class="q exq">${pre} …</div>`,answer:`<div class="muted">سورة ${NAMES[SURA_OF[i]]}، الآيات ${AR(AYA_OF[i])}–${AR(AYA_OF[j])}:</div>${exAy(i,j)}`,ex:""})}
+    else{if(gi>=groups.length){qs.push(null);continue}const G0=groups[gi++];const i=G0.s[0];if(used.has(i))continue;used.add(i);
+      const pre=TEXT[i].split(" ").slice(0,Math.min(3,words(i))).join(" ");const nx=sameS(i,G0.s[G0.s.length-1]+1)?G0.s[G0.s.length-1]+1:null;
+      const ms=G0.m.filter(m=>m.every(k=>P.has(k)));
+      qs.push({kind:"self",g:G0.n,grp:G0,prompt:"أكمل الآية وبعدها آية، واذكر متشابهها واسم السورة:",body:`<div class="q exq">${pre} …</div>`,
+        answer:`<div class="muted">سورة ${NAMES[SURA_OF[i]]} ${AR(AYA_OF[i])}${nx!=null?" وما بعدها":""}:</div>${exAy(G0.s[0],nx!=null?nx:G0.s[G0.s.length-1])}<div class="muted" style="margin-top:6px">المتشابه:</div>${ms.map(m=>`<div class="muted">سورة ${NAMES[SURA_OF[m[0]]]} ${AR(AYA_OF[m[0]])}</div>${exAy(m[0],m[m.length-1])}`).join("")}`,ex:""})}}
+  return qs.filter(Boolean).slice(0,n).map(q=>{q.sec="m";q.lv="x";return q})}
+function startExam(n){const qs=genExam(n);if(!qs.length){toast("اختر الأجزاء أولاً");return}runQZ(qs,"اختبار الحلقة — "+jsSummary())}
+
 /* ---------- خواتيم الآيات بالأسماء الحسنى ---------- */
 const KHW_HINT={"غفور رحيم":"تأتي غالباً بعد التوبة أو الرخصة أو الاستثناء.","عزيز حكيم":"تأتي غالباً بعد الأحكام والعقوبات، وبعد ذكر قدرة الله وتدبيره.","سميع عليم":"تأتي غالباً بعد الأقوال والدعاء والنيّات.","عليم حكيم":"تأتي غالباً بعد التشريع وبيان الأحكام.","عزيز رحيم":"في الشعراء بعد كل قصة: عزّة في إهلاك المكذّبين، ورحمة بإنجاء المؤمنين.","سميع بصير":"تأتي غالباً بعد ذكر الأقوال والأفعال.","تواب رحيم":"تأتي غالباً بعد ذكر التوبة.","غني حميد":"تأتي غالباً بعد الإنفاق أو الكفر والإعراض: الله غنيّ عن خلقه، محمود.","حكيم عليم":"أقل من «عليم حكيم»، وأكثر مواضعها في الأنعام.","رحيم غفور":"موضع واحد بهذا الترتيب: سبأ ٢."};
 let KHW_IDX=null;
@@ -1268,8 +1291,9 @@ function genFaw(n,fi,cur){const pool=[];FAW.forEach((f,k)=>{if(fi!=null&&k!==fi)
 async function startFaw(n,fi){if(!await fawLoad())return;const qs=genFaw(n,fi);if(!qs.length){toast("لا توجد مواضع في هذا النطاق");return}setTab("quiz");runQZ(qs,"أكمل الفاصلة")}
 function fawTsHint(i,k){const go=()=>{const h=(FAW_AT[i]||[]).find(([,,a,b])=>k>=a&&k<=b);if(!h)return;const f=FAW[h[0]],v=f.v[h[1]],mn=fawMin(f);toast(`فاصلة متشابهة: هنا «${v.l}» (${AR(v.o.length)}). والأقل في عائلتها «${mn.l}» (${AR(mn.o.length)}).`)};if(window.FAW){fawPrep();go()}else loadJS("fawasil.js","FAW").then(ok=>{if(ok){fawPrep();go()}})}
 /* ---------- ما الجديد ---------- */
-const NEWS_ID="3.29";
+const NEWS_ID="3.30";
 const NEWS=[
+ {ic:"quiz",t:"اختبار الحلقة: مثل ورقة امتحان المعهد",d:"اختر أجزاءك (مثلاً الذاريات وتبارك) فيصنع لك التطبيق ورقة أسئلة: «أكمل من قوله إلى قوله»، و«أكمل الآية وبعدها ٤ آيات واذكر السورة»، و«أكمل الآية وبعدها آية واذكر متشابهها». تجيب من حفظك ثم ترى الإجابة وتقيّم نفسك.",w:"الاختبار ← المتشابهات ← «اختبار الحلقة».",go:()=>go("quiz")},
  {ic:"quiz",t:"اختبارات جديدة: علوم القرآن والمتون",d:"في صفحة الاختبار قسمان جديدان: «علوم القرآن» (لماذا سُمّيت السورة؟ وأسماؤها الأخرى، وأسباب النزول) و«المتون» (أكمل البيت وأبواب تحفة الأطفال ومنظومة السخاوي والشاطبية). وفي آخر كل قسم من الدروس زر «اختبر نفسك».",w:"الاختبار ← «علوم القرآن» أو «المتون».",go:()=>go("quiz")},
  {ic:"home",t:"شكل جديد أهدأ وأسهل",d:"ألوان دافئة مريحة للعين، والرئيسية صارت ستة أبواب كبيرة: المصحف، المتشابهات، الدروس، اختبر نفسك، وِردي اليومي، استمع. وكل باقي الأدوات (مراجعة اليوم، التسميع، دفتر أخطائي، الإحصاءات…) في زر «كل الأدوات» أسفل الرئيسية. بياناتك وخططك كما هي.",w:"الرئيسية ← «كل الأدوات».",go:()=>go("home")},
  {ic:"cap",t:"شاهد الدرس بشكل فيديو",d:"في أعلى كل درس من دروس التجويد والمتشابهات زر «▶ شاهد الدرس»: يعرض الدرس جملة جملة، ثم الأمثلة من المصحف بتلاوة الشيخ الحصري، والكلمات المقصودة ملوّنة.",w:"الدروس ← افتح أي درس ← «▶ شاهد الدرس».",go:()=>go("lessons")},
@@ -2136,6 +2160,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   <div class="card">${sec=="m"?`<div class="row"><span>المجال:</span><select id="sc" style="flex:1"><option value="all">حسب نطاق الأجزاء</option><optgroup label="السور">${NAMES.map((n,s)=>SURA_GCOUNT[s]?`<option value="s${s}">${n}</option>`:"").join("")}</optgroup></select></div>`:""}
   <div class="row"><span>عدد الأسئلة:</span><div class="chips" id="nq">${[10,20,30].map(v=>`<button data-v="${v}" class="${QCFG.n==v?"on":""}">${AR(v)}</button>`).join("")}</div></div>
   <button class="btn gold" id="go" style="width:100%;margin-top:6px">ابدأ المستوى ${AR(cur)}</button></div>
+  ${sec=="m"?`<div class="card"><div class="ctitle">اختبار الحلقة (مثل ورقة امتحان المعهد)</div><div class="muted">على الأجزاء التي اخترتها في النطاق: «أكمل من قوله إلى قوله»، و«أكمل الآية وبعدها ٤ آيات واذكر السورة»، و«أكمل الآية وبعدها آية واذكر متشابهها». تجيب من حفظك ثم ترى الإجابة وتقيّم نفسك.</div><button class="btn" id="exQ" style="margin-top:8px">ابدأ اختبار الحلقة</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: أكمل الفاصلة</div><div class="muted">صيغ متقاربة في أواخر الآيات مثل «ذلك الفوز العظيم» و«ذلك هو الفوز العظيم»، تختار الصحيحة منها.</div><button class="btn" id="fawQ" style="margin-top:8px">ابدأ التمرين</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: أكمل خاتمة الآية</div><div class="muted">آيات تُختم باسمين من الأسماء الحسنى، تظهر بلا خاتمتها فتختار الصحيحة من خواتيم متقاربة.</div><button class="btn" id="khwQ" style="margin-top:8px">ابدأ التمرين</button></div>`:""}
   ${sec=="m"?`<div class="card"><div class="ctitle">تمرين: استخرج الفروق بنفسك</div><div class="muted">تظهر لك آيتان متشابهتان، فتلمس كل كلمة مختلفة بينهما، ثم ترى التصحيح.</div><button class="btn" id="spot" style="margin-top:8px">ابدأ التمرين</button></div>
@@ -2158,6 +2183,7 @@ function viewQuiz(){setHead("الاختبار",false);{const sc=QCFG.sec,l=QCFG.
   $("#chB").onclick=newChallenge;
   if($("#khwQ"))$("#khwQ").onclick=()=>startKhw(QCFG.n);
   if($("#fawQ"))$("#fawQ").onclick=()=>startFaw(QCFG.n);
+  if($("#exQ"))$("#exQ").onclick=()=>startExam(QCFG.n);
   if($("#spot"))$("#spot").onclick=()=>startM(scopeGroups(),"spot",QCFG.n);
   if($("#rv"))$("#rv").onclick=()=>startM(G.filter(g=>QS.mist.includes(g.n)),QCFG.lv.m,Math.min(30,QS.mist.length),true)}
 // compatibility (home tile)
@@ -2365,7 +2391,10 @@ function showQ(){const z=QZ,q=z.qs[z.i];setHead(z.review?"مراجعة الأخ�
   if(q.kind=="mcq")h+=`<div id="ops">${q.opts.map(o=>`<button class="qopt ${q.quran?(q.small?"qs":""):"tx"} ${q.verse?"vs":""}" data-o="${o.v}">${o.label}</button>`).join("")}</div>`;
   if(q.kind=="tap"){h+=`<div class="q tapq">${q.words.map(w=>w.sep?`<div class="tsep">${w.sep}</div>`:w.mark!=null?`<span class="ano">${w.mark}</span>`:`<span class="tw" data-k="${w.id}">${ZW}${w.t}${ZW}</span>`).join(" ")}</div>${q.hint?`<div class="muted">${q.hint}</div>`:""}<button class="btn gold" id="chk" style="width:100%;margin-top:8px">تحقّق</button>`}
   if(q.kind=="type")h+=`<input id="tin" class="tin" dir="rtl" autocomplete="off" placeholder="اكتب هنا (التشكيل غير مطلوب)"><div class="row" style="margin-top:8px"><button class="btn gold" id="chk" style="flex:1">تحقّق</button><button class="btn light" id="idk">لا أتذكّر</button></div>`;
+  if(q.kind=="self")h+=`<div class="note" style="margin-top:8px">أجب من حفظك (بصوتك أو في ورقة)، ثم اضغط «اعرض الإجابة» وقيّم نفسك بصدق.</div><button class="btn gold" id="shw" style="width:100%;margin-top:8px">اعرض الإجابة</button><div id="ansb"></div>`;
   h+=`<div id="after" class="hidden"></div></div>`;main.innerHTML=h;
+  if(q.kind=="self")$("#shw").onclick=()=>{$("#shw").remove();$("#ansb").innerHTML=`<div class="card" style="margin:8px 0;background:var(--srcbg)">${q.answer}</div><div class="row"><button class="btn" id="sOk" style="flex:1">✔ أجبت صحيحاً</button><button class="btn light" id="sNo" style="flex:1">✘ أخطأت أو نسيت</button></div>`;
+    const fin=ok=>{$("#sOk").disabled=$("#sNo").disabled=true;finishQ(ok)};$("#sOk").onclick=()=>fin(true);$("#sNo").onclick=()=>fin(false)};
   if(q.kind=="mcq")main.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{main.querySelectorAll(".qopt").forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add("ok")});const ok=b.dataset.o===q.ans;if(!ok)b.classList.add("bad");finishQ(ok)});
   if(q.kind=="tap"){main.querySelectorAll(".tw").forEach(e=>e.onclick=()=>{if(!e.closest(".done"))e.classList.toggle("sel")});
     $("#chk").onclick=()=>{const box=main.querySelector(".tapq");box.classList.add("done");const U=new Set([...main.querySelectorAll(".tw.sel")].map(e=>+e.dataset.k));
